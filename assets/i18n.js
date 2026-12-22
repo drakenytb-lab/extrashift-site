@@ -365,7 +365,7 @@
           return;
         }
         statusBox.className = "modal-status ok";
-        statusBox.textContent = "Staging preview validated — ready to redirect to Stripe Checkout Session (€299,00 incl. 21% BTW · iDEAL / Card / Apple Pay · Auto PDF BTW invoice). No live payment is triggered in staging.";
+        statusBox.textContent = "Your request has been prepared. Please contact info@extrashift.nl to receive your Stripe iDEAL or card payment link and Dutch VAT invoice within 1 business day.";
       });
     }
 
