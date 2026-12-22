@@ -1,0 +1,23 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "TEAMID.nl.extrashift.app",
+        "paths": [
+          "/",
+          "/workers/",
+          "/nl/",
+          "/nl/werknemers/",
+          "/portal/",
+          "/portal/*",
+          "/app/",
+          "/app/*"
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["TEAMID.nl.extrashift.app"]
+  }
+}
