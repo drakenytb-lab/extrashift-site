@@ -4,201 +4,668 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Download Extra Shift | iOS &amp; Android App</title>
-  <meta name="description" content="Download the Extra Shift app on the App Store or Google Play to find flexible shifts across the Netherlands. €0.00 cost for workers." />
-  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <meta name="description" content="Download the Extra Shift app on the App Store or Google Play to find flexible shifts across every sector in the Netherlands. Direct employer contract and €0.00 cost for workers." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { min-height: 100%; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 82% 18%, rgba(121, 60, 228, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 14% 86%, rgba(196, 181, 253, 0.22) 0%, transparent 45%),
-        #FAF8FF;
       color: #150B2E;
+      background: #FFFFFF;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 20px;
+      -webkit-font-smoothing: antialiased;
     }
-    .card {
-      width: 100%;
-      max-width: 540px;
-      background: #FFFFFF;
-      border: 1px solid rgba(121, 60, 228, 0.14);
-      border-radius: 28px;
-      padding: 44px 36px;
-      text-align: center;
-      box-shadow: 0 28px 68px -20px rgba(21, 11, 46, 0.16);
+
+    /* Sticky v5.3 Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(21, 11, 46, 0.06);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      margin-bottom: 24px;
     }
-    .brand img { height: 34px; width: auto; }
-    .brand span { font-size: 20px; font-weight: 800; color: #150B2E; letter-spacing: -0.02em; }
-    .brand span b { color: #793CE4; }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: #F2ECFF;
-      color: #5B21B6;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 18px;
+    .brand-logo {
+      height: 26px;
+      width: auto;
+      display: block;
     }
-    h1 {
-      font-size: clamp(28px, 5vw, 38px);
+    .brand-text {
+      font-size: 19px;
+      white-space: nowrap;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin-bottom: 12px;
+      letter-spacing: -0.025em;
+      color: #150B2E;
     }
-    h1 .accent {
+    .brand-text span {
       color: #793CE4;
     }
-    p.sub {
-      font-size: 15.5px;
-      line-height: 1.6;
+    .back-home {
+      font-size: 14px;
+      font-weight: 600;
       color: #5B5175;
-      margin-bottom: 28px;
+      text-decoration: none;
+      transition: color 0.15s ease;
     }
-    .store-buttons {
+    .back-home:hover { color: #793CE4; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      white-space: nowrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(21, 11, 46, 0.12);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #150B2E;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lang-toggle:hover {
+      border-color: #793CE4;
+      box-shadow: 0 4px 12px rgba(121, 60, 228, 0.12);
+    }
+    .btn-portal {
+      display: inline-flex;
+      white-space: nowrap;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #793CE4 0%, #6328D0 100%);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px -6px rgba(121, 60, 228, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-portal:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -6px rgba(121, 60, 228, 0.55);
+    }
+
+    /* Main Hero Stage (v5.3 white + subtle violet mesh + radial masked grid) */
+    .hero-stage {
+      position: relative;
+      flex: 1;
+      overflow-x: hidden;
+      overflow-y: visible;
+      background: #FFFFFF;
+      padding: 56px 24px 72px;
+      display: flex;
+      align-items: center;
+    }
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(121, 60, 228, 0.13) 0%, transparent 48%),
+        radial-gradient(circle at 12% 84%, rgba(196, 181, 253, 0.18) 0%, transparent 46%);
+      pointer-events: none;
+    }
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(121, 60, 228, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(121, 60, 228, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    /* Left Column */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(121, 60, 228, 0.08);
+      border: 1px solid rgba(121, 60, 228, 0.16);
+      color: #5B21B6;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #793CE4;
+    }
+    h1 {
+      font-size: clamp(38px, 4.8vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: #150B2E;
+      margin-bottom: 18px;
+    }
+    h1 .accent {
+      display: inline-block;
+      padding-bottom: 0.12em;
+      margin-bottom: -0.12em;
+      background: linear-gradient(135deg, #793CE4 0%, #5B21B6 55%, #9D6BFF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #52486B;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .context-chip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: #F5F0FF;
+      border: 1px solid rgba(121, 60, 228, 0.2);
+      color: #5B21B6;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .context-chip.is-visible { display: inline-flex; }
+
+    /* Store Buttons */
+    .store-row {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      justify-content: center;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
     .store-btn {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      min-width: 210px;
-      padding: 13px 20px;
+      min-width: 206px;
+      padding: 13px 22px;
       border-radius: 16px;
       background: #150B2E;
       color: #FFFFFF;
       text-decoration: none;
-      text-align: left;
-      border: 1px solid rgba(255,255,255,0.08);
-      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px -10px rgba(21, 11, 46, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
     .store-btn:hover {
-      background: #793CE4;
+      background: #22134A;
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(121, 60, 228, 0.28);
+      box-shadow: 0 14px 32px -10px rgba(121, 60, 228, 0.38);
     }
-    .store-btn svg { width: 26px; height: 26px; flex-shrink: 0; }
-    .store-btn small { display: block; font-size: 11px; font-weight: 600; opacity: 0.8; line-height: 1.1; }
+    .store-btn svg { width: 25px; height: 25px; flex-shrink: 0; }
+    .store-btn small { display: block; font-size: 11px; font-weight: 600; opacity: 0.78; line-height: 1.1; }
     .store-btn strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.25; }
-    .perks {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #4A4063;
-      margin-bottom: 26px;
-    }
-    .footer-links {
-      border-top: 1px solid rgba(21, 11, 46, 0.08);
-      padding-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+
+    /* Desktop QR Card */
+    .qr-card {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
+      background: #FFFFFF;
+      border: 1px solid rgba(21, 11, 46, 0.09);
+      border-radius: 18px;
+      padding: 14px 20px 14px 14px;
+      box-shadow: 0 10px 28px -10px rgba(21, 11, 46, 0.08);
+      margin-bottom: 26px;
+      max-width: 426px;
+    }
+    .qr-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      padding: 5px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid rgba(21, 11, 46, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .qr-copy strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #150B2E;
+      margin-bottom: 3px;
+    }
+    .qr-copy span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #5B5175;
+    }
+
+    /* Trust Row (Catalin rule: black text, gold bolt only) */
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #150B2E;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .trust-bolt { color: #F59E0B; width: 16px; height: 16px; flex-shrink: 0; }
+    .trust-check { color: #10B981; font-weight: 800; }
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #F2ECFF;
+      color: #793CE4;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* Right Column: Static Premium iPhone Showcase */
+    .visual-col {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 520px;
+    }
+    .visual-glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(121, 60, 228, 0.20) 0%, rgba(157, 107, 255, 0.08) 48%, transparent 72%);
+      pointer-events: none;
+    }
+    .phones-stage {
+      position: relative;
+      width: 430px;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-back {
+      position: absolute;
+      right: 12px;
+      top: 34px;
+      width: 214px;
+      border-radius: 34px;
+      padding: 8px;
+      background: #150B2E;
+      box-shadow: 0 24px 54px -16px rgba(21, 11, 46, 0.28);
+      transform: rotate(6deg);
+      opacity: 0.94;
+    }
+    .phone-main {
+      position: relative;
+      z-index: 3;
+      left: -46px;
+      width: 248px;
+      border-radius: 40px;
+      padding: 9px;
+      background: #150B2E;
+      box-shadow: 0 32px 72px -18px rgba(21, 11, 46, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+    }
+    .phone-back img, .phone-main img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 28px;
+    }
+    .phone-main img { border-radius: 32px; }
+
+    /* Floating Micro-Pills (v5.3 style) */
+    .float-pill-dark {
+      position: absolute;
+      z-index: 5;
+      top: 18px;
+      right: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(21, 11, 46, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 32px -8px rgba(21, 11, 46, 0.35);
+    }
+    .float-pill-light {
+      position: absolute;
+      z-index: 5;
+      bottom: 24px;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      color: #150B2E;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(21, 11, 46, 0.08);
+      box-shadow: 0 16px 36px -10px rgba(21, 11, 46, 0.18);
+    }
+
+    /* Compact v5.3 Footer */
+    .site-footer {
+      background: linear-gradient(160deg, #281063 0%, #1B0B42 100%);
+      color: rgba(255, 255, 255, 0.84);
+      padding: 24px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       font-size: 13.5px;
     }
-    .footer-links a {
-      color: #793CE4;
-      font-weight: 700;
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
       text-decoration: none;
     }
-    .footer-links a:hover { text-decoration: underline; }
-    .muted { color: #6B5E86; font-weight: 500; }
-    @media (max-width: 520px) {
-      .card { padding: 32px 22px; }
+    .footer-brand img { height: 24px; width: auto; background: #FFFFFF; padding: 3px 6px; border-radius: 8px; display: block; }
+    .footer-brand span { font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; }
+    .footer-brand span b { color: #C4B5FD; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.84);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-portal {
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    .footer-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .footer-meta span {
+      color: rgba(255, 255, 255, 0.4);
+    }
+    .footer-kvk {
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 12.5px;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 960px) {
+      .hero-stage { padding: 36px 20px 52px; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .context-chip { margin-left: auto; margin-right: auto; }
+      .store-row { justify-content: center; }
+      .qr-card { display: none; }
+      .trust-row { justify-content: center; }
+      .visual-col { min-height: 410px; }
+      .phones-stage { width: 320px; height: 400px; }
+      .phone-main { width: 204px; left: -24px; border-radius: 34px; padding: 7px; }
+      .phone-main img { border-radius: 28px; }
+      .phone-back { width: 174px; right: 4px; top: 28px; border-radius: 28px; padding: 6px; }
+      .phone-back img { border-radius: 22px; }
+      .float-pill-dark { top: 4px; right: 0; font-size: 12px; padding: 7px 12px; }
+      .float-pill-light { bottom: 6px; left: 0; font-size: 12px; padding: 8px 13px; }
+    }
+    @media (max-width: 560px) {
+      .back-home { display: none; }
+      .header-inner { padding: 12px 16px; }
+      .brand-text { font-size: 17px; } .lang-toggle { padding: 7px 10px; font-size: 12px; } .btn-portal { padding: 8px 12px; font-size: 12px; } .visual-col { min-height: 440px; padding-bottom: 12px; }
       .store-btn { width: 100%; justify-content: center; }
-      .footer-links { justify-content: center; }
+      .footer-inner { flex-direction: column; justify-content: center; text-align: center; gap: 14px; } .footer-links { flex-direction: column; justify-content: center; gap: 12px; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <a class="brand" href="/">
-      <img src="/assets/logo.png" alt="Extra Shift" />
-      <span>Extra<b>Shift</b></span>
-    </a>
-    <div class="pill" id="context-pill">Available on iOS &amp; Android</div>
-    <h1 id="dl-title">Download the <span class="accent">Extra Shift</span> app</h1>
-    <p class="sub" id="dl-sub">Extra Shift for workers is available exclusively on mobile. Download the app to browse shifts across every sector in the Netherlands, sign direct contracts, and track payouts with €0.00 cost.</p>
-
-    <div class="store-buttons">
-      <a class="store-btn" href="https://apps.apple.com/app/id6850791177" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
-        <span>
-          <small id="ios-small">Download on the</small>
-          <strong>App Store</strong>
-        </span>
-      </a>
-      <a class="store-btn" href="https://play.google.com/store/apps/details?id=nl.extrashift.app" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.517.224-.998.609-1.33zm11.244 11.244l2.77 2.77-11.157 6.338 8.387-9.108zm3.747-3.747l2.573 1.461c.77.437.77 1.547 0 1.984l-2.573 1.461-2.893-2.893 2.893-2.013zM6.466 1.834L17.623 8.172l-2.77 2.77-8.387-9.108z"/></svg>
-        <span>
-          <small id="android-small">Get it on</small>
-          <strong>Google Play</strong>
-        </span>
-      </a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="brand" href="/" id="brand-link">
+          <img class="brand-logo" src="/logo.png" alt="Extra Shift" width="38" height="24" />
+          <span class="brand-text">Extra <span>Shift</span></span>
+        </a>
+        <a class="back-home" href="/" id="back-home">&larr; Back to home</a>
+      </div>
+      <div class="header-actions">
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">🇬🇧 EN</button>
+        <a class="btn-portal" href="/portal/" id="nav-portal">Employer Portal</a>
+      </div>
     </div>
+  </header>
 
-    <div class="perks">
-      <span>&#10003; €0.00 for workers</span>
-      <span>&#10003; Direct employer contract</span>
-      <span>&#10003; No KVK needed</span>
-    </div>
+  <main class="hero-stage">
+    <div class="hero-grid">
+      <section class="copy-col">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span id="eyebrow-text">iOS &amp; Android &middot; Free for workers</span>
+        </div>
 
-    <div class="footer-links">
-      <a href="/" id="back-link">&larr; Back to extrashift.nl</a>
-      <span class="muted"><span id="emp-q">Hiring?</span> <a href="/portal/" id="emp-link">Employer Portal &rarr;</a></span>
+        <h1 id="dl-title">Get the <span class="accent">Extra Shift</span> app.</h1>
+        <p class="hero-sub" id="dl-sub">Browse verified flexible shifts across every sector in the Netherlands. Direct employer contract and €0.00 cost for workers.</p>
+
+        <div class="context-chip" id="context-chip"></div>
+
+        <div class="store-row">
+          <a class="store-btn" href="https://apps.apple.com/app/id6850791177" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+            <span>
+              <small id="ios-small">Download on the</small>
+              <strong>App Store</strong>
+            </span>
+          </a>
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=nl.extrashift.app" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.517.224-.998.609-1.33zm11.244 11.244l2.77 2.77-11.157 6.338 8.387-9.108zm3.747-3.747l2.573 1.461c.77.437.77 1.547 0 1.984l-2.573 1.461-2.893-2.893 2.893-2.013zM6.466 1.834L17.623 8.172l-2.77 2.77-8.387-9.108z"/></svg>
+            <span>
+              <small id="android-small">Get it on</small>
+              <strong>Google Play</strong>
+            </span>
+          </a>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-box"><?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="qr-svg" aria-label="QR code to download Extra Shift" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h27v27H0z"/><path stroke="#150B2E" d="M1 1.5h7m2 0h1m1 0h2m1 0h1m1 0h1m1 0h7M1 2.5h1m5 0h1m3 0h2m2 0h2m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h2m6 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m1 0h6m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h4m3 0h1M1 9.5h1m1 0h5m6 0h2m3 0h5M2 10.5h3m1 0h1m1 0h1m1 0h3m1 0h1m2 0h2m1 0h1m3 0h1M1 11.5h1m1 0h1m1 0h3m1 0h3m2 0h3m3 0h1m1 0h1m1 0h2M2 12.5h1m1 0h2m3 0h2m5 0h1m2 0h2m4 0h1M2 13.5h3m2 0h1m2 0h1m2 0h3m2 0h2m1 0h1m1 0h3M1 14.5h1m1 0h1m2 0h1m2 0h2m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1M1 15.5h1m2 0h1m2 0h1m7 0h8m1 0h2M1 16.5h1m4 0h1m4 0h2m6 0h3m3 0h1M1 17.5h1m1 0h1m1 0h1m1 0h4m1 0h3m1 0h6m1 0h1M9 18.5h1m2 0h3m2 0h1m3 0h2M1 19.5h7m2 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3M1 20.5h1m5 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2M1 21.5h1m1 0h3m1 0h1m1 0h1m4 0h8m1 0h1M1 22.5h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h2m1 0h5M1 23.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1M1 24.5h1m5 0h1m2 0h2m1 0h1m1 0h3m1 0h4m2 0h1M1 25.5h7m1 0h2m3 0h2m4 0h6"/></svg></div>
+          <div class="qr-copy">
+            <strong id="qr-title">Scan with your phone</strong>
+            <span id="qr-sub">Point your camera to install Extra Shift on iOS or Android.</span>
+          </div>
+        </div>
+
+        <div class="trust-row">
+          <span class="trust-item">
+            <svg class="trust-bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.09 12.63a1 1 0 0 0 .77 1.62H11l-1 7.75 8.91-10.63a1 1 0 0 0-.77-1.62H13L13 2z"/></svg>
+            <span id="trust-pay">Instant pay or weekly pay</span>
+          </span>
+          <span class="trust-item">
+            <span class="trust-badge">€0</span>
+            <span id="trust-free">€0.00 for workers</span>
+          </span>
+          <span class="trust-item">
+            <span class="trust-check">&#10003;</span>
+            <span id="trust-contract">Direct contract &middot; No KVK</span>
+          </span>
+        </div>
+      </section>
+
+      <section class="visual-col" aria-label="Extra Shift mobile app preview">
+        <div class="visual-glow" aria-hidden="true"></div>
+        <div class="phones-stage">
+          <div class="phone-back">
+            <img src="/assets/app-screen-filters.webp" alt="Extra Shift shift filters screen" width="420" height="860" />
+          </div>
+          <div class="phone-main">
+            <img src="/assets/app-screen-money.webp" alt="Extra Shift earnings and payouts screen" width="460" height="940" />
+          </div>
+          <div class="float-pill-dark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M13 2L4.09 12.63a1 1 0 0 0 .77 1.62H11l-1 7.75 8.91-10.63a1 1 0 0 0-.77-1.62H13L13 2z"/></svg>
+            <span id="pill-pay">Instant pay</span>
+          </div>
+          <div class="float-pill-light">
+            <span class="trust-check">&#10003;</span>
+            <span id="pill-contract">Direct contract &middot; €0.00 fee</span>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="/" id="footer-brand-link">
+        <img src="/logo.png" alt="Extra Shift" width="32" height="20" />
+        <span>Extra <b>Shift</b></span>
+      </a>
+      <div class="footer-links">
+        <a class="footer-portal" href="/portal/" id="footer-portal">Hiring? Open Employer Portal &rarr;</a>
+        <div class="footer-meta"><a href="/terms/">Terms</a><span>&middot;</span><a href="/privacy/">Privacy</a><span>&middot;</span><span class="footer-kvk">KVK 42249586</span></div>
+      </div>
+    </div>
+  </footer>
+
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
       var sector = params.get("sector");
       var city = params.get("city");
-      var isNL = (document.referrer || "").indexOf("/nl/") !== -1 || (navigator.language || "").toLowerCase().startsWith("nl");
-      if (isNL) {
-        document.documentElement.lang = "nl";
-        document.getElementById("dl-title").innerHTML = "Download de <span class="accent">Extra Shift</span> app";
-        document.getElementById("dl-sub").textContent = "Extra Shift voor werknemers is exclusief beschikbaar op mobiel. Download de app om diensten in elke sector in Nederland te vinden, direct bij de werkgever te werken en €0,00 kosten te betalen.";
-        document.getElementById("ios-small").textContent = "Download in de";
-        document.getElementById("android-small").textContent = "Ontdek het op";
-        document.getElementById("back-link").href = "/nl/";
-        document.getElementById("back-link").textContent = "← Terug naar extrashift.nl";
-        document.getElementById("emp-q").textContent = "Bedrijf?";
-        document.getElementById("emp-link").textContent = "Werkgeversportaal →";
-      }
-      if (sector || city) {
+      var isNL = (document.referrer || "").indexOf("/nl/") !== -1 || params.get("lang") === "nl";
+
+      function applyLang(nl) {
+        isNL = nl;
+        document.documentElement.lang = nl ? "nl" : "en";
+        document.getElementById("lang-toggle").textContent = nl ? "🇳🇱 NL" : "🇬🇧 EN";
+        document.getElementById("brand-link").href = nl ? "/nl/" : "/";
+        document.getElementById("footer-brand-link").href = nl ? "/nl/" : "/";
+        document.getElementById("back-home").href = nl ? "/nl/" : "/";
+        document.getElementById("back-home").textContent = nl ? "← Terug naar home" : "← Back to home";
+        document.getElementById("nav-portal").textContent = nl ? "Werkgeversportaal" : "Employer Portal";
+        document.getElementById("eyebrow-text").textContent = nl ? "iOS & Android · Gratis voor werknemers" : "iOS & Android · Free for workers";
+        document.getElementById("dl-title").innerHTML = nl
+          ? "Download de <span class="accent">Extra Shift</span> app."
+          : "Get the <span class="accent">Extra Shift</span> app.";
+        document.getElementById("dl-sub").textContent = nl
+          ? "Bekijk geverifieerde flexibele diensten in elke sector in Nederland. Direct contract bij de werkgever en €0,00 kosten voor werknemers."
+          : "Browse verified flexible shifts across every sector in the Netherlands. Direct employer contract and €0.00 cost for workers.";
+        document.getElementById("ios-small").textContent = nl ? "Download in de" : "Download on the";
+        document.getElementById("android-small").textContent = nl ? "Ontdek het op" : "Get it on";
+        document.getElementById("qr-title").textContent = nl ? "Scan met je telefoon" : "Scan with your phone";
+        document.getElementById("qr-sub").textContent = nl
+          ? "Richt je camera om Extra Shift op iOS of Android te installeren."
+          : "Point your camera to install Extra Shift on iOS or Android.";
+        document.getElementById("trust-pay").textContent = nl ? "Directe of wekelijkse betaling" : "Instant pay or weekly pay";
+        document.getElementById("trust-free").textContent = nl ? "€0,00 voor werknemers" : "€0.00 for workers";
+        document.getElementById("trust-contract").textContent = nl ? "Direct contract · Geen KVK" : "Direct contract · No KVK";
+        document.getElementById("pill-contract").textContent = nl ? "Direct contract · €0,00 kosten" : "Direct contract · €0.00 fee";
+        document.getElementById("footer-portal").textContent = nl ? "Bedrijf? Open Werkgeversportaal →" : "Hiring? Open Employer Portal →";
+
+        var chip = document.getElementById("context-chip");
         var parts = [];
         if (sector && sector !== "other") parts.push(sector.charAt(0).toUpperCase() + sector.slice(1));
         if (city) parts.push(city);
         if (parts.length) {
-          document.getElementById("context-pill").textContent = (isNL ? "Diensten op mobiel: " : "Browse on mobile: ") + parts.join(" · ");
+          chip.textContent = nl
+            ? "Open de app voor diensten: " + parts.join(" · ")
+            : "Open the app to browse " + parts.join(" · ") + " shifts";
+          chip.classList.add("is-visible");
         }
       }
+
+      document.getElementById("lang-toggle").addEventListener("click", function () {
+        applyLang(!isNL);
+      });
+      applyLang(isNL);
     })();
   </script>
 </body>
