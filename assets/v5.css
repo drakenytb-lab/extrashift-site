@@ -2091,5 +2091,5 @@ body{background:#FFFFFF;}
 /* Footer brand contrast on deep violet */
 .site-footer .brand{display:inline-flex;align-items:center;gap:10px;}
 .site-footer .brand-logo{background:#FFFFFF;padding:4px 6px;border-radius:8px;height:28px;width:auto;box-shadow:0 4px 12px rgba(0,0,0,0.22);}
-.site-footer .brand-name{color:#FFFFFF !important;}
-.site-footer .brand-name span{color:#C4B5FD !important;}
+.site-footer .brand-wordmark{color:#FFFFFF !important;}
+.site-footer .brand-wordmark span{color:#C4B5FD !important;}
