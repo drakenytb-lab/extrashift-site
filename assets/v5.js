@@ -35,7 +35,7 @@
         },
         company: {
           line1: "Vul je diensten snel.",
-          accent: "Zonder uitzendmarge.",
+          accent: "Geen commissie per uur.",
           sub: "Plaats je eerste 5 diensten gratis of onbeperkt gratis met Instant Pay. Geen uurlooncommissie, direct contact en vaste lage platformkosten."
         }
       }
@@ -47,7 +47,7 @@
         },
         company: {
           line1: "Fill shifts fast.",
-          accent: "Zero agency markup.",
+          accent: "Zero hourly commission.",
           sub: "Post your first 5 shifts free, or unlimited free with verified Instant Pay. Flat platform pricing, no hourly commission and direct hiring."
         }
       };
