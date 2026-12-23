@@ -29,9 +29,9 @@
   var heroCopy = isNL
     ? {
         worker: {
-          line1: "Kies je eigen diensten.",
+          line1: "Extra Shift",
           accent: "Werk wanneer jij wilt.",
-          sub: "Pak extra diensten in magazijn, EPT, logistiek en horeca door heel Nederland. Direct contract bij de werkgever en €0,00 kosten voor jou."
+          sub: "Vind flexibele diensten in elke sector in Nederland. Direct contract bij de werkgever en €0,00 kosten voor werknemers."
         },
         company: {
           line1: "Vul je diensten snel.",
@@ -41,9 +41,9 @@
       }
     : {
         worker: {
-          line1: "Forget rigid schedules.",
+          line1: "Extra Shift",
           accent: "Work when you want.",
-          sub: "Pick up extra warehouse, EPT, logistics and hospitality shifts across the Netherlands. Direct employer contract and €0.00 cost for workers."
+          sub: "Find flexible shifts across every sector in the Netherlands. Direct employer contract and €0.00 cost for workers."
         },
         company: {
           line1: "Fill shifts fast.",

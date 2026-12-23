@@ -812,7 +812,8 @@ button, input, select {
   display: flex;
   width: max-content;
   gap: 14px;
-  animation: marqueeScroll 34s linear infinite;
+  animation: marqueeScroll 30s linear infinite;
+  will-change: transform;
 }
 
 .marquee-band:hover .marquee-track {
@@ -1934,8 +1935,7 @@ button, input, select {
 
   .shift-card-1,
   .shift-card-2,
-  .shift-card-3,
-  .marquee-track {
+  .shift-card-3 {
     animation: none !important;
   }
 
