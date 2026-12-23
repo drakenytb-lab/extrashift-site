@@ -2042,3 +2042,14 @@ body{background:#FFFFFF;}
 .calc-savings-banner{background:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.45);}
 .calc-savings-num{color:#6EE7B7;}
 .price-card.is-featured{background:linear-gradient(155deg,#793CE4 0%,#3B1A8A 55%,#150B2E 100%);}
+
+/* v5.2c Founding Partner prominence */
+.hero-micro-links a.fp-link{color:#5B21B6;background:#EDE4FF;border:1px solid #D8C8FF;padding:4px 12px;border-radius:999px;text-decoration:none;}
+.hero-micro-links a.fp-link strong{color:#793CE4;}
+.hero-micro-links a.fp-link:hover{background:#793CE4;color:#FFFFFF;}
+.hero-micro-links a.fp-link:hover strong{color:#FFFFFF;}
+.marquee-chip.is-fp{background:linear-gradient(90deg,#793CE4,#9D6BFF);border-color:#B79BFF;color:#FFFFFF;font-weight:700;box-shadow:0 0 18px rgba(157,107,255,0.55);}
+.btn-fp{background:#FFFFFF;color:#5B21B6;border:2px solid #FFFFFF;font-weight:800;box-shadow:0 0 0 4px rgba(196,181,253,0.35),0 12px 30px rgba(121,60,228,0.5);}
+.btn-fp:hover{background:#F2ECFF;transform:translateY(-1px);}
+.price-card.is-featured{transform:scale(1.04);z-index:2;box-shadow:0 36px 80px rgba(91,33,182,0.45),0 0 0 6px rgba(121,60,228,0.16),0 0 60px rgba(157,107,255,0.35);}
+@media (max-width:900px){.price-card.is-featured{transform:none;}}
