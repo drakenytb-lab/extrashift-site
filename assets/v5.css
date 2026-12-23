@@ -2567,25 +2567,22 @@ body{background:#FFFFFF;}
 .home-store-btn strong{font-size:17px;font-weight:700}
 @media (max-width:639px){.home-store-badges{justify-content:center}.home-store-btn{flex:1 1 150px;justify-content:center;padding:0 12px}}
 
-/* v5.3.8 benefit strip: icon square matches the height of the text block beside it */
+/* v5.4.0 benefit strip: compact 44x44 icon squares centered beside text */
 .hero-proof-grid .proof-tile {
   min-width: 0;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: stretch;
+  display: flex;
+  align-items: center;
 }
 .hero-proof-grid .proof-icon {
-  width: auto;
-  height: auto;
-  align-self: stretch;
-  aspect-ratio: 1 / 1;
-  flex: 0 0 auto;
-  border-radius: 16px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 13px;
 }
-.hero-proof-grid .proof-icon > svg { width: 44%; height: 44%; }
-.hero-proof-grid .proof-tile:nth-child(2) .proof-icon { font-size: 1.55rem; letter-spacing: -0.01em; }
-.hero-proof-grid .proof-tile:nth-child(3) .proof-icon { font-size: 1.9rem; line-height: 1; }
-.hero-proof-grid .proof-tile > div:not(.proof-icon) { align-self: center; min-width: 0; }
+.hero-proof-grid .proof-icon > svg { width: 20px; height: 20px; }
+.hero-proof-grid .proof-tile:nth-child(2) .proof-icon { font-size: 1.05rem; letter-spacing: -0.01em; }
+.hero-proof-grid .proof-tile:nth-child(3) .proof-icon { font-size: 1.25rem; line-height: 1; }
+.hero-proof-grid .proof-tile > div:not(.proof-icon) { min-width: 0; }
 
 /* v5.3.8 For Workers: store badges sit directly under Step 3 */
 .home-store-badges { margin-top: 28px; }
@@ -2705,9 +2702,3 @@ button.lang-option.active{background:#F2ECFF;color:#793CE4;font-weight:700;}
 .legal-page .legal-doc a.legal-jump-pill:focus-visible,
 .legal-page .legal-doc a.legal-jump-pill:visited { text-decoration: none; }
 
-/* v5.3.9 benefit cards on tablet widths: keep the icon square from spilling over the text.
-   Flex row lets the icon column size to the rendered square; desktop >=1200px and mobile <=900px keep the v5.3.8 grid. */
-@media (min-width: 901px) and (max-width: 1199px) {
-  .hero-proof-grid .proof-tile { display: flex; align-items: center; }
-  .hero-proof-grid .proof-icon { flex: 0 0 auto; }
-}
