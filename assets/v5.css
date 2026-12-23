@@ -2538,3 +2538,11 @@ body{background:#FFFFFF;}
 .hero{overflow:visible;overflow-x:clip;z-index:5;}
 .hero .es-dd-menu{max-height:none;overflow-y:visible;z-index:200;}
 @media (min-width:768px){.hero .es-dd-menu{top:calc(100% + 10px);}.hero .es-dd-option{padding:7px 12px;}.hero .es-dd-option.is-other{padding-top:8px;margin-top:3px;}}
+
+/* v5.3.5: Founding Partner 4-tier batch grid */
+.fp-tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px;}
+.fp-tier{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.78);}
+.fp-tier-range{font-size:11px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.fp-tier-range em{font-style:normal;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;background:#FFFFFF;color:#5B21B6}
+.fp-tier-price{font-size:15px;font-weight:800;color:#FFFFFF}
+.fp-tier.is-now{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.7)}
