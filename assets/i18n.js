@@ -3,7 +3,7 @@
   const DICT = {
     en: {
       edition_label: "FOUNDING PARTNER",
-      edition_text: "<strong>First 25 of 100 spots open</strong> · €299/yr incl. 21% BTW until Feb 27, 2027",
+      edition_text: "<strong>First 27 of 100 spots open</strong> · €299/yr incl. 21% BTW until Feb 27, 2027",
       edition_cta: "Claim 1 of 100 spots →",
       nav_workers: "For Workers",
       nav_companies: "For Companies",
@@ -38,7 +38,7 @@
       c1_desc: "Direct hiring on your own contract through a direct-hiring SaaS platform (not an uitzendbureau · €0 fee for workers).",
       c1_li1: "5 free shifts for standard pay",
       c1_li2: "Unlimited free until Feb 27 with verified Instant Pay",
-      c1_li3: "Founding Partner: €299/year unlimited (incl. 21% BTW · first 25 of 100 spots, until Feb 27)",
+      c1_li3: "Founding Partner: €299/year unlimited (incl. 21% BTW · first 27 of 100 spots, until Feb 27)",
       c2_kicker: "For Workers · 100% Free",
       c2_title: "Transparent pay before you accept",
       c2_desc: "Browse live shifts near Tilburg, Eindhoven and Rotterdam with clear net estimates and direct employer pay.",
@@ -111,7 +111,7 @@
     },
     nl: {
       edition_label: "FOUNDING PARTNER",
-      edition_text: "<strong>Eerste 25 van 100 plekken vrij</strong> · €299/jaar incl. 21% btw t/m 27 feb 2027",
+      edition_text: "<strong>Eerste 27 van 100 plekken vrij</strong> · €299/jaar incl. 21% btw t/m 27 feb 2027",
       edition_cta: "Claim 1 van 100 plekken →",
       nav_workers: "Voor Werknemers",
       nav_companies: "Voor Bedrijven",
@@ -146,7 +146,7 @@
       c1_desc: "Direct aannemen op eigen contract via een direct-hiring SaaS-platform (geen uitzendbureau · €0 kosten voor werknemers).",
       c1_li1: "5 gratis diensten bij standaard uitbetaling",
       c1_li2: "Onbeperkt gratis t/m 27 feb met geverifieerde Instant Pay",
-      c1_li3: "Founding Partner: €299/jaar onbeperkt (incl. 21% btw · eerste 25 van 100 plekken, t/m 27 feb)",
+      c1_li3: "Founding Partner: €299/jaar onbeperkt (incl. 21% btw · eerste 27 van 100 plekken, t/m 27 feb)",
       c2_kicker: "Voor Werknemers · 100% Gratis",
       c2_title: "Heldere vergoeding voordat je accepteert",
       c2_desc: "Bekijk directe diensten rond Tilburg, Eindhoven en Rotterdam met duidelijke netto-indicatie en directe betaling door de werkgever.",
