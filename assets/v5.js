@@ -72,11 +72,142 @@
     });
   });
 
+
+  /* 2b. Custom sleek Extra Shift dropdowns with Other (specify) */
+  var allDropdowns = [];
+  function closeAllDropdowns(except) {
+    allDropdowns.forEach(function (dd) {
+      if (dd !== except) dd.classList.remove("is-open");
+    });
+  }
+
+  document.querySelectorAll(".hero-bar .bar-select").forEach(function (select) {
+    select.classList.add("is-enhanced");
+    var dd = document.createElement("div");
+    dd.className = "es-dd";
+
+    var trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "es-dd-trigger";
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+
+    var labelSpan = document.createElement("span");
+    labelSpan.className = "es-dd-label";
+    var initOpt = select.options[select.selectedIndex] || select.options[0];
+    labelSpan.textContent = initOpt ? initOpt.textContent : "";
+
+    var chev = document.createElement("span");
+    chev.className = "es-dd-chevron";
+    chev.innerHTML = "<svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 7.5L10 12.5L15 7.5\"/></svg>";
+
+    trigger.appendChild(labelSpan);
+    trigger.appendChild(chev);
+
+    var otherWrap = document.createElement("div");
+    otherWrap.className = "es-dd-other-wrap";
+    var otherInput = document.createElement("input");
+    otherInput.type = "text";
+    otherInput.className = "es-dd-other-input";
+    otherInput.placeholder = isNL ? "Typ je sector..." : "Type your sector...";
+    otherInput.setAttribute("data-other-for", select.id);
+    var otherClear = document.createElement("button");
+    otherClear.type = "button";
+    otherClear.className = "es-dd-other-clear";
+    otherClear.setAttribute("aria-label", isNL ? "Terug naar lijst" : "Back to list");
+    otherClear.textContent = "×";
+    otherWrap.appendChild(otherInput);
+    otherWrap.appendChild(otherClear);
+
+    var menu = document.createElement("div");
+    menu.className = "es-dd-menu";
+    menu.setAttribute("role", "listbox");
+
+    function renderOptions() {
+      menu.innerHTML = "";
+      Array.prototype.forEach.call(select.options, function (opt) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "es-dd-option" + (opt.value === "other" ? " is-other" : "") + (opt.value === select.value ? " is-selected" : "");
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", opt.value === select.value ? "true" : "false");
+        var txt = document.createElement("span");
+        txt.textContent = opt.textContent;
+        btn.appendChild(txt);
+        if (opt.value === select.value && opt.value !== "other") {
+          var chk = document.createElement("span");
+          chk.className = "es-dd-check";
+          chk.textContent = "✓";
+          btn.appendChild(chk);
+        }
+        btn.addEventListener("click", function () {
+          select.value = opt.value;
+          labelSpan.textContent = opt.textContent;
+          dd.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+          if (opt.value === "other") {
+            dd.classList.add("is-other-active");
+            setTimeout(function () { otherInput.focus(); }, 20);
+          } else {
+            dd.classList.remove("is-other-active");
+            otherInput.value = "";
+          }
+          renderOptions();
+        });
+        menu.appendChild(btn);
+      });
+    }
+
+    renderOptions();
+
+    trigger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = !dd.classList.contains("is-open");
+      closeAllDropdowns(dd);
+      dd.classList.toggle("is-open", willOpen);
+      trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+
+    otherClear.addEventListener("click", function (e) {
+      e.stopPropagation();
+      otherInput.value = "";
+      select.selectedIndex = 0;
+      labelSpan.textContent = select.options[0].textContent;
+      dd.classList.remove("is-other-active");
+      renderOptions();
+      dd.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+    });
+
+    dd.appendChild(trigger);
+    dd.appendChild(otherWrap);
+    dd.appendChild(menu);
+    select.parentNode.appendChild(dd);
+    allDropdowns.push(dd);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".es-dd")) closeAllDropdowns(null);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAllDropdowns(null);
+  });
+
+  function resolveFieldValue(selectId) {
+    var sel = document.getElementById(selectId);
+    if (!sel) return "";
+    if (sel.value === "other") {
+      var custom = document.querySelector("[data-other-for=\"" + selectId + "\"]");
+      return custom && custom.value.trim() ? custom.value.trim() : "other";
+    }
+    return sel.value || "";
+  }
+
   /* 3. Interactive Hero Search & Employer Bar submissions */
   if (workerBar) {
     workerBar.addEventListener("submit", function (e) {
       e.preventDefault();
-      var sector = (document.getElementById("search-sector") || {}).value || "";
+      var sector = resolveFieldValue("search-sector");
       var city = (document.getElementById("search-city") || {}).value || "";
       var params = new URLSearchParams();
       if (sector) params.set("sector", sector);
@@ -89,7 +220,7 @@
   if (companyBar) {
     companyBar.addEventListener("submit", function (e) {
       e.preventDefault();
-      var sector = (document.getElementById("hire-sector") || {}).value || "";
+      var sector = resolveFieldValue("hire-sector");
       var spots = (document.getElementById("hire-spots") || {}).value || "";
       var params = new URLSearchParams();
       if (sector) params.set("sector", sector);
