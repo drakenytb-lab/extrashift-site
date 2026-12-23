@@ -14,17 +14,17 @@
       hero_kicker: "NETHERLANDS · DIRECT FLEXIBLE SHIFTS",
       hero_h1_top: "Work when you want.",
       hero_h1_accent: "Get paid directly.",
-      hero_lead: "Flexible warehouse, EPT, logistics and hospitality shifts across the Netherlands — designed for international and local workers. Always free, with a direct contract from the employer.",
+      hero_lead: "Flexible warehouse, EPT, logistics and hospitality shifts across the Netherlands, designed for international and local workers. Always free, and you work on payroll.",
       store_ios_small: "DOWNLOAD ON",
       store_android_small: "GET IT ON",
       hero_companies_cta: "For Companies →",
       m1_sub: "Always free for workers",
-      m2_title: "Direct Contract",
+      m2_title: "Payroll Contract",
       m2_sub: "No hourly commission",
       m3_title: "No KVK Needed",
       m3_sub: "Browse & apply in minutes",
       phone_direct_kicker: "DIRECT EMPLOYMENT",
-      phone_direct_title: "Direct contract with the employer",
+      phone_direct_title: "Payroll contract with the company or agency",
       phone_direct_sub: "Employers manage your contract, payroll taxes, and statutory coverage.",
       phone_shift_title: "Warehouse Order Picker (8h Shift)",
       phone_shift_co: "Brabant Logistics Hub · Tilburg",
@@ -122,17 +122,17 @@
       hero_kicker: "NEDERLAND · DIRECTE FLEXIBELE DIENSTEN",
       hero_h1_top: "Werk wanneer jij wilt.",
       hero_h1_accent: "Direct uitbetaald.",
-      hero_lead: "Flexibele magazijn-, EPT-, logistiek- en horecadiensten in heel Nederland — voor internationale en lokale werknemers. Altijd gratis, met een direct contract bij de werkgever.",
+      hero_lead: "Flexibele magazijn-, EPT-, logistiek- en horecadiensten in heel Nederland, voor internationale en lokale werknemers. Altijd gratis, en je werkt op de loonlijst.",
       store_ios_small: "DOWNLOAD IN DE",
       store_android_small: "ONTDEK HET OP",
       hero_companies_cta: "Voor Bedrijven →",
       m1_sub: "Altijd gratis voor werknemers",
-      m2_title: "Direct Contract",
+      m2_title: "Op de loonlijst",
       m2_sub: "Geen commissie per uur",
       m3_title: "Geen KVK Nodig",
       m3_sub: "Bekijk & reageer binnen minuten",
       phone_direct_kicker: "DIRECT IN DIENST",
-      phone_direct_title: "Direct contract met de werkgever",
+      phone_direct_title: "Op de loonlijst bij het bedrijf of uitzendbureau",
       phone_direct_sub: "Werkgevers regelen je contract, loonheffingen en wettelijke dekking.",
       phone_shift_title: "Magazijn Orderpicker (8u Dienst)",
       phone_shift_co: "Brabant Logistics Hub · Tilburg",
@@ -259,6 +259,20 @@
     document.querySelectorAll(".lang-option").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
     });
+    // Homepage-style dropdown on legal pages: keep the active state and pill in sync
+    document.querySelectorAll(".lang-dropdown .lang-option").forEach((btn) => {
+      const on = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("is-active", on);
+      const chk = btn.querySelector(".lang-check");
+      if (on && !chk) btn.insertAdjacentHTML("beforeend", '<span class="lang-check">&check;</span>');
+      if (!on && chk) chk.remove();
+    });
+    const pill = document.querySelector(".lang-pill-btn .lang-flag");
+    if (pill && document.body.classList.contains("legal-page")) {
+      pill.outerHTML = lang === "nl"
+        ? '<svg class="lang-flag" width="18" height="13" viewBox="0 0 60 36" aria-hidden="true"><clipPath id="plnl"><rect width="60" height="36" rx="3"/></clipPath><g clip-path="url(#plnl)"><rect width="60" height="12" fill="#AE1C28"/><rect y="12" width="60" height="12" fill="#FFFFFF"/><rect y="24" width="60" height="12" fill="#21468B"/></g></svg>'
+        : '<svg class="lang-flag" width="18" height="13" viewBox="0 0 60 36" aria-hidden="true"><clipPath id="plgb"><rect width="60" height="36" rx="3"/></clipPath><g clip-path="url(#plgb)"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/></g></svg>';
+    }
 
     // Legal page toggle sync
     document.querySelectorAll(".legal-doc").forEach((doc) => {

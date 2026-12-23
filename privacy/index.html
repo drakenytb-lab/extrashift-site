@@ -3,90 +3,133 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy (GDPR / AVG) — Extra Shift</title>
+  <title>Privacy Policy (GDPR / AVG) | Extra Shift</title>
   <meta name="description" content="How Extra Shift (Eenmanszaak, Tilburg, KVK 42249586) processes personal data in compliance with GDPR / AVG." />
   <link rel="canonical" href="https://extrashift.nl/privacy/" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Privacy Policy (GDPR / AVG) — Extra Shift" />
+  <meta property="og:title" content="Privacy Policy (GDPR / AVG) | Extra Shift" />
   <meta property="og:description" content="How Extra Shift (Eenmanszaak, Tilburg, KVK 42249586) processes personal data in compliance with GDPR / AVG." />
   <meta property="og:url" content="https://extrashift.nl/privacy/" />
   <meta property="og:image" content="https://extrashift.nl/og-image-1200x630.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/v5.css?v=5.3.8" />
 </head>
-<body>
-  <div class="wrap">
-    <header class="site-header lux-glass">
-      <div class="nav-left">
-        <a class="brand" href="/">
-          <img src="/logo.png" alt="Extra Shift" width="32" height="32" />
-          <span>Extra <b>Shift</b></span>
-        </a>
-      </div>
-      <nav class="main-nav" aria-label="Legal navigation">
-        <a href="/">Home</a>
-        <a href="/terms/">Terms &amp; Conditions</a>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/cookies/">Cookie Notice</a>
+<body class="legal-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/logo.png" alt="Extra Shift logo" width="38" height="24"  decoding="async" />
+        <span class="brand-wordmark">Extra <span>Shift</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/#workers">For Workers</a>
+        <a href="/#companies">For Companies</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
       </nav>
-      <div class="nav-right">
-        <div class="lang-wrap">
-          <button id="lang-toggle-btn" class="lang-btn lux-control" type="button" aria-haspopup="true" aria-expanded="false">
-            <span id="lang-current-flag" aria-hidden="true">🇬🇧</span>
+
+      <div class="header-actions">
+        <div class="lang-dropdown" data-lang-dropdown>
+          <button type="button" class="lang-pill-btn" aria-haspopup="true" aria-expanded="false" aria-label="Select language">
+            <svg class="lang-flag" width="18" height="13" viewBox="0 0 60 36" aria-hidden="true"><clipPath id="gb"><rect width="60" height="36" rx="3"/></clipPath><g clip-path="url(#gb)"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/></g></svg>
             <span id="lang-current-code">EN</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg class="lang-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div id="lang-menu" class="lang-menu" role="menu">
-            <button type="button" class="lang-option active" data-lang="en" role="menuitem"><span>🇬🇧 English</span><span>EN</span></button>
-            <button type="button" class="lang-option" data-lang="nl" role="menuitem"><span>🇳🇱 Nederlands</span><span>NL</span></button>
+          <div class="lang-menu" role="menu">
+            <button type="button" class="lang-option is-active" data-lang="en" lang="en" role="menuitem"><svg class="lang-flag" width="18" height="13" viewBox="0 0 60 36" aria-hidden="true"><clipPath id="lgb"><rect width="60" height="36" rx="3"/></clipPath><g clip-path="url(#lgb)"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English (EN)</span><span class="lang-check">&check;</span></button>
+            <button type="button" class="lang-option" data-lang="nl" lang="nl" role="menuitem"><svg class="lang-flag" width="18" height="13" viewBox="0 0 60 36" aria-hidden="true"><clipPath id="lnl"><rect width="60" height="36" rx="3"/></clipPath><g clip-path="url(#lnl)"><rect width="60" height="12" fill="#AE1C28"/><rect y="12" width="60" height="12" fill="#FFFFFF"/><rect y="24" width="60" height="12" fill="#21468B"/></g></svg><span>Nederlands (NL)</span></button>
           </div>
         </div>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="/portal/">Post a Shift</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="legal-shell lux-glass">
-      <div class="legal-top-bar">
-        <a href="/" class="btn-outline-pill" style="padding:8px 16px;font-size:13px;">← Back to extrashift.nl</a>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+      <a href="/#sectors">Sectors</a>
+      <a href="/#workers">For Workers</a>
+      <a href="/#companies">For Companies</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-full" href="/portal/">Post a Shift</a>
+  </div>
+
+  <main>
+    <section class="hero legal-hero">
+      <div class="container">
+      <div class="legal-doc legal-hero-copy active" data-doc-lang="en" lang="en">
+        <div class="eyebrow">Legal</div>
+        <h1 class="legal-hero-title">Privacy Policy: Extra Shift (GDPR / AVG)</h1>
+        <p class="legal-hero-sub">How Extra Shift handles personal data under the GDPR and AVG.</p>
+      </div>
+      <div class="legal-doc legal-hero-copy" data-doc-lang="nl" lang="nl">
+        <div class="eyebrow">Juridisch</div>
+        <h1 class="legal-hero-title">Privacyverklaring: Extra Shift (AVG / GDPR)</h1>
+        <p class="legal-hero-sub">Hoe Extra Shift omgaat met persoonsgegevens volgens de AVG en GDPR.</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+      <div class="legal-toolbar">
+        <a href="/" class="legal-back">&larr; <span class="legal-doc active" data-doc-lang="en">Back to extrashift.nl</span><span class="legal-doc" data-doc-lang="nl">Terug naar extrashift.nl</span></a>
         <div class="legal-lang-pills" role="tablist" aria-label="Document language">
-          <button type="button" class="active" data-lang="en">🇬🇧 English (EN)</button>
-          <button type="button" data-lang="nl">🇳🇱 Nederlands (NL)</button>
+          <button type="button" class="active" data-lang="en"><svg class="lang-flag" width="18" height="13" viewBox="0 0 60 36" aria-hidden="true"><clipPath id="pgb"><rect width="60" height="36" rx="3"/></clipPath><g clip-path="url(#pgb)"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></button>
+          <button type="button" data-lang="nl"><svg class="lang-flag" width="18" height="13" viewBox="0 0 60 36" aria-hidden="true"><clipPath id="pnl"><rect width="60" height="36" rx="3"/></clipPath><g clip-path="url(#pnl)"><rect width="60" height="12" fill="#AE1C28"/><rect y="12" width="60" height="12" fill="#FFFFFF"/><rect y="24" width="60" height="12" fill="#21468B"/></g></svg><span>Nederlands</span></button>
         </div>
       </div>
-
-      <article class="legal-doc active" data-doc-lang="en">
-<h1>Privacy Policy — Extra Shift (GDPR / AVG)</h1>
+        <article class="legal-doc active" data-doc-lang="en" lang="en">
+<div class="legal-draft-note" role="note"><span class="legal-draft-dot" aria-hidden="true"></span><strong>Pre-Staging Legal Draft</strong><span>Pending review by a Dutch lawyer.</span></div>
+      <nav class="legal-jump" aria-label="On this page"><span class="legal-jump-label">On this page</span>
+          <a class="legal-jump-pill" href="#en-1-data-controller">1. Data Controller</a>
+          <a class="legal-jump-pill" href="#en-2-strict-data-minimization-what-we-deliberately">2. Strict Data Minimization, What We Deliberately Do NOT Collect</a>
+          <a class="legal-jump-pill" href="#en-3-personal-data-we-collect-purposes">3. Personal Data We Collect &amp; Purposes</a>
+          <a class="legal-jump-pill" href="#en-4-legal-bases-for-processing-article-6-1-gdpr-av">4. Legal Bases for Processing (Article 6(1) GDPR / AVG)</a>
+          <a class="legal-jump-pill" href="#en-5-processors-independent-recipients-internationa">5. Processors, Independent Recipients &amp; International Transfers</a>
+          <a class="legal-jump-pill" href="#en-6-retention-periods">6. Retention Periods</a>
+          <a class="legal-jump-pill" href="#en-7-security-measures">7. Security Measures</a>
+          <a class="legal-jump-pill" href="#en-8-your-privacy-rights-articles-15-22-gdpr-avg">8. Your Privacy Rights (Articles 15–22 GDPR / AVG)</a>
+          <a class="legal-jump-pill" href="#en-9-changes-to-this-privacy-policy">9. Changes to This Privacy Policy</a>
+      </nav>
 <p><strong>Date:</strong> 22 December 2026<br /><strong>Website:</strong> <a href="https://extrashift.nl" target="_blank" rel="noopener noreferrer">https://extrashift.nl</a><br /><strong>Contact:</strong> <a href="mailto:info@extrashift.nl">info@extrashift.nl</a></p>
 <hr />
-<h2>1. Data Controller</h2>
+<h2 id="en-1-data-controller">1. Data Controller</h2>
 <p>Extra Shift respects your privacy and processes personal data in full compliance with the General Data Protection Regulation (<strong>GDPR</strong> / <em>Algemene verordening gegevensbescherming</em>, <strong>AVG</strong>) and the Dutch GDPR Implementation Act (<em>Uitvoeringswet AVG</em>, <strong>UAVG</strong>).</p>
 <p>The data controller (<em>verwerkingsverantwoordelijke</em>) responsible for the processing of your personal data on <code>https://extrashift.nl</code> and the Extra Shift mobile/web applications (the <strong>"Platform"</strong>) is:</p>
 <ul><li><strong>Trade name:</strong> Extra Shift</li><li><strong>Legal form:</strong> <em>Eenmanszaak</em> (sole proprietorship), owned by Hau Catalin Marian</li><li><strong>KVK number:</strong> 42249586</li><li><strong>BTW-id (VAT ID):</strong> NL005617198B42</li><li><strong>Registered address:</strong> Aphroditestraat 35, 5047 TW Tilburg, Netherlands</li><li><strong>Privacy contact email:</strong> <a href="mailto:info@extrashift.nl">info@extrashift.nl</a></li></ul>
 <hr />
-<h2>2. Strict Data Minimization — What We Deliberately Do NOT Collect</h2>
-<p>Extra Shift is built on <strong>privacy by design</strong> and strict data minimization. Because Extra Shift is a direct-hiring SaaS shift-listing platform — and <strong>not</strong> a temporary employment agency or payroll provider — we deliberately do <strong>NOT</strong> collect, request, or store any of the following sensitive or financial personal data on our website or in our app:</p>
+<h2 id="en-2-strict-data-minimization-what-we-deliberately">2. Strict Data Minimization: What We Deliberately Do NOT Collect</h2>
+<p>Extra Shift is built on <strong>privacy by design</strong> and strict data minimization. Because Extra Shift is a direct-hiring SaaS shift-listing platform, and <strong>not</strong> a temporary employment agency or payroll provider, we deliberately do <strong>NOT</strong> collect, request, or store any of the following sensitive or financial personal data on our website or in our app:</p>
 <ul><li><strong>NO copies of passports, identity cards, or residence permits</strong></li><li>*<em>NO BSN (</em>Burgerservicenummer<em> / Dutch citizen service number)</em>*</li><li><strong>NO Worker IBAN or bank account numbers</strong></li></ul>
 <h3>2.1 On-Site Identity Verification Indicator</h3>
 <p>Physical identity and right-to-work verification (<em>Wet arbeid vreemdelingen</em> / <em>Wet op de identificatieplicht</em>) is performed directly on site by the participating Employer. Extra Shift stores <strong>only</strong> a simple boolean/timestamp verification indicator (e.g., <code>ID checked on-site</code>) confirming that the Employer completed its on-site check, without ever uploading, scanning, or storing any identity document.</p>
 <h3>2.2 Profile Photo / Live Selfie (No Biometric Processing)</h3>
 <p>If a Worker chooses to upload a profile photo or live selfie, it is used <strong>strictly as an ordinary profile photograph</strong> so the Employer's floor supervisor can recognize the Worker on site. Extra Shift performs <strong>no automated facial recognition, no biometric template extraction, and no processing of biometric data</strong> within the meaning of Article 9 GDPR / AVG.</p>
 <hr />
-<h2>3. Personal Data We Collect &amp; Purposes</h2>
+<h2 id="en-3-personal-data-we-collect-purposes">3. Personal Data We Collect &amp; Purposes</h2>
 <h3>3.1 B2B Employers</h3>
-<ul><li><strong>Data collected:</strong> Company name, KVK number, BTW-id, business address, contact person's name, business email address, phone number, shift listings, shift management logs, and billing/Stripe payment metadata (payment method type, invoice status, VAT details — Extra Shift never stores full payment card numbers).</li><li><strong>Purposes:</strong> Account creation and KVK verification, publishing and managing shift listings, connecting with applicants, processing B2B payments via Stripe, issuing Dutch PDF VAT invoices, and fulfilling statutory tax obligations.</li></ul>
+<ul><li><strong>Data collected:</strong> Company name, KVK number, BTW-id, business address, contact person's name, business email address, phone number, shift listings, shift management logs, and billing/Stripe payment metadata (payment method type, invoice status, VAT details, Extra Shift never stores full payment card numbers).</li><li><strong>Purposes:</strong> Account creation and KVK verification, publishing and managing shift listings, connecting with applicants, processing B2B payments via Stripe, issuing Dutch PDF VAT invoices, and fulfilling statutory tax obligations.</li></ul>
 <h3>3.2 Workers</h3>
 <ul><li><strong>Data collected:</strong> Full name, email address, phone number (for SMS/OTP account verification), preferred city and travel radius, skills and self-declared safety certificates (such as EPT or forklift), optional profile photo, shift applications, shift history, on-site check indicator (<code>ID checked on-site</code>), and optional shift reminder/notification preferences.</li><li><strong>Purposes:</strong> Account creation and authentication, displaying relevant nearby shifts, transmitting shift applications to Employers, maintaining shift history, preventing platform abuse/no-shows, and sending optional shift reminders where consented.</li></ul>
 <h3>3.3 Website Visitors (<code>https://extrashift.nl</code>)</h3>
 <ul><li><strong>Data collected:</strong> Technical server logs (IP address, browser type, device metadata, request timestamps, error logs), messages submitted via contact forms or email, and strictly necessary functional cookies (see our Cookie Notice at <code>/cookies</code>).</li><li><strong>Purposes:</strong> Delivering the website reliably, protecting against abuse and DDoS/security incidents, responding to inquiries, and remembering language preference (<code>EN</code>/<code>NL</code>).</li></ul>
 <hr />
-<h2>4. Legal Bases for Processing (Article 6(1) GDPR / AVG)</h2>
+<h2 id="en-4-legal-bases-for-processing-article-6-1-gdpr-av">4. Legal Bases for Processing (Article 6(1) GDPR / AVG)</h2>
 <p>We process personal data solely on one or more of the following lawful bases:</p>
 <div class="legal-table-wrap"><table><thead><tr><th>Legal Basis</th><th>GDPR / AVG Article</th><th>Processing Activities</th></tr></thead><tbody><tr><td><strong>Performance of a contract</strong></td><td>Art. 6(1)(b)</td><td>Providing Platform accounts, publishing shifts, transmitting Worker applications to Employers, processing B2B plan subscriptions, and account support.</td></tr><tr><td><strong>Legal obligation</strong></td><td>Art. 6(1)(c)</td><td>Retaining B2B invoices and financial administration for <strong>7 years</strong> under Dutch tax law (<em>Algemene wet inzake rijksbelastingen</em> / <em>Belastingdienst</em> fiscal retention duty).</td></tr><tr><td><strong>Legitimate interest</strong></td><td>Art. 6(1)(f)</td><td>Platform security, server logging, preventing fraud, spam, and repeated unexcused no-shows, and defending legal claims (always balanced against your privacy rights).</td></tr><tr><td><strong>Consent</strong></td><td>Art. 6(1)(a)</td><td>Sending optional shift reminders or marketing communications, uploading an optional profile photo, and placing any non-essential cookies (if ever enabled). You may withdraw consent at any time with future effect.</td></tr></tbody></table></div>
 <hr />
-<h2>5. Processors, Independent Recipients &amp; International Transfers</h2>
+<h2 id="en-5-processors-independent-recipients-internationa">5. Processors, Independent Recipients &amp; International Transfers</h2>
 <p>We never sell your personal data. We share data strictly on a need-to-know basis with the following parties:</p>
 <h3>5.1 Core Data Processors (<em>Verwerkers</em>)</h3>
 <ul><li><strong>Stripe</strong> (Stripe Payments Europe, Ltd. / Stripe, Inc.): B2B payment processing (iDEAL, payment card, Apple Pay), fraud prevention, and automated Dutch PDF VAT invoicing.</li><li><strong>Supabase</strong> (Supabase, Inc.): Authentication (including OTP), relational database hosting, and backend Platform infrastructure.</li></ul>
@@ -96,14 +139,14 @@
 <h3>5.3 International Data Transfers</h3>
 <p>Extra Shift prioritizes hosting and storing personal data within the <strong>European Economic Area (EEA)</strong>. Where a sub-processor (such as Stripe or Supabase) processes or transfers limited personal data outside the EEA (for example, to the United States), such transfers are safeguarded by an <strong>EU adequacy decision</strong> (including the <strong>EU-US Data Privacy Framework</strong>) and/or <strong>European Commission Standard Contractual Clauses (SCCs)</strong> supplemented by appropriate technical and organizational measures.</p>
 <hr />
-<h2>6. Retention Periods</h2>
+<h2 id="en-6-retention-periods">6. Retention Periods</h2>
 <p>We do not keep personal data longer than necessary for the purposes for which it was collected or as required by Dutch law:</p>
 <div class="legal-table-wrap"><table><thead><tr><th>Data Category</th><th>Retention Period</th></tr></thead><tbody><tr><td><strong>Active Employer &amp; Worker accounts</strong></td><td>Retained for the duration of the active account.</td></tr><tr><td><strong>Deleted accounts</strong> (<code>Delete account</code> in app or via <code>info@extrashift.nl</code>)</td><td>Permanently erased or irreversibly anonymized within <strong>30 days</strong> of deletion request (excluding legally required fiscal records).</td></tr><tr><td><strong>B2B invoices &amp; financial/VAT records</strong></td><td>Retained for <strong>7 years</strong> from the end of the relevant financial year, as required by Dutch tax law (<em>Algemene wet inzake rijksbelastingen</em> / <em>Belastingdienst</em>).</td></tr><tr><td><strong>Contact inquiries &amp; support emails</strong></td><td>Retained for up to <strong>12 months</strong> after resolution of the inquiry, unless needed longer for an ongoing dispute.</td></tr><tr><td><strong>Technical security &amp; server logs</strong></td><td>Retained for up to <strong>90 days</strong> for security monitoring and troubleshooting.</td></tr></tbody></table></div>
 <hr />
-<h2>7. Security Measures</h2>
+<h2 id="en-7-security-measures">7. Security Measures</h2>
 <p>Extra Shift implements appropriate technical and organizational measures under Article 32 GDPR / AVG, including encrypted data transmission (TLS/HTTPS), encrypted database storage and role-based access controls via Supabase, OTP authentication, strict separation between B2B billing (handled by Stripe) and Worker data, and strict minimization so high-risk identifiers (ID copies, BSN, Worker IBAN) are never stored on our servers.</p>
 <hr />
-<h2>8. Your Privacy Rights (Articles 15–22 GDPR / AVG)</h2>
+<h2 id="en-8-your-privacy-rights-articles-15-22-gdpr-avg">8. Your Privacy Rights (Articles 15–22 GDPR / AVG)</h2>
 <p>Under the GDPR / AVG, you have the following rights regarding your personal data:</p>
 <ul><li><strong>Right of access (Art. 15):</strong> Request a copy of the personal data we hold about you.</li><li><strong>Right to rectification (Art. 16):</strong> Have inaccurate or incomplete personal data corrected.</li><li><strong>Right to erasure / "right to be forgotten" (Art. 17):</strong> Delete your account directly in the app via <strong>Delete account</strong> or request deletion via email (subject to statutory retention duties such as the 7-year tax obligation for B2B invoices).</li><li><strong>Right to restriction of processing (Art. 18):</strong> Request temporary restriction of processing in specific circumstances.</li><li><strong>Right to data portability (Art. 20):</strong> Receive personal data you provided to us in a structured, commonly used, machine-readable format.</li><li><strong>Right to object (Art. 21):</strong> Object to processing based on our legitimate interests.</li><li><strong>Right to withdraw consent (Art. 7(3)):</strong> Withdraw consent at any time without affecting the lawfulness of prior processing.</li></ul>
 <p>To exercise any of these rights, email <a href="mailto:info@extrashift.nl">info@extrashift.nl</a>. We will respond within <strong>one (1) month</strong> in accordance with Article 12(3) GDPR.</p>
@@ -111,41 +154,52 @@
 <p>If you believe we have not handled your personal data lawfully, you have the right to lodge a complaint with the Dutch Data Protection Authority (<strong>Autoriteit Persoonsgegevens</strong>, AP):</p>
 <ul><li><strong>Website:</strong> <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer">https://autoriteitpersoonsgegevens.nl</a></li></ul>
 <hr />
-<h2>9. Changes to This Privacy Policy</h2>
+<h2 id="en-9-changes-to-this-privacy-policy">9. Changes to This Privacy Policy</h2>
 <p>We may update this Privacy Policy to reflect changes in our Platform or applicable law. The most recent version is always published at <code>https://extrashift.nl/privacy</code> with its effective date. Material changes will be communicated to registered users via email or in-app notice.</p>
 <hr />
-<p><strong>Contact:</strong> Extra Shift — Aphroditestraat 35, 5047 TW Tilburg, Netherlands | KVK: 42249586 | BTW-id: NL005617198B42 | Email: <a href="mailto:info@extrashift.nl">info@extrashift.nl</a></p>
+<p><strong>Contact:</strong> Extra Shift, Aphroditestraat 35, 5047 TW Tilburg, Netherlands | KVK: 42249586 | BTW-id: NL005617198B42 | Email: <a href="mailto:info@extrashift.nl">info@extrashift.nl</a></p>
       </article>
-      <article class="legal-doc" data-doc-lang="nl">
-<h2>Privacyverklaring — Extra Shift (AVG / GDPR)</h2>
+        <article class="legal-doc" data-doc-lang="nl" lang="nl">
+<div class="legal-draft-note" role="note"><span class="legal-draft-dot" aria-hidden="true"></span><strong>Juridisch concept (pre-staging)</strong><span>In afwachting van controle door een Nederlandse jurist.</span></div>
+      <nav class="legal-jump" aria-label="Op deze pagina"><span class="legal-jump-label">Op deze pagina</span>
+          <a class="legal-jump-pill" href="#nl-1-verwerkingsverantwoordelijke">1. Verwerkingsverantwoordelijke</a>
+          <a class="legal-jump-pill" href="#nl-2-strikte-dataminimalisatie-wat-wij-bewust-niet">2. Strikte dataminimalisatie, Wat wij bewust NIET verzamelen</a>
+          <a class="legal-jump-pill" href="#nl-3-welke-persoonsgegevens-wij-verwerken-en-voor-w">3. Welke persoonsgegevens wij verwerken en voor welke doeleinden</a>
+          <a class="legal-jump-pill" href="#nl-4-rechtsgrondslagen-voor-verwerking-artikel-6-li">4. Rechtsgrondslagen voor verwerking (Artikel 6 lid 1 AVG)</a>
+          <a class="legal-jump-pill" href="#nl-5-verwerkers-zelfstandige-ontvangers-en-doorgift">5. Verwerkers, zelfstandige ontvangers en doorgifte buiten de EER</a>
+          <a class="legal-jump-pill" href="#nl-6-bewaartermijnen">6. Bewaartermijnen</a>
+          <a class="legal-jump-pill" href="#nl-7-beveiligingsmaatregelen">7. Beveiligingsmaatregelen</a>
+          <a class="legal-jump-pill" href="#nl-8-uw-privacyrechten-artikelen-15-22-avg">8. Uw privacyrechten (Artikelen 15–22 AVG)</a>
+          <a class="legal-jump-pill" href="#nl-9-wijzigingen-in-deze-privacyverklaring">9. Wijzigingen in deze Privacyverklaring</a>
+      </nav>
 <p><strong>Datum:</strong> 22 december 2026<br /><strong>Website:</strong> <a href="https://extrashift.nl" target="_blank" rel="noopener noreferrer">https://extrashift.nl</a><br /><strong>Contact:</strong> <a href="mailto:info@extrashift.nl">info@extrashift.nl</a></p>
 <hr />
-<h2>1. Verwerkingsverantwoordelijke</h2>
+<h2 id="nl-1-verwerkingsverantwoordelijke">1. Verwerkingsverantwoordelijke</h2>
 <p>Extra Shift respecteert uw privacy en verwerkt persoonsgegevens volledig in overeenstemming met de Algemene verordening gegevensbescherming (<strong>AVG</strong> / GDPR) en de Uitvoeringswet AVG (<strong>UAVG</strong>).</p>
 <p>De verwerkingsverantwoordelijke voor de verwerking van uw persoonsgegevens op <code>https://extrashift.nl</code> en in de mobiele en webapplicaties van Extra Shift (het <strong>"Platform"</strong>) is:</p>
 <ul><li><strong>Handelsnaam:</strong> Extra Shift</li><li><strong>Rechtsvorm:</strong> Eenmanszaak, eigenaar: Hau Catalin Marian</li><li><strong>KVK-nummer:</strong> 42249586</li><li><strong>BTW-id:</strong> NL005617198B42</li><li><strong>Vestigingsadres:</strong> Aphroditestraat 35, 5047 TW Tilburg, Nederland</li><li><strong>E-mailadres voor privacyvragen:</strong> <a href="mailto:info@extrashift.nl">info@extrashift.nl</a></li></ul>
 <hr />
-<h2>2. Strikte dataminimalisatie — Wat wij bewust NIET verzamelen</h2>
-<p>Extra Shift is ontworpen volgens het principe van <strong>privacy by design</strong> en strikte dataminimalisatie. Omdat Extra Shift een direct-hiring SaaS-platform voor shiftplaatsing is — en <strong>geen</strong> uitzendbureau of payrollbedrijf — verzamelen, vragen en bewaren wij bewust <strong>GEEN</strong> van de volgende gevoelige of financiële persoonsgegevens op onze website of in onze app:</p>
+<h2 id="nl-2-strikte-dataminimalisatie-wat-wij-bewust-niet">2. Strikte dataminimalisatie: Wat wij bewust NIET verzamelen</h2>
+<p>Extra Shift is ontworpen volgens het principe van <strong>privacy by design</strong> en strikte dataminimalisatie. Omdat Extra Shift een direct-hiring SaaS-platform voor shiftplaatsing is, en <strong>geen</strong> uitzendbureau of payrollbedrijf, verzamelen, vragen en bewaren wij bewust <strong>GEEN</strong> van de volgende gevoelige of financiële persoonsgegevens op onze website of in onze app:</p>
 <ul><li><strong>GEEN kopieën van paspoorten, identiteitskaarten of verblijfsvergunningen</strong></li><li><strong>GEEN BSN (Burgerservicenummer)</strong></li><li><strong>GEEN IBAN of bankrekeningnummers van Werkers</strong></li></ul>
 <h3>2.1 Indicator voor fysieke identiteitscontrole op locatie</h3>
 <p>De fysieke identiteits- en werkvergunningscontrole (<em>Wet arbeid vreemdelingen</em> / <em>Wet op de identificatieplicht</em>) wordt rechtstreeks op locatie uitgevoerd door de deelnemende Werkgever. Extra Shift slaat <strong>uitsluitend</strong> een eenvoudige verificatie-indicator met tijdstempel op (<code>ID checked on-site</code>) ter bevestiging dat de Werkgever de controle op locatie heeft uitgevoerd, zonder ooit enig identiteitsdocument te uploaden, scannen of bewaren.</p>
 <h3>2.2 Profielfoto / live selfie (geen biometrische verwerking)</h3>
 <p>Indien een Werker ervoor kiest een profielfoto of live selfie te uploaden, wordt deze <strong>uitsluitend gebruikt als gewone profielfoto</strong> zodat de leidinggevende op locatie de Werker kan herkennen. Extra Shift voert <strong>geen geautomatiseerde gezichtsherkenning, geen biometrische kenmerkextractie en geen verwerking van biometrische gegevens</strong> uit in de zin van artikel 9 AVG.</p>
 <hr />
-<h2>3. Welke persoonsgegevens wij verwerken en voor welke doeleinden</h2>
+<h2 id="nl-3-welke-persoonsgegevens-wij-verwerken-en-voor-w">3. Welke persoonsgegevens wij verwerken en voor welke doeleinden</h2>
 <h3>3.1 Zakelijke Werkgevers (B2B)</h3>
-<ul><li><strong>Gegevens:</strong> Bedrijfsnaam, KVK-nummer, BTW-id, vestigingsadres, naam, zakelijk e-mailadres en telefoonnummer van de contactpersoon, geplaatste shifts, shiftbeheerlogs en facturatie-/betaalmetadata van Stripe (betaalmethode, factuurstatus, btw-gegevens — Extra Shift slaat nooit volledige betaalkaartnummers op).</li><li><strong>Doeleinden:</strong> Accountaanmaak en KVK-verificatie, plaatsen en beheren van shifts, in contact brengen met sollicitanten, verwerken van B2B-betalingen via Stripe, verstrekken van Nederlandse pdf-btw-facturen en naleving van de fiscale bewaarplicht.</li></ul>
+<ul><li><strong>Gegevens:</strong> Bedrijfsnaam, KVK-nummer, BTW-id, vestigingsadres, naam, zakelijk e-mailadres en telefoonnummer van de contactpersoon, geplaatste shifts, shiftbeheerlogs en facturatie-/betaalmetadata van Stripe (betaalmethode, factuurstatus, btw-gegevens, Extra Shift slaat nooit volledige betaalkaartnummers op).</li><li><strong>Doeleinden:</strong> Accountaanmaak en KVK-verificatie, plaatsen en beheren van shifts, in contact brengen met sollicitanten, verwerken van B2B-betalingen via Stripe, verstrekken van Nederlandse pdf-btw-facturen en naleving van de fiscale bewaarplicht.</li></ul>
 <h3>3.2 Werkers</h3>
 <ul><li><strong>Gegevens:</strong> Volledige naam, e-mailadres, telefoonnummer (voor sms-/OTP-verificatie), voorkeursstad en reisradius, vaardigheden en zelf opgegeven veiligheidscertificaten (zoals EPT of heftruck), optionele profielfoto, shiftaanmeldingen, shifthistorie, verificatie-indicator (<code>ID checked on-site</code>) en optionele voorkeuren voor shiftherinneringen.</li><li><strong>Doeleinden:</strong> Accountaanmaak en authenticatie, tonen van relevante shifts in de omgeving, doorsturen van aanmeldingen naar Werkgevers, bijhouden van shifthistorie, voorkomen van misbruik en no-shows, en het verzenden van optionele herinneringen indien u daarvoor toestemming heeft gegeven.</li></ul>
 <h3>3.3 Websitebezoekers (<code>https://extrashift.nl</code>)</h3>
 <ul><li><strong>Gegevens:</strong> Technische serverlogs (IP-adres, browsertype, apparaatmetadata, tijdstempels en foutmeldingen), berichten verzonden via contactformulieren of e-mail, en strikt noodzakelijke functionele cookies (zie onze Cookieverklaring op <code>/cookies</code>).</li><li><strong>Doeleinden:</strong> Betrouwbare werking van de website, beveiliging tegen misbruik en cyberincidenten, beantwoorden van vragen en onthouden van de taalvoorkeur (<code>EN</code>/<code>NL</code>).</li></ul>
 <hr />
-<h2>4. Rechtsgrondslagen voor verwerking (Artikel 6 lid 1 AVG)</h2>
+<h2 id="nl-4-rechtsgrondslagen-voor-verwerking-artikel-6-li">4. Rechtsgrondslagen voor verwerking (Artikel 6 lid 1 AVG)</h2>
 <p>Wij verwerken persoonsgegevens uitsluitend op basis van een of meer van de volgende wettelijke grondslagen:</p>
 <div class="legal-table-wrap"><table><thead><tr><th>Grondslag</th><th>Artikel AVG</th><th>Verwerkingsactiviteiten</th></tr></thead><tbody><tr><td><strong>Uitvoering van een overeenkomst</strong></td><td>Art. 6 lid 1 sub b</td><td>Aanbieden van Platformaccounts, plaatsen van shifts, doorgeven van aanmeldingen aan Werkgevers, uitvoeren van B2B-abonnementen en ondersteuning.</td></tr><tr><td><strong>Wettelijke verplichting</strong></td><td>Art. 6 lid 1 sub c</td><td>Bewaren van B2B-facturen en financiële administratie gedurende <strong>7 jaar</strong> op grond van de fiscale bewaarplicht (<em>Algemene wet inzake rijksbelastingen</em> / Belastingdienst).</td></tr><tr><td><strong>Gerechtvaardigd belang</strong></td><td>Art. 6 lid 1 sub f</td><td>Platformbeveiliging, serverlogging, voorkomen van fraude, spam en herhaalde no-shows, en het verdedigen van rechtsvorderingen (steeds afgewogen tegen uw privacybelang).</td></tr><tr><td><strong>Toestemming</strong></td><td>Art. 6 lid 1 sub a</td><td>Verzenden van optionele herinneringen of marketingberichten, uploaden van een optionele profielfoto en het plaatsen van eventuele niet-essentiële cookies (indien ooit geactiveerd). U kunt uw toestemming te allen tijde intrekken.</td></tr></tbody></table></div>
 <hr />
-<h2>5. Verwerkers, zelfstandige ontvangers en doorgifte buiten de EER</h2>
+<h2 id="nl-5-verwerkers-zelfstandige-ontvangers-en-doorgift">5. Verwerkers, zelfstandige ontvangers en doorgifte buiten de EER</h2>
 <p>Wij verkopen uw persoonsgegevens nooit. Wij delen gegevens uitsluitend op <em>need-to-know</em>-basis met de volgende partijen:</p>
 <h3>5.1 Kernverwerkers (<em>Verwerkers</em>)</h3>
 <ul><li><strong>Stripe</strong> (Stripe Payments Europe, Ltd. / Stripe, Inc.): B2B-betalingsverwerking (iDEAL, betaalkaart, Apple Pay), fraudepreventie en geautomatiseerde Nederlandse pdf-btw-facturatie.</li><li><strong>Supabase</strong> (Supabase, Inc.): Authenticatie (inclusief OTP), databasehosting en backend-infrastructuur van het Platform.</li></ul>
@@ -153,16 +207,16 @@
 <h3>5.2 Deelnemende Werkgevers (zelfstandig verwerkingsverantwoordelijken)</h3>
 <p>Wanneer een Werker zich aanmeldt voor een shift, worden de relevante profielgegevens van de Werker (naam, contactgegevens, opgegeven vaardigheden/certificaten, optionele profielfoto) gedeeld met de betreffende <strong>Werkgever</strong>. Vanaf dat moment handelt de Werkgever als <strong>zelfstandig verwerkingsverantwoordelijke</strong> voor het beoordelen van de aanmelding, de fysieke ID-controle op locatie, het sluiten van de directe arbeids- of oproepovereenkomst en de loonbetaling. Voor zover Extra Shift in het kader van specifieke SaaS-functionaliteiten persoonsgegevens namens een Werkgever verwerkt, is een standaard <strong>Verwerkersovereenkomst (DPA)</strong> op verzoek beschikbaar via <a href="mailto:info@extrashift.nl">info@extrashift.nl</a>.</p>
 <h3>5.3 Internationale doorgifte van gegevens</h3>
-<p>Extra Shift geeft prioriteit aan hosting en opslag van persoonsgegevens binnen de <strong>Europese Economische Ruimte (EER)</strong>. Indien een subverwerker (zoals Stripe of Supabase) beperkte gegevens buiten de EER verwerkt (bijvoorbeeld in de Verenigde Staten), geschiedt deze doorgifte uitsluitend op basis van een <strong>EU-adequaatheidsbesluit</strong> (waaronder het <strong>EU-US Data Privacy Framework</strong>) en/of <strong>Europese Modelcontractbepalingen (Standard Contractual Clauses — SCC's)</strong> aangevuld met passende technische en organisatorische waarborgen.</p>
+<p>Extra Shift geeft prioriteit aan hosting en opslag van persoonsgegevens binnen de <strong>Europese Economische Ruimte (EER)</strong>. Indien een subverwerker (zoals Stripe of Supabase) beperkte gegevens buiten de EER verwerkt (bijvoorbeeld in de Verenigde Staten), geschiedt deze doorgifte uitsluitend op basis van een <strong>EU-adequaatheidsbesluit</strong> (waaronder het <strong>EU-US Data Privacy Framework</strong>) en/of <strong>Europese Modelcontractbepalingen (Standard Contractual Clauses, SCC's)</strong> aangevuld met passende technische en organisatorische waarborgen.</p>
 <hr />
-<h2>6. Bewaartermijnen</h2>
+<h2 id="nl-6-bewaartermijnen">6. Bewaartermijnen</h2>
 <p>Wij bewaren persoonsgegevens niet langer dan noodzakelijk voor het doel waarvoor zij zijn verzameld of zolang de Nederlandse wet ons daartoe verplicht:</p>
 <div class="legal-table-wrap"><table><thead><tr><th>Gegevenscategorie</th><th>Bewaartermijn</th></tr></thead><tbody><tr><td><strong>Actieve Werkgevers- en Werkersaccounts</strong></td><td>Gedurende de looptijd van het actieve account.</td></tr><tr><td><strong>Verwijderde accounts</strong> (<code>Account verwijderen</code> / <em>Delete account</em> in de app of via <code>info@extrashift.nl</code>)</td><td>Definitief gewist of onomkeerbaar geanonimiseerd binnen <strong>30 dagen</strong> na het verwijderverzoek (behoudens wettelijk verplichte fiscale gegevens).</td></tr><tr><td><strong>B2B-facturen en fiscale/btw-administratie</strong></td><td><strong>7 jaar</strong> na afloop van het betreffende boekjaar conform de Nederlandse fiscale bewaarplicht (<em>Algemene wet inzake rijksbelastingen</em> / Belastingdienst).</td></tr><tr><td><strong>Contactverzoeken en supportberichten</strong></td><td>Maximaal <strong>12 maanden</strong> na afhandeling van het verzoek, tenzij langer nodig bij een lopend geschil.</td></tr><tr><td><strong>Technische beveiligings- en serverlogs</strong></td><td>Maximaal <strong>90 dagen</strong> voor beveiligingsmonitoring en storingsanalyse.</td></tr></tbody></table></div>
 <hr />
-<h2>7. Beveiligingsmaatregelen</h2>
+<h2 id="nl-7-beveiligingsmaatregelen">7. Beveiligingsmaatregelen</h2>
 <p>Extra Shift treft passende technische en organisatorische maatregelen conform artikel 32 AVG, waaronder versleutelde gegevensoverdracht (TLS/HTTPS), versleutelde databaseopslag en toegangsbeheer op basis van rollen via Supabase, OTP-authenticatie, strikte scheiding tussen B2B-facturatie (verwerkt via Stripe) en Werkersgegevens, en strikte dataminimalisatie waardoor hoog-risicogegevens (ID-kopieën, BSN, Werkers-IBAN) nooit op onze servers worden opgeslagen.</p>
 <hr />
-<h2>8. Uw privacyrechten (Artikelen 15–22 AVG)</h2>
+<h2 id="nl-8-uw-privacyrechten-artikelen-15-22-avg">8. Uw privacyrechten (Artikelen 15–22 AVG)</h2>
 <p>Op grond van de AVG heeft u de volgende rechten met betrekking tot uw persoonsgegevens:</p>
 <ul><li><strong>Recht op inzage (art. 15):</strong> Opvragen welke persoonsgegevens wij van u verwerken.</li><li><strong>Recht op rectificatie (art. 16):</strong> Onjuiste of onvolledige persoonsgegevens laten aanpassen.</li><li><strong>Recht op gegevenswissing / "recht op vergetelheid" (art. 17):</strong> Uw account rechtstreeks verwijderen via <strong>Account verwijderen</strong> (<em>Delete account</em>) in de app of per e-mail (met uitzondering van gegevens die onder een wettelijke bewaarplicht vallen, zoals de 7-jarige fiscale bewaarplicht voor B2B-facturen).</li><li><strong>Recht op beperking van de verwerking (art. 18):</strong> Tijdelijke beperking van de verwerking verzoeken in bepaalde gevallen.</li><li><strong>Recht op overdraagbaarheid van gegevens (art. 20):</strong> Door u verstrekte gegevens in een gestructureerd, gangbaar en machineleesbaar formaat ontvangen.</li><li><strong>Recht van bezwaar (art. 21):</strong> Bezwaar maken tegen verwerkingen op basis van gerechtvaardigd belang.</li><li><strong>Recht om toestemming in te trekken (art. 7 lid 3):</strong> Een gegeven toestemming op elk moment intrekken zonder terugwerkende kracht.</li></ul>
 <p>Om een van deze rechten uit te oefenen, kunt u een e-mail sturen naar <a href="mailto:info@extrashift.nl">info@extrashift.nl</a>. Wij reageren binnen <strong>één (1) maand</strong> conform artikel 12 lid 3 AVG.</p>
@@ -170,26 +224,70 @@
 <p>Indien u van mening bent dat wij niet rechtmatig met uw persoonsgegevens omgaan, heeft u het recht een klacht in te dienen bij de <strong>Autoriteit Persoonsgegevens (AP)</strong>:</p>
 <ul><li><strong>Website:</strong> <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer">https://autoriteitpersoonsgegevens.nl</a></li></ul>
 <hr />
-<h2>9. Wijzigingen in deze Privacyverklaring</h2>
+<h2 id="nl-9-wijzigingen-in-deze-privacyverklaring">9. Wijzigingen in deze Privacyverklaring</h2>
 <p>Wij kunnen deze Privacyverklaring aanpassen bij wijzigingen in ons Platform of in de toepasselijke wetgeving. De meest actuele versie is steeds beschikbaar op <code>https://extrashift.nl/privacy</code> met vermelding van de datum. Wezenlijke wijzigingen worden aan geregistreerde gebruikers medegedeeld per e-mail of via een melding in het Platform.</p>
 <hr />
-<p><strong>Contact:</strong> Extra Shift — Aphroditestraat 35, 5047 TW Tilburg, Nederland | KVK: 42249586 | BTW-id: NL005617198B42 | E-mail: <a href="mailto:info@extrashift.nl">info@extrashift.nl</a></p>
+<p><strong>Contact:</strong> Extra Shift, Aphroditestraat 35, 5047 TW Tilburg, Nederland | KVK: 42249586 | BTW-id: NL005617198B42 | E-mail: <a href="mailto:info@extrashift.nl">info@extrashift.nl</a></p>
       </article>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <footer class="site-footer lux-glass">
-      <div>
-        <strong>Extra Shift (Eenmanszaak)</strong> · KVK 42249586 · BTW NL005617198B42 · Aphroditestraat 35, 5047 TW Tilburg, Netherlands
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img class="brand-logo" src="/logo.png" alt="Extra Shift logo" width="38" height="24" loading="lazy"  decoding="async" />
+            <span class="brand-wordmark">Extra <span>Shift</span></span>
+          </a>
+          <p class="footer-desc">
+            Flexible shifts across every sector in the Netherlands. Payroll contracts, &euro;0.00 for workers, flat pricing for companies.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="/app/">Download the App (iOS &amp; Android)</a></li>
+            <li><a href="/portal/">Employer Portal</a></li>
+            <li><a href="/#sectors">Sectors</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="https://www.trustpilot.com/review/extrashift.nl" rel="noopener noreferrer" target="_blank">Trustpilot Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Contact</h4>
+          <div class="footer-meta">
+            Extra Shift<br />
+            Aphroditestraat 35, 5047 TW Tilburg<br />
+            KVK 42249586<br />
+            BTW-id NL005617198B42<br />
+            <a href="mailto:info@extrashift.nl">info@extrashift.nl</a><br />
+            <a href="tel:+31685638137">+31 6 8563 8137</a>
+          </div>
+        </div>
       </div>
-      <div>
-        <a href="mailto:info@extrashift.nl">info@extrashift.nl</a> ·
-        <a href="/privacy/">Privacy Policy</a> ·
-        <a href="/terms/">Terms &amp; Conditions</a> ·
-        <a href="/cookies/">Cookie Notice</a> ·
-        SaaS Platform (not an uitzendbureau)
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Extra Shift. All rights reserved.</span>
+        <span>Built in Tilburg, Netherlands &middot; <a href="/nl/" lang="nl">Nederlands</a></span>
       </div>
-    </footer>
-  </div>
-  <script src="/assets/i18n.js" defer></script>
+    </div>
+  </footer>
+
+  <script src="/assets/v5.js?v=5.3.8" defer></script>
+  <script src="/assets/i18n.js?v=5.3.8" defer></script>
 </body>
 </html>
