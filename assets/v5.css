@@ -1949,3 +1949,96 @@ button, input, select {
   .hero-micro-links .micro-sep { display: none; }
   .slider-val, #shifts-value { white-space: nowrap; font-size: 18px; }
 }
+
+/* ==========================================================================
+   v5.2 White + Electric Violet light system (matches Extra Shift iOS app)
+   ========================================================================== */
+:root{--lavender-bg:#F7F4FF;--footer-bg:#1E1042;}
+body{background:#FFFFFF;}
+.site-header{background:rgba(255,255,255,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(121,60,228,0.14);box-shadow:0 4px 24px rgba(121,60,228,0.06);}
+.brand-wordmark{color:#0F0E17;}
+.brand-wordmark span{color:#793CE4;}
+.nav-links a{color:#2A2838;}
+.nav-links a:hover,.nav-links a:focus-visible{color:#793CE4;}
+.lang-switch{background:#F2ECFF;border-color:rgba(121,60,228,0.18);}
+.lang-switch a{color:#525066;}
+.lang-switch a.is-active{background:#793CE4;color:#FFFFFF;}
+.nav-toggle{background:#F2ECFF;border-color:rgba(121,60,228,0.2);color:#0F0E17;}
+.mobile-drawer{background:rgba(255,255,255,0.98);}
+.mobile-drawer-links a{color:#0F0E17;border-color:rgba(121,60,228,0.12);}
+.btn-primary{box-shadow:0 8px 22px rgba(121,60,228,0.28);}
+.hero{background:linear-gradient(160deg,#FFFFFF 0%,#F7F4FF 45%,#EDE4FF 100%);color:#0F0E17;}
+.hero::before{background:radial-gradient(circle at 80% 30%,rgba(121,60,228,0.26) 0%,transparent 44%),radial-gradient(circle at 62% 85%,rgba(157,107,255,0.20) 0%,transparent 40%),radial-gradient(circle at 8% 10%,rgba(196,181,253,0.32) 0%,transparent 38%);}
+.hero::after{background-image:linear-gradient(rgba(121,60,228,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(121,60,228,0.045) 1px,transparent 1px);}
+.hero-title{color:#0F0E17;}
+.hero-title .accent{color:#793CE4;background:linear-gradient(90deg,#793CE4,#9D6BFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{color:#4A4760;}
+.mode-switch{background:#EDE4FF;border-color:rgba(121,60,228,0.18);}
+.mode-btn{color:#4A4760;}
+.mode-btn.is-active{background:#793CE4;color:#FFFFFF;box-shadow:0 6px 18px rgba(121,60,228,0.35);}
+.hero-bar{border:1px solid rgba(121,60,228,0.28);box-shadow:0 18px 44px rgba(121,60,228,0.18),0 0 0 6px rgba(121,60,228,0.06);}
+.hero-micro-links{color:#525066;}
+.hero-micro-links a{color:#793CE4;}
+.hero-micro-links a:hover{color:#5B21B6;}
+.shift-card{border:5px solid #FFFFFF;background:#FFFFFF;box-shadow:0 30px 60px rgba(91,33,182,0.28),0 10px 22px rgba(121,60,228,0.18);}
+.proof-tile{background:rgba(255,255,255,0.82);border:1px solid rgba(121,60,228,0.16);box-shadow:0 12px 30px rgba(121,60,228,0.10);}
+.proof-tile:hover{background:#FFFFFF;border-color:rgba(121,60,228,0.36);}
+.proof-icon{background:#793CE4;border-color:#793CE4;color:#FFFFFF;}
+.proof-tile h2,.proof-tile h3{color:#0F0E17;}
+.proof-tile p{color:#525066;}
+.proof-tile.is-lead{background:linear-gradient(135deg,#FFFFFF 0%,#F2ECFF 100%);border-color:rgba(121,60,228,0.45);box-shadow:0 16px 38px rgba(121,60,228,0.20);}
+.marquee-band{background:#793CE4;}
+.marquee-chip{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#FFFFFF;}
+.marquee-dot{background:#FFFFFF;}
+.marquee-chip.is-highlight{background:#FFFFFF;border-color:#FFFFFF;color:#5B21B6;}
+.section-dark{background:linear-gradient(160deg,#FFFFFF 0%,#F7F4FF 55%,#F2ECFF 100%);color:#0F0E17;}
+.section-dark .eyebrow{color:#793CE4;}
+.section-dark .section-sub{color:#525066;}
+.section-dark .section-title,.section-dark h2{color:#0F0E17;}
+.benefit-list li{color:#2A2838;}
+.benefit-check{background:rgba(16,185,129,0.14);color:#059669;}
+.section-dark .btn-glass{background:#793CE4;color:#FFFFFF;border-color:#793CE4;box-shadow:0 8px 22px rgba(121,60,228,0.28);}
+.section-dark .btn-glass:hover{background:#672AD3;}
+.calc-card{background:linear-gradient(150deg,#793CE4 0%,#6D28D9 50%,#5B21B6 100%);border:1px solid rgba(255,255,255,0.2);box-shadow:0 30px 70px rgba(91,33,182,0.35);}
+.calc-badge{background:rgba(255,255,255,0.18);color:#FFFFFF;border-color:rgba(255,255,255,0.3);}
+.slider-top{color:rgba(255,255,255,0.9);}
+.slider-val{color:#FFFFFF;}
+.calc-range{background:rgba(255,255,255,0.28);}
+.calc-box{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.2);}
+.calc-box.is-es{background:#FFFFFF;border-color:#FFFFFF;}
+.calc-box.is-es .calc-box-label,.calc-box.is-es .calc-box-note{color:#525066;}
+.calc-box.is-es .calc-box-num{color:#5B21B6;}
+.calc-box-label{color:rgba(255,255,255,0.85);}
+.calc-box-note{color:rgba(255,255,255,0.78);}
+.calc-savings-banner{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.32);}
+.calc-savings-label{color:#FFFFFF;}
+.calc-savings-num{color:#FFFFFF;}
+.calc-footnote{color:rgba(255,255,255,0.78);}
+.price-card{border:1px solid rgba(121,60,228,0.16);box-shadow:0 14px 34px rgba(121,60,228,0.08);}
+.price-card.is-featured{background:linear-gradient(155deg,#793CE4 0%,#6D28D9 55%,#5B21B6 100%);border-color:transparent;box-shadow:0 30px 70px rgba(91,33,182,0.38),0 0 0 6px rgba(121,60,228,0.10);}
+.site-footer{background:linear-gradient(160deg,#2E1065 0%,#1E1042 100%);color:rgba(255,255,255,0.82);}
+.footer-desc,.footer-meta{color:rgba(255,255,255,0.74);}
+.footer-bottom{color:rgba(255,255,255,0.64);}
+
+
+/* v5.2b rhythm: White hero -> Deep Violet marquee + Companies + Founding Partner -> White */
+.lang-switch{display:inline-flex !important;}
+.marquee-band{background:#150B2E;}
+.marquee-chip{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.12);color:rgba(255,255,255,0.92);}
+.marquee-dot{background:#A78BFA;}
+.marquee-chip.is-highlight{background:#FBBF24;border-color:#FBBF24;color:#3B2600;}
+.hero::after{background-image:linear-gradient(rgba(121,60,228,0.055) 1px,transparent 1px),linear-gradient(90deg,rgba(121,60,228,0.055) 1px,transparent 1px);}
+.hero{background:linear-gradient(160deg,#FFFFFF 0%,#F8F5FF 60%,#F2ECFF 100%);}
+.hero-bar{border:1px solid #E6DCFF;box-shadow:0 18px 44px rgba(121,60,228,0.12);}
+.proof-tile.is-lead .proof-icon{background:#FBBF24;border-color:#FBBF24;color:#3B2600;}
+.pay-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#FBBF24;color:#3B2600;font-weight:700;}
+.section-dark{background:linear-gradient(160deg,#150B2E 0%,#1E1042 60%,#2A1460 100%);color:#FFFFFF;}
+.section-dark .eyebrow{color:#C4B5FD;}
+.section-dark .section-sub{color:rgba(255,255,255,0.76);}
+.section-dark .section-title,.section-dark h2{color:#FFFFFF;}
+.benefit-list li{color:rgba(255,255,255,0.9);}
+.benefit-check{background:rgba(16,185,129,0.18);color:#34D399;}
+.calc-card{border:1px solid rgba(196,181,253,0.35);}
+.calc-savings-banner{background:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.45);}
+.calc-savings-num{color:#6EE7B7;}
+.price-card.is-featured{background:linear-gradient(155deg,#793CE4 0%,#3B1A8A 55%,#150B2E 100%);}

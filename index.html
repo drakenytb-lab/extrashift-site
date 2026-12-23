@@ -82,7 +82,7 @@
           "name": "How do I get paid?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The employer pays your wages directly to your bank account, either weekly or via Instant Pay when offered on the shift."
+            "text": "The employer pays your wages directly to your bank account, via Instant Pay after each approved shift when offered, or weekly."
           }
         },
         {
@@ -148,8 +148,8 @@
 
       <div class="header-actions">
         <div class="lang-switch" aria-label="Language">
-          <a href="/nl/" lang="nl">NL</a>
           <a class="is-active" href="/" lang="en" aria-current="page">EN</a>
+          <a href="/nl/" lang="nl">NL</a>
         </div>
         <a class="btn btn-primary btn-sm header-cta-desktop" href="/portal/">Post a Shift</a>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
@@ -314,6 +314,13 @@
 
         <!-- 3 Glassmorphism Proof Tiles -->
         <div class="hero-proof-grid">
+          <div class="proof-tile is-lead">
+            <div class="proof-icon" aria-hidden="true">&#9889;</div>
+            <div>
+              <h2>&#9889; Instant pay or weekly</h2>
+              <p>Paid straight to your bank account after approved shifts, or weekly.</p>
+            </div>
+          </div>
           <div class="proof-tile">
             <div class="proof-icon" aria-hidden="true">&euro;0</div>
             <div>
@@ -326,13 +333,6 @@
             <div>
               <h2>Direct contract</h2>
               <p>Straight with the employer, zero agency markup or buyout fee.</p>
-            </div>
-          </div>
-          <div class="proof-tile">
-            <div class="proof-icon" aria-hidden="true">&#9889;</div>
-            <div>
-              <h2>Weekly or &#9889; Instant pay</h2>
-              <p>Transparent hourly rates upfront and fast bank payouts.</p>
             </div>
           </div>
         </div>
@@ -474,7 +474,7 @@
               <div class="step-item">
                 <div class="step-num">3</div>
                 <div>
-                  <h3>Weekly or Instant Pay</h3>
+                  <h3><span class="pay-pill">&#9889; Instant pay</span> or weekly</h3>
                   <p>Track hours and payouts in one place, with zero platform fees for workers.</p>
                 </div>
               </div>
@@ -665,7 +665,7 @@
             <h3 class="faq-group-title">For Workers</h3>
             <details class="faq-item" open>
               <summary>How do I get paid?</summary>
-              <div class="faq-answer">The employer pays your wages directly to your bank account, either weekly or via Instant Pay when offered on the shift.</div>
+              <div class="faq-answer">The employer pays your wages directly to your bank account, via Instant Pay after each approved shift when offered, or weekly.</div>
             </details>
             <details class="faq-item">
               <summary>What contract do I sign?</summary>
@@ -762,7 +762,7 @@
       <p class="modal-sub">&euro;299 incl. 21% BTW (&euro;247.11 excl. BTW) for 12 months. No auto-renewal. We confirm your spot by email and send the invoice to your company.</p>
       <form id="fp-form" novalidate>
         <div class="field"><label for="fp-company">Company name</label><input id="fp-company" name="company" type="text" autocomplete="organization" required /></div>
-        <div class="field"><label for="fp-kvk">KVK number, 8 digits</label><input id="fp-kvk" name="kvk" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required /></div>
+        <div class="field"><label for="fp-kvk">KVK number, 8 digits</label><input id="fp-kvk" name="kvk" type="text" inputmode="numeric" pattern="[0-9]{4} ?[0-9]{4}" maxlength="9" autocomplete="off" required /></div>
         <div class="field"><label for="fp-email">Work email</label><input id="fp-email" name="email" type="email" autocomplete="email" required /></div>
         <div class="field"><label for="fp-billing">Billing email, optional</label><input id="fp-billing" name="billing" type="email" autocomplete="email" /></div>
         <p class="form-error" id="fp-error" role="alert"></p>

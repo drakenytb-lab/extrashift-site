@@ -82,7 +82,7 @@
           "name": "Hoe krijg ik mijn salaris?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "De werkgever betaalt je loon rechtstreeks op je bankrekening, wekelijks of via Instant Pay als dat bij de dienst staat."
+            "text": "De werkgever betaalt je loon rechtstreeks op je bankrekening, via Instant Pay na elke goedgekeurde dienst als dat bij de dienst staat, of wekelijks."
           }
         },
         {
@@ -148,8 +148,8 @@
 
       <div class="header-actions">
         <div class="lang-switch" aria-label="Taal">
-          <a class="is-active" href="/nl/" lang="nl" aria-current="page">NL</a>
           <a href="/" lang="en">EN</a>
+          <a class="is-active" href="/nl/" lang="nl" aria-current="page">NL</a>
         </div>
         <a class="btn btn-primary btn-sm header-cta-desktop" href="/portal/">Plaats een dienst</a>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false">
@@ -314,6 +314,13 @@
 
         <!-- 3 Glassmorphism Proof Tiles -->
         <div class="hero-proof-grid">
+          <div class="proof-tile is-lead">
+            <div class="proof-icon" aria-hidden="true">&#9889;</div>
+            <div>
+              <h2>&#9889; Instant pay of wekelijks</h2>
+              <p>Rechtstreeks op je bankrekening na goedgekeurde diensten, of wekelijks.</p>
+            </div>
+          </div>
           <div class="proof-tile">
             <div class="proof-icon" aria-hidden="true">&euro;0</div>
             <div>
@@ -326,13 +333,6 @@
             <div>
               <h2>Direct contract</h2>
               <p>Rechtstreeks bij de werkgever, zonder uitzendmarge.</p>
-            </div>
-          </div>
-          <div class="proof-tile">
-            <div class="proof-icon" aria-hidden="true">&#9889;</div>
-            <div>
-              <h2>Wekelijks of &#9889; Instant pay</h2>
-              <p>Helder uurloon vooraf en snelle uitbetaling op je rekening.</p>
             </div>
           </div>
         </div>
@@ -474,7 +474,7 @@
               <div class="step-item">
                 <div class="step-num">3</div>
                 <div>
-                  <h3>Wekelijks of Instant Pay</h3>
+                  <h3><span class="pay-pill">&#9889; Instant pay</span> of wekelijks</h3>
                   <p>Volg je uren en uitbetalingen op &eacute;&eacute;n plek, voor &euro;0,00 platformkosten.</p>
                 </div>
               </div>
@@ -665,7 +665,7 @@
             <h3 class="faq-group-title">Voor werkers</h3>
             <details class="faq-item" open>
               <summary>Hoe krijg ik mijn salaris?</summary>
-              <div class="faq-answer">De werkgever betaalt je loon rechtstreeks op je bankrekening, wekelijks of via Instant Pay als dat bij de dienst staat.</div>
+              <div class="faq-answer">De werkgever betaalt je loon rechtstreeks op je bankrekening, via Instant Pay na elke goedgekeurde dienst als dat bij de dienst staat, of wekelijks.</div>
             </details>
             <details class="faq-item">
               <summary>Wat voor contract teken ik?</summary>
@@ -762,7 +762,7 @@
       <p class="modal-sub">&euro;299 incl. 21% btw (&euro;247,11 excl. btw) voor 12 maanden. Geen automatische verlenging. We bevestigen je plek per e-mail en sturen de factuur naar je bedrijf.</p>
       <form id="fp-form" novalidate>
         <div class="field"><label for="fp-company">Bedrijfsnaam</label><input id="fp-company" name="company" type="text" autocomplete="organization" required /></div>
-        <div class="field"><label for="fp-kvk">KVK-nummer, 8 cijfers</label><input id="fp-kvk" name="kvk" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required /></div>
+        <div class="field"><label for="fp-kvk">KVK-nummer, 8 cijfers</label><input id="fp-kvk" name="kvk" type="text" inputmode="numeric" pattern="[0-9]{4} ?[0-9]{4}" maxlength="9" autocomplete="off" required /></div>
         <div class="field"><label for="fp-email">Zakelijk e-mailadres</label><input id="fp-email" name="email" type="email" autocomplete="email" required /></div>
         <div class="field"><label for="fp-billing">Factuur e-mailadres, optioneel</label><input id="fp-billing" name="billing" type="email" autocomplete="email" /></div>
         <p class="form-error" id="fp-error" role="alert"></p>
