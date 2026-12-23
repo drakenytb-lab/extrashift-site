@@ -2533,3 +2533,8 @@ body{background:#FFFFFF;}
   background: #793CE4;
   color: #FFFFFF;
 }
+
+/* v5.3.5: hero dropdown menus render above the marquee band with no clipping */
+.hero{overflow:visible;overflow-x:clip;z-index:5;}
+.hero .es-dd-menu{max-height:none;overflow-y:visible;z-index:200;}
+@media (min-width:768px){.hero .es-dd-menu{top:calc(100% + 10px);}.hero .es-dd-option{padding:7px 12px;}.hero .es-dd-option.is-other{padding-top:8px;margin-top:3px;}}
