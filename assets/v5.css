@@ -2546,3 +2546,7 @@ body{background:#FFFFFF;}
 .fp-tier-range em{font-style:normal;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;background:#FFFFFF;color:#5B21B6}
 .fp-tier-price{font-size:15px;font-weight:800;color:#FFFFFF}
 .fp-tier.is-now{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.7)}
+
+.fp-callout{display:flex;flex-direction:column;gap:4px;margin:14px 0 4px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.55);}
+.fp-callout strong{font-size:16px;font-weight:800;color:#FFFFFF}
+.fp-callout span{font-size:13px;font-weight:600;color:#DDD0FF}
