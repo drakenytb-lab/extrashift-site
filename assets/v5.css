@@ -2114,10 +2114,13 @@ body{background:#FFFFFF;}
 .hero-title {
   color: #150B2E;
   letter-spacing: -0.04em;
-  line-height: 1.03;
+  line-height: 1.12;
   font-weight: 800;
 }
 .hero-title .accent {
+  display: inline-block;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
   background: linear-gradient(135deg, #793CE4 0%, #5B21B6 55%, #9D6BFF 100%);
   -webkit-background-clip: text;
   background-clip: text;
