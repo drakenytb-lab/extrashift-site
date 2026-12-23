@@ -479,3 +479,9 @@
     });
   })();
 })();
+
+(function () {
+  /* Founding Partner remaining spots: single source, wire to Supabase later */
+  var FP_SPOTS_LEFT = 27;
+  document.querySelectorAll("[data-fp-spots-left]").forEach(function (el) { el.textContent = String(FP_SPOTS_LEFT); });
+})();
