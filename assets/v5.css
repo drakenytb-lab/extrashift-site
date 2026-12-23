@@ -2053,3 +2053,15 @@ body{background:#FFFFFF;}
 .btn-fp:hover{background:#F2ECFF;transform:translateY(-1px);}
 .price-card.is-featured{transform:scale(1.04);z-index:2;box-shadow:0 36px 80px rgba(91,33,182,0.45),0 0 0 6px rgba(121,60,228,0.16),0 0 60px rgba(157,107,255,0.35);}
 @media (max-width:900px){.price-card.is-featured{transform:none;}}
+
+/* Mobile top app banner (matches iOS Smart App Banner until App Store release) */
+.mobile-app-banner{display:none;background:#F6F2FF;border-bottom:1px solid rgba(121,60,228,0.16);padding:8px 12px;}
+.mobile-app-banner.is-hidden{display:none !important;}
+.mobile-app-banner__inner{display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto;}
+.mobile-app-banner__close{background:transparent;border:0;color:#5B5175;font-size:20px;line-height:1;padding:4px;cursor:pointer;flex-shrink:0;}
+.mobile-app-banner__icon{width:36px;height:36px;border-radius:9px;box-shadow:0 2px 8px rgba(21,11,46,0.14);flex-shrink:0;object-fit:cover;}
+.mobile-app-banner__text{display:flex;flex-direction:column;min-width:0;flex:1;}
+.mobile-app-banner__text strong{font-size:13px;font-weight:700;color:#150B2E;line-height:1.2;}
+.mobile-app-banner__text span{font-size:11.5px;color:#5B5175;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mobile-app-banner__cta{background:#793CE4;color:#FFFFFF;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;text-decoration:none;flex-shrink:0;box-shadow:0 4px 12px rgba(121,60,228,0.28);}
+@media (max-width: 768px){.mobile-app-banner{display:block;}}

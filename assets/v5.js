@@ -289,3 +289,5 @@
     });
   }
 })();
+
+(function(){var b=document.getElementById("mobile-app-banner"),c=document.getElementById("mobile-app-banner-close");if(!b)return;try{if(sessionStorage.getItem("es_app_banner_closed")==="1"){b.classList.add("is-hidden");return;}}catch(e){}if(c){c.addEventListener("click",function(){b.classList.add("is-hidden");try{sessionStorage.setItem("es_app_banner_closed","1");}catch(e){}});}})();
