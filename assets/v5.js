@@ -29,7 +29,7 @@
   var heroCopy = isNL
     ? {
         worker: {
-          line1: "Vergeet 9-tot-5.",
+          line1: "Kies je eigen diensten.",
           accent: "Werk wanneer jij wilt.",
           sub: "Pak extra diensten in magazijn, EPT, logistiek en horeca door heel Nederland. Direct contract bij de werkgever en €0,00 kosten voor jou."
         },
@@ -48,7 +48,7 @@
         company: {
           line1: "Fill shifts fast.",
           accent: "Zero agency markup.",
-          sub: "Post your first 5 shifts free — or unlimited free with verified Instant Pay. Flat platform pricing, no hourly commission and direct hiring."
+          sub: "Post your first 5 shifts free, or unlimited free with verified Instant Pay. Flat platform pricing, no hourly commission and direct hiring."
         }
       };
 
@@ -116,16 +116,16 @@
     if (!slider) return;
     var shiftsPerMonth = parseInt(slider.value, 10) || 20;
     var hoursPerShift = 8;
-    /* Conservative agency markup estimate: ~€11/h (~€32/h agency rate vs ~€21/h direct payroll) */
-    var agencyMarkupPerYear = shiftsPerMonth * 12 * hoursPerShift * 11;
-    var fpAnnual = 299;
+    /* Conservative agency markup estimate: ~€7.50/h (~35% on top of ~€21/h direct payroll), net of BTW */
+    var agencyMarkupPerYear = shiftsPerMonth * 12 * hoursPerShift * 7.5;
+    var fpAnnual = 247.11; /* excl. 21% BTW (€299 incl.) */
     var savings = Math.max(0, agencyMarkupPerYear - fpAnnual);
 
     if (sliderOut) {
       sliderOut.textContent = shiftsPerMonth + (isNL ? " diensten / mnd" : " shifts / mo");
     }
     if (agencyOut) agencyOut.textContent = fmtEuro(agencyMarkupPerYear) + (isNL ? " / jr" : " / yr");
-    if (esOut) esOut.textContent = "€299" + (isNL ? " / jr" : " / yr");
+    if (esOut) esOut.textContent = (isNL ? "€247,11 / jr" : "€247.11 / yr");
     if (savingsOut) savingsOut.textContent = fmtEuro(savings) + (isNL ? " / jaar" : " / year");
   }
 

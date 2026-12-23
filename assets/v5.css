@@ -1943,3 +1943,9 @@ button, input, select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* v5 polish: mobile micro-links + calculator readout */
+@media (max-width: 640px) {
+  .hero-micro-links .micro-sep { display: none; }
+  .slider-val, #shifts-value { white-space: nowrap; font-size: 18px; }
+}
