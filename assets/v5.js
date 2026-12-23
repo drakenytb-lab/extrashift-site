@@ -291,3 +291,5 @@
 })();
 
 (function(){var b=document.getElementById("mobile-app-banner"),c=document.getElementById("mobile-app-banner-close");if(!b)return;try{if(sessionStorage.getItem("es_app_banner_closed")==="1"){b.classList.add("is-hidden");return;}}catch(e){}if(c){c.addEventListener("click",function(){b.classList.add("is-hidden");try{sessionStorage.setItem("es_app_banner_closed","1");}catch(e){}});}})();
+
+(function(){var dd=document.querySelector("[data-lang-dropdown]");if(!dd)return;var btn=dd.querySelector(".lang-pill-btn");btn.addEventListener("click",function(e){e.stopPropagation();var open=dd.classList.toggle("is-open");btn.setAttribute("aria-expanded",open?"true":"false");});document.addEventListener("click",function(e){if(!dd.contains(e.target)){dd.classList.remove("is-open");btn.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){dd.classList.remove("is-open");btn.setAttribute("aria-expanded","false");}});})();

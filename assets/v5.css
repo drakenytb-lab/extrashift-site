@@ -2073,3 +2073,23 @@ body{background:#FFFFFF;}
 .pay-pill--inline{margin-right:4px;vertical-align:1px;}
 .proof-tile.is-lead{background:linear-gradient(135deg,#FFFFFF 0%,#FFFBEB 55%,#F6F0FF 100%) !important;border:1.5px solid rgba(245,158,11,0.45) !important;box-shadow:0 16px 38px rgba(245,158,11,0.14),0 6px 18px rgba(121,60,228,0.10) !important;}
 .proof-tile.is-lead .proof-icon{background:linear-gradient(135deg,#FDE047 0%,#FBBF24 52%,#F59E0B 100%) !important;border:1px solid rgba(255,255,255,0.75) !important;color:#150B2E !important;box-shadow:0 8px 20px rgba(245,158,11,0.35),inset 0 1px 0 rgba(255,255,255,0.6) !important;}
+
+/* App-style language pill dropdown (flag + code + chevron) */
+.lang-dropdown{position:relative;display:inline-flex;align-items:center;}
+.lang-pill-btn{display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;color:#150B2E;border:1px solid rgba(121,60,228,0.22);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(21,11,46,0.06);transition:border-color .15s,box-shadow .15s;}
+.lang-pill-btn:hover{border-color:#793CE4;box-shadow:0 4px 12px rgba(121,60,228,0.14);}
+.lang-flag{border-radius:2px;box-shadow:0 0 0 1px rgba(21,11,46,0.10);flex-shrink:0;display:block;}
+.lang-chev{color:#5B5175;transition:transform .15s;}
+.lang-dropdown.is-open .lang-chev{transform:rotate(180deg);}
+.lang-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:176px;background:#FFFFFF;border:1px solid rgba(121,60,228,0.18);border-radius:14px;padding:6px;box-shadow:0 16px 40px rgba(21,11,46,0.16);z-index:80;}
+.lang-dropdown.is-open .lang-menu{display:flex;flex-direction:column;gap:2px;}
+.lang-option{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;color:#150B2E;font-size:13px;font-weight:600;text-decoration:none;}
+.lang-option:hover{background:#F5F0FF;}
+.lang-option.is-active{background:#F2ECFF;color:#793CE4;font-weight:700;}
+.lang-check{margin-left:auto;color:#793CE4;font-weight:800;}
+
+/* Footer brand contrast on deep violet */
+.site-footer .brand{display:inline-flex;align-items:center;gap:10px;}
+.site-footer .brand-logo{background:#FFFFFF;padding:4px 6px;border-radius:8px;height:28px;width:auto;box-shadow:0 4px 12px rgba(0,0,0,0.22);}
+.site-footer .brand-name{color:#FFFFFF !important;}
+.site-footer .brand-name span{color:#C4B5FD !important;}
