@@ -600,27 +600,23 @@ button, input, select {
 /* Tilted angles + subtle CSS float */
 .shift-card-1 {
   transform: rotate(-3.2deg);
-  animation: floatCardA 6.5s ease-in-out infinite;
 }
 
 .shift-card-2 {
   transform: rotate(2.8deg) translateY(8px);
-  animation: floatCardB 7.2s ease-in-out infinite;
 }
 
 .shift-card-3 {
   transform: rotate(-2deg) translateY(-2px);
-  animation: floatCardC 6.8s ease-in-out infinite;
 }
 
-.shift-card:hover {
-  transform: rotate(0deg) translateY(-6px) scale(1.02) !important;
-  box-shadow: 0 28px 60px rgba(121, 60, 228, 0.35), 0 12px 28px rgba(0, 0, 0, 0.5);
-  z-index: 5;
+.shift-card {
+  cursor: default;
+  transition: none;
 }
 
-.shift-card:hover img {
-  transform: scale(1.06);
+.shift-card img {
+  transition: none;
 }
 
 @keyframes floatCardA {
@@ -816,8 +812,15 @@ button, input, select {
   will-change: transform;
 }
 
-.marquee-band:hover .marquee-track {
-  animation-play-state: paused;
+.marquee-band {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.marquee-band:hover .marquee-track,
+.marquee-band:active .marquee-track {
+  animation-play-state: running;
 }
 
 .marquee-chip {
@@ -2358,3 +2361,14 @@ body{background:#FFFFFF;}
     text-align: left;
   }
 }
+
+/* v5.3.3: keep hero collage photos 100% static (no click illusion) */
+.shift-card:hover {
+  transform: none;
+  box-shadow: 0 22px 54px -16px rgba(21, 11, 46, 0.22);
+  z-index: auto;
+}
+.shift-card-1:hover { transform: rotate(-3.2deg) !important; }
+.shift-card-2:hover { transform: rotate(2.8deg) translateY(8px) !important; }
+.shift-card-3:hover { transform: rotate(-2deg) translateY(-2px) !important; }
+.shift-card:hover img { transform: none !important; }
