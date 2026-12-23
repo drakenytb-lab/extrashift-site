@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/v3.css" />
+  <link rel="stylesheet" href="/assets/v5.css" />
 
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -131,249 +131,562 @@
 }</script>
 </head>
 <body>
+  <!-- Sticky Integrated Dark Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/nl/">
-        <img src="/logo.png" alt="Extra Shift" width="32" height="20" />
-        <span>Extra Shift</span>
+        <img class="brand-logo" src="/logo.png" alt="Extra Shift logo" width="38" height="24" />
+        <span class="brand-wordmark">Extra<span>Shift</span></span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Hoofdmenu">
-        <a class="nav-link" href="#werkers">Voor Werkers</a>
-        <a class="nav-link" href="#bedrijven">Voor Bedrijven</a>
-        <a class="nav-link" href="#tarieven">Tarieven</a>
-        <a class="nav-link" href="#faq">FAQ</a>
+      <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="#workers">Voor werkers</a>
+        <a href="#companies">Voor bedrijven</a>
+        <a href="#pricing">Tarieven</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
-        <a class="lang-switch" href="/" hreflang="en" aria-label="Schakel naar Engels">EN</a>
-        <a class="btn btn-primary btn-sm header-cta" href="/portal/">Plaats een dienst</a>
-        <button class="menu-btn" id="menu-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
+        <div class="lang-switch" aria-label="Taal">
+          <a class="is-active" href="/nl/" lang="nl" aria-current="page">NL</a>
+          <a href="/" lang="en">EN</a>
+        </div>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="/portal/">Plaats een dienst</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobiel menu">
-    <a href="#werkers">Voor Werkers</a>
-    <a href="#bedrijven">Voor Bedrijven</a>
-    <a href="#tarieven">Tarieven</a>
-    <a href="#faq">FAQ</a>
-    <div class="drawer-divider"></div>
-    <a class="btn btn-primary btn-full" href="/app/">Open Web App</a>
-    <a class="btn btn-secondary btn-full" href="/portal/">Plaats een dienst</a>
-    <div class="drawer-divider"></div>
-    <div class="drawer-legal">
-      <a href="/terms/">Algemene voorwaarden</a>
-      <a href="/privacy/">Privacybeleid</a>
-      <a href="/cookies/">Cookiebeleid</a>
-    </div>
-  </nav>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-drawer-links" aria-label="Mobiele navigatie">
+      <a href="#sectors">Sectoren</a>
+      <a href="#workers">Voor werkers</a>
+      <a href="#companies">Voor bedrijven</a>
+      <a href="#pricing">Tarieven</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-full" href="/portal/">Plaats een dienst</a>
+  </div>
 
   <main>
+    <!-- Monumental Full-Bleed Dark-Violet Hero -->
     <section class="hero">
-      <div class="container hero-inner">
-        <div class="audience-switch" role="navigation" aria-label="Kies je route">
-          <a class="audience-pill audience-pill--active" href="#werkers">Ik zoek diensten</a>
-          <a class="audience-pill" href="#bedrijven">Ik zoek mensen</a>
-        </div>
-
-        <h1>Werk wanneer jij wilt. Direct betaald.</h1>
-        <p class="hero-lead">Flexibele diensten in magazijn, EPT, logistiek en horeca door heel Nederland. Gratis voor werkers. Geen uitzendbureau-marge.</p>
-
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="/app/">Open Web App</a>
-          <a class="btn btn-secondary" href="/portal/">Plaats een dienst</a>
-        </div>
-        <p class="app-note">De iOS- en Android-apps komen binnenkort. Start direct in de web app.</p>
-
-        <ul class="facts-grid">
-          <li class="fact-card">
-            <span class="fact-title">€0,00 voor werkers</span>
-            <span class="fact-desc">Altijd gratis. Je houdt 100% van je loon.</span>
-          </li>
-          <li class="fact-card">
-            <span class="fact-title">Direct contract</span>
-            <span class="fact-desc">Het bedrijf neemt je direct in dienst en betaalt je zelf.</span>
-          </li>
-          <li class="fact-card">
-            <span class="fact-title">Geen KVK nodig</span>
-            <span class="fact-desc">Reageer binnen enkele minuten zonder zzp-inschrijving.</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="werkers">
-      <div class="container workers-layout">
-        <div>
-          <span class="section-kicker">Voor Werkers</span>
-          <h2>Werk wanneer het jou uitkomt</h2>
-          <p class="section-lead">Filter diensten in de buurt op uurloon, vervoer en categorie. Zie meteen wat je verdient voordat je reageert.</p>
-
-          <ol class="steps-list">
-            <li class="step-item">
-              <span class="step-num">1</span>
-              <div>
-                <h3>Kies diensten bij jou in de buurt</h3>
-                <p>Bekijk magazijn-, EPT-, orderpicker- en horecadiensten met helder uurloon.</p>
-              </div>
-            </li>
-            <li class="step-item">
-              <span class="step-num">2</span>
-              <div>
-                <h3>Werk direct voor het bedrijf</h3>
-                <p>Teken een normaal arbeidscontract bij de werkgever. Geen uitzendbureau ertussen.</p>
-              </div>
-            </li>
-            <li class="step-item">
-              <span class="step-num">3</span>
-              <div>
-                <h3>Op tijd betaald krijgen</h3>
-                <p>Volg je geschatte verdiensten en loonstroken in de app, wekelijks of via Instant Pay.</p>
-              </div>
-            </li>
-          </ol>
-
-          <a class="btn btn-primary" href="/app/">Open Web App</a>
-        </div>
-
-        <div class="screens-grid" aria-label="Schermafbeeldingen van de Extra Shift app">
-          <figure class="screen-card">
-            <div class="screen-frame">
-              <img src="/assets/app-screen-filters.webp" alt="Extra Shift filterscherm met minimum uurloon, vervoer en categorieen" width="520" height="1127" loading="lazy" />
-            </div>
-            <figcaption class="screen-caption">Filter op loon en vervoer</figcaption>
-          </figure>
-          <figure class="screen-card">
-            <div class="screen-frame">
-              <img src="/assets/app-screen-money.webp" alt="Extra Shift overzicht met geschatte verdiensten en loonstroken" width="520" height="1127" loading="lazy" />
-            </div>
-            <figcaption class="screen-caption">Loon en loonstroken in zicht</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="bedrijven">
       <div class="container">
-        <span class="section-kicker">Voor Bedrijven</span>
-        <h2>Vul diensten zonder 35% uitzendmarge</h2>
-        <p class="section-lead">Plaats een magazijn-, EPT- of horecadienst in 2 minuten. Werkers reageren direct en je betaalt €0,00 commissie per uur.</p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="mode-switch" role="group" aria-label="Kies je rol">
+              <button class="mode-btn is-active" type="button" data-hero-mode="worker" aria-pressed="true">Ik zoek diensten</button>
+              <button class="mode-btn" type="button" data-hero-mode="company" aria-pressed="false">Ik zoek mensen</button>
+            </div>
 
-        <div class="benefits-grid">
-          <article class="benefit-card">
-            <h3>Geplaatst in 2 minuten</h3>
-            <p>Kies je uurloon, werktijden en benodigde certificaten. Werkers uit de regio reageren meteen.</p>
-          </article>
-          <article class="benefit-card">
-            <h3>Geen uurlooncommissie</h3>
-            <p>Je betaalt alleen een vast platformtarief. Geen opslag op het loon en geen overnamefee bij vaste dienst.</p>
-          </article>
-          <article class="benefit-card">
-            <h3>Bouw je eigen flexpool</h3>
-            <p>Plan betrouwbare werkers elke week opnieuw in met een klik, zodat de invoer eenmalig is.</p>
-          </article>
+            <h1 class="hero-title" id="hero-title">
+              Vergeet 9-tot-5.
+              <span class="accent">Werk wanneer jij wilt.</span>
+            </h1>
+
+            <p class="hero-sub" id="hero-sub">
+              Pak extra diensten in magazijn, EPT, logistiek en horeca door heel Nederland. Direct contract bij de werkgever en &euro;0,00 kosten voor jou.
+            </p>
+
+            <!-- Floating Interactive Worker Search Bar -->
+            <form class="hero-bar" id="hero-bar-worker" action="/app/" method="get">
+              <div class="bar-field">
+                <label class="bar-label" for="search-sector">Sector</label>
+                <select class="bar-select" id="search-sector" name="sector">
+                  <option value="">Alle sectoren</option>
+                  <option value="warehouse">Magazijn</option>
+                  <option value="ept">EPT &amp; Heftruck</option>
+                  <option value="hospitality">Horeca</option>
+                  <option value="delivery">Bezorging</option>
+                  <option value="kitchen">Keuken</option>
+                  <option value="retail">Retail</option>
+                  <option value="cleaning">Schoonmaak</option>
+                  <option value="events">Evenementen</option>
+                </select>
+              </div>
+              <div class="bar-field">
+                <label class="bar-label" for="search-city">Stad</label>
+                <select class="bar-select" id="search-city" name="city">
+                  <option value="">Heel Nederland</option>
+                  <option value="Tilburg">Tilburg</option>
+                  <option value="Eindhoven">Eindhoven</option>
+                  <option value="Rotterdam">Rotterdam</option>
+                  <option value="Amsterdam">Amsterdam</option>
+                  <option value="Utrecht">Utrecht</option>
+                  <option value="Breda">Breda</option>
+                </select>
+              </div>
+              <button class="bar-cta" type="submit">Vind je dienst &rarr;</button>
+            </form>
+
+            <!-- Floating Interactive Employer Action Bar -->
+            <form class="hero-bar is-hidden" id="hero-bar-company" action="/portal/" method="get">
+              <div class="bar-field">
+                <label class="bar-label" for="hire-sector">Sector</label>
+                <select class="bar-select" id="hire-sector" name="sector">
+                  <option value="">Alle sectoren</option>
+                  <option value="warehouse">Magazijn</option>
+                  <option value="ept">EPT &amp; Heftruck</option>
+                  <option value="hospitality">Horeca</option>
+                  <option value="delivery">Bezorging</option>
+                  <option value="kitchen">Keuken</option>
+                  <option value="retail">Retail</option>
+                  <option value="cleaning">Schoonmaak</option>
+                  <option value="events">Evenementen</option>
+                </select>
+              </div>
+              <div class="bar-field">
+                <label class="bar-label" for="hire-spots">Aantal plekken</label>
+                <select class="bar-select" id="hire-spots" name="spots">
+                  <option value="1">1 werker</option>
+                  <option value="2-5" selected>2–5 werkers</option>
+                  <option value="6-10">6–10 werkers</option>
+                  <option value="10+">10+ werkers</option>
+                </select>
+              </div>
+              <button class="bar-cta" type="submit">Plaats gratis dienst &rarr;</button>
+            </form>
+
+            <div class="hero-micro-links">
+              <span>Geen KVK nodig voor werkers</span>
+              <span>&bull;</span>
+              <a href="/portal/">5 gratis diensten voor bedrijven</a>
+            </div>
+          </div>
+
+          <!-- Ultra-Dynamic Tilted 3D Photo Shift Card Collage -->
+          <div class="hero-collage" aria-label="Voorbeelddiensten op Extra Shift">
+            <article class="shift-card shift-card-featured shift-card-1">
+              <div class="shift-card-media">
+                <img src="/assets/sectors/warehouse-orderpicker.webp" alt="Orderpicker magazijndienst in Tilburg" width="960" height="540" fetchpriority="high" />
+                <div class="card-pills-top">
+                  <span class="status-pill pill-emerald">&check; Direct contract</span>
+                  <span class="status-pill pill-amber"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg> Instant pay</span>
+                </div>
+                <div class="card-overlay-bottom">
+                  <div>
+                    <div class="card-role">Orderpicker</div>
+                    <div class="card-city">Tilburg &middot; Logistiek</div>
+                  </div>
+                  <div class="card-rate">&euro;18,50 / u</div>
+                </div>
+              </div>
+            </article>
+
+            <div class="collage-row">
+              <article class="shift-card shift-card-compact shift-card-2">
+                <div class="shift-card-media">
+                  <img src="/assets/sectors/ept-forklift.webp" alt="EPT-chauffeur dienst in Eindhoven" width="960" height="540" loading="lazy" />
+                  <div class="card-pills-top">
+                    <span class="status-pill pill-violet">Werk wanneer jij wilt</span>
+                    <span class="status-pill pill-pink">2 plekken vrij</span>
+                  </div>
+                  <div class="card-overlay-bottom">
+                    <div>
+                      <div class="card-role">EPT-chauffeur</div>
+                      <div class="card-city">Eindhoven</div>
+                    </div>
+                    <div class="card-rate">&euro;19,50 / u</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="shift-card shift-card-compact shift-card-3">
+                <div class="shift-card-media">
+                  <img src="/assets/sectors/horeca-hospitality.webp" alt="Horeca crew dienst in Rotterdam" width="960" height="540" loading="lazy" />
+                  <div class="card-pills-top">
+                    <span class="status-pill pill-emerald">&check; Dienst betaald</span>
+                  </div>
+                  <div class="card-overlay-bottom">
+                    <div>
+                      <div class="card-role">Horeca crew</div>
+                      <div class="card-city">Rotterdam</div>
+                    </div>
+                    <div class="card-rate">&euro;17,50 / u</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
 
-        <a class="btn btn-primary" href="/portal/">Plaats je eerste 5 diensten gratis</a>
+        <!-- 3 Glassmorphism Proof Tiles -->
+        <div class="hero-proof-grid">
+          <div class="proof-tile">
+            <div class="proof-icon" aria-hidden="true">&euro;0</div>
+            <div>
+              <h2>&euro;0,00 voor werkers</h2>
+              <p>Altijd gratis, geen KVK nodig en gewoon een loonstrook.</p>
+            </div>
+          </div>
+          <div class="proof-tile">
+            <div class="proof-icon" aria-hidden="true">&check;</div>
+            <div>
+              <h2>Direct contract</h2>
+              <p>Rechtstreeks bij de werkgever, zonder uitzendmarge.</p>
+            </div>
+          </div>
+          <div class="proof-tile">
+            <div class="proof-icon" aria-hidden="true">&#9889;</div>
+            <div>
+              <h2>Wekelijks of &#9889; Instant pay</h2>
+              <p>Helder uurloon vooraf en snelle uitbetaling op je rekening.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="tarieven">
+    <!-- Live CSS Marquee Strip -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-chip"><span class="marquee-dot"></span>Tilburg &middot; Magazijn</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Eindhoven &middot; EPT-chauffeur</span>
+        <span class="marquee-chip is-highlight">&euro;0/u uitzendcommissie</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Rotterdam &middot; Logistiek</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Amsterdam &middot; Horeca</span>
+        <span class="marquee-chip is-highlight">&#9889; Instant pay</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Utrecht &middot; Bezorging</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Breda &middot; Evenementen</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-chip"><span class="marquee-dot"></span>Tilburg &middot; Magazijn</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Eindhoven &middot; EPT-chauffeur</span>
+        <span class="marquee-chip is-highlight">&euro;0/u uitzendcommissie</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Rotterdam &middot; Logistiek</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Amsterdam &middot; Horeca</span>
+        <span class="marquee-chip is-highlight">&#9889; Instant pay</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Utrecht &middot; Bezorging</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Breda &middot; Evenementen</span>
+      </div>
+    </div>
+
+    <!-- Bento Grid of all 8 Sectors -->
+    <section class="section section-lavender" id="sectors">
       <div class="container">
-        <span class="section-kicker">Tarieven</span>
-        <h2>Eenvoudige vaste prijzen voor bedrijven</h2>
-        <p class="section-lead">Altijd €0,00 voor werkers. Bedrijven betalen een vast tarief zonder opslag per gewerkt uur.</p>
+        <div class="section-head">
+          <div class="eyebrow">8 Populaire Sectoren</div>
+          <h2 class="section-title">Kies diensten die bij jou passen door heel Nederland.</h2>
+          <p class="section-sub">Van logistieke hubs in Brabant en Rotterdam tot horeca en evenementen door het hele land — bij elke dienst zie je vooraf exacte tijden, locatie en uurloon.</p>
+        </div>
+
+        <div class="bento-grid">
+          <a class="bento-card is-wide" href="/app/?sector=warehouse">
+            <img src="/assets/sectors/warehouse-orderpicker.webp" alt="Magazijn en orderpicker diensten" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Meest gekozen</span>
+            <div class="bento-content">
+              <h3>Magazijn &amp; Orderpicking</h3>
+              <p>Dag-, avond- &amp; weekenddiensten in de logistiek</p>
+            </div>
+          </a>
+
+          <a class="bento-card is-wide" href="/app/?sector=ept">
+            <img src="/assets/sectors/ept-forklift.webp" alt="EPT en heftruck diensten" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Hoge uurlonen</span>
+            <div class="bento-content">
+              <h3>EPT &amp; Heftruck</h3>
+              <p>Gecertificeerde EPT-, reachtruck- &amp; laadperron-teams</p>
+            </div>
+          </a>
+
+          <a class="bento-card" href="/app/?sector=hospitality">
+            <img src="/assets/sectors/horeca-hospitality.webp" alt="Horeca en bediening diensten" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Horeca</span>
+            <div class="bento-content">
+              <h3>Horeca &amp; Bediening</h3>
+              <p>Bediening, bar &amp; hoteldiensten</p>
+            </div>
+          </a>
+
+          <a class="bento-card" href="/app/?sector=delivery">
+            <img src="/assets/sectors/delivery-courier.webp" alt="Bezorging en koerier diensten" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Onderweg</span>
+            <div class="bento-content">
+              <h3>Bezorging &amp; Koerier</h3>
+              <p>Pakket-, boodschappen- &amp; hubritten</p>
+            </div>
+          </a>
+
+          <a class="bento-card" href="/app/?sector=kitchen">
+            <img src="/assets/sectors/kitchen-fastfood.webp" alt="Keuken en catering diensten" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Catering</span>
+            <div class="bento-content">
+              <h3>Keuken &amp; Catering</h3>
+              <p>Keukenhulp, spoelkeuken &amp; prep</p>
+            </div>
+          </a>
+
+          <a class="bento-card" href="/app/?sector=retail">
+            <img src="/assets/sectors/retail-store.webp" alt="Retail en winkel diensten" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Winkelvloer</span>
+            <div class="bento-content">
+              <h3>Retail &amp; Winkel</h3>
+              <p>Vakkenvullen, voorraad &amp; winkelhulp</p>
+            </div>
+          </a>
+
+          <a class="bento-card is-wide" href="/app/?sector=cleaning">
+            <img src="/assets/sectors/cleaning-facility.webp" alt="Schoonmaak en facilitair diensten" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Flexibele tijden</span>
+            <div class="bento-content">
+              <h3>Schoonmaak &amp; Facilitair</h3>
+              <p>Kantoor-, hotel- &amp; bedrijfsschoonmaak</p>
+            </div>
+          </a>
+
+          <a class="bento-card is-wide" href="/app/?sector=events">
+            <img src="/assets/sectors/events-crew.webp" alt="Evenementen en crew diensten" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Weekenden</span>
+            <div class="bento-content">
+              <h3>Evenementen &amp; Crew</h3>
+              <p>Op- en afbouw, runners &amp; event-horeca</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Workers — App Showcase -->
+    <section class="section section-white" id="workers">
+      <div class="container">
+        <div class="workers-grid">
+          <div>
+            <div class="eyebrow">Voor werkers</div>
+            <h2 class="section-title">Open de app, pak een dienst, direct betaald.</h2>
+            <p class="section-sub">Gebouwd voor snelheid op mobiel. Filter op stad, uurloon of Instant Pay, reageer in &eacute;&eacute;n tik en houd elke verdiende euro bij.</p>
+
+            <div class="steps-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div>
+                  <h3>Filter diensten in seconden</h3>
+                  <p>Bekijk geverifieerde magazijn-, EPT- en horecadiensten bij jou in de buurt met helder uurloon.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div>
+                  <h3>Werk met een direct contract</h3>
+                  <p>Geen KVK-inschrijving of facturen nodig — de werkgever zet je direct op de loonlijst.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div>
+                  <h3>Wekelijks of Instant Pay</h3>
+                  <p>Volg je uren en uitbetalingen op &eacute;&eacute;n plek, voor &euro;0,00 platformkosten.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="workers-cta-row">
+              <a class="btn btn-primary" href="/app/">Open de webapp &rarr;</a>
+              <a class="btn btn-outline-dark" href="#faq">FAQ voor werkers</a>
+            </div>
+          </div>
+
+          <div class="phones-showcase">
+            <figure class="phone-figure">
+              <div class="phone-frame">
+                <img src="/assets/app-screen-filters.webp" alt="Extra Shift app dienstenoverzicht en stadfilters" width="520" height="1127" loading="lazy" />
+              </div>
+              <figcaption class="phone-caption">
+                Slimme dienstfilters
+                <span>Filter op stad, sector &amp; Instant Pay</span>
+              </figcaption>
+            </figure>
+
+            <figure class="phone-figure">
+              <div class="phone-frame">
+                <img src="/assets/app-screen-money.webp" alt="Extra Shift app inkomsten en uitbetalingsoverzicht" width="520" height="1127" loading="lazy" />
+              </div>
+              <figcaption class="phone-caption">
+                Helder inkomstenoverzicht
+                <span>Elke dienst &amp; betaling live in beeld</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Companies + Interactive Savings Calculator -->
+    <section class="section section-dark" id="companies">
+      <div class="container">
+        <div class="companies-grid">
+          <div>
+            <div class="eyebrow">Voor bedrijven</div>
+            <h2 class="section-title">Stop met 35–40% uitzendmarge op elk gewerkt uur.</h2>
+            <p class="section-sub">Extra Shift koppelt je direct aan betrouwbare lokale werkers in Nederland. Je betaalt &eacute;&eacute;n vast platformtarief — nooit uurlooncommissie of overnamefee.</p>
+
+            <ul class="benefit-list">
+              <li><span class="benefit-check">&check;</span><span><strong>5 gratis diensten</strong> om te testen, of <strong>onbeperkt gratis</strong> t/m 27 feb 2027 met geverifieerde Instant Pay.</span></li>
+              <li><span class="benefit-check">&check;</span><span><strong>&euro;0/u commissie</strong> — boek je favoriete mensen elke week opnieuw of neem ze vast in dienst voor &euro;0 extra.</span></li>
+              <li><span class="benefit-check">&check;</span><span><strong>Snel werkgeversportaal</strong> — plaats een dienst binnen 60 seconden en kies direct wie komt werken.</span></li>
+            </ul>
+
+            <div class="workers-cta-row">
+              <a class="btn btn-primary" href="/portal/">Plaats een gratis dienst &rarr;</a>
+              <button class="btn btn-glass" type="button" data-open-fp>Reserveer Founding Partner</button>
+            </div>
+          </div>
+
+          <!-- Interactive Employer Savings Calculator -->
+          <div class="calc-card" aria-label="Besparingscalculator voor bedrijven">
+            <div class="calc-header">
+              <h3>Besparingscalculator</h3>
+              <span class="calc-badge">Live schatting</span>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-top">
+                <label for="shifts-slider">Aantal diensten per maand</label>
+                <span class="slider-val" id="shifts-value">20 diensten / mnd</span>
+              </div>
+              <input class="calc-range" id="shifts-slider" type="range" min="5" max="80" step="1" value="20" />
+            </div>
+
+            <div class="calc-compare">
+              <div class="calc-box">
+                <div class="calc-box-label">Traditionele uitzendmarge</div>
+                <div class="calc-box-num" id="calc-agency-cost">&euro;21.120 / jr</div>
+                <div class="calc-box-note">Schatting ~&euro;32/u uitzendtarief vs eigen loonlijst</div>
+              </div>
+              <div class="calc-box is-es">
+                <div class="calc-box-label">Extra Shift Founding Partner</div>
+                <div class="calc-box-num" id="calc-es-cost">&euro;299 / jr</div>
+                <div class="calc-box-note">incl. 21% btw &middot; &euro;0/u commissie</div>
+              </div>
+            </div>
+
+            <div class="calc-savings-banner">
+              <div class="calc-savings-label">Geschatte jaarlijkse margebesparing</div>
+              <div class="calc-savings-num" id="calc-savings">&euro;20.821 / jaar</div>
+            </div>
+
+            <p class="calc-footnote">
+              Indicatieve vergelijking op basis van 8-uursdiensten en ~&euro;11/u gemiddelde uitzendmarge (~&euro;32/u uitzendfactuur vs ~&euro;21/u directe loonkosten). Direct loon en werkgeverslasten blijven separaat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing — 3 Balanced Columns -->
+    <section class="section section-lavender" id="pricing">
+      <div class="container">
+        <div class="section-head is-centered">
+          <div class="eyebrow">Heldere Tarieven</div>
+          <h2 class="section-title">Vaste platformprijzen. &euro;0,00 voor werkers.</h2>
+          <p class="section-sub">Geen uurlooncommissie, geen verborgen kosten en geen overnamefee. Begin gratis of claim onze Founding Partner jaarpas.</p>
+        </div>
 
         <div class="pricing-grid">
+          <!-- Left: Try it free -->
           <article class="price-card">
-            <span class="price-tag">Gratis proefperiode t/m 27 feb 2027</span>
-            <h3>Gratis testen</h3>
-            <p class="price-main">€0,00</p>
-            <p class="price-copy">5 gratis diensten per bedrijf. Onbeperkt gratis diensten t/m 27 feb als je geverifieerde Instant Pay aanbiedt.</p>
-            <div class="price-actions">
-              <a class="btn btn-secondary btn-full" href="/portal/">Plaats je eerste 5 diensten gratis</a>
-            </div>
-          </article>
-
-          <article class="price-card price-card--featured">
-            <span class="price-tag price-tag--accent">Founding Partner t/m 27 feb 2027</span>
-            <h3>Onbeperkt per jaar</h3>
-            <p class="price-main">€247,11 excl. btw per jaar</p>
-            <p class="price-sub">€299,00 totaal incl. 21% btw</p>
-            <p class="price-copy">Standaard Pro kost €1.788 excl. btw per jaar. Je bespaart €1.540,89 in het eerste jaar. Beperkt tot de eerste 30 bedrijven.</p>
-            <div class="price-actions">
-              <button class="btn btn-primary btn-full" type="button" data-open-fp-modal>Word Founding Partner</button>
-            </div>
-          </article>
-
-          <article class="price-card">
-            <span class="price-tag">Standaard tarieven vanaf 27 feb 2027</span>
-            <h3>Flexibele pakketten</h3>
-            <p class="price-copy">Alle standaard tarieven zijn excl. 21% btw.</p>
-            <ul class="price-list">
-              <li><strong>Losse dienst</strong> €24,99</li>
-              <li><strong>Starter</strong> €79 per maand, tot 10 diensten</li>
-              <li><strong>Pro</strong> €149 per maand, onbeperkt</li>
+            <span class="price-badge">Direct starten</span>
+            <h3>Probeer gratis</h3>
+            <p class="price-desc">Test Extra Shift vrijblijvend met je eerste diensten.</p>
+            <div class="price-main">&euro;0,00</div>
+            <div class="price-sub">Geen creditcard nodig</div>
+            <ul class="price-features">
+              <li>5 gratis diensten voor elk nieuw bedrijf</li>
+              <li>Onbeperkt gratis diensten t/m 27 feb 2027 met geverifieerde Instant Pay</li>
+              <li>Direct chatten &amp; kandidaten selecteren</li>
+              <li>&euro;0/u commissie &amp; &euro;0 overnamefee</li>
             </ul>
-            <div class="price-actions">
-              <a class="btn btn-secondary btn-full" href="/portal/">Start in het Werkgeversportaal</a>
+            <a class="btn btn-outline-dark btn-full" href="/portal/">Start gratis in Portaal</a>
+          </article>
+
+          <!-- Center: Founding Partner Highlight -->
+          <article class="price-card is-featured">
+            <span class="price-badge">Beperkt &middot; 30 plekken</span>
+            <h3>Founding Partner Jaarpas Onbeperkt</h3>
+            <p class="price-desc">&Eacute;&eacute;n vaste jaarpas voor onbeperkt diensten het hele jaar.</p>
+            <div class="price-main">&euro;299 / jaar</div>
+            <div class="price-sub">incl. 21% btw (&euro;247,11 excl. btw)</div>
+            <div class="price-savings">
+              Standaard Pro &euro;1.788 excl. btw/jaar &mdash; bespaar &euro;1.540,89 excl. btw
             </div>
+            <ul class="price-features">
+              <li>Onbeperkt diensten &amp; plekken voor 12 maanden</li>
+              <li>Geldig t/m 27 feb 2027 &middot; max. 30 bedrijven</li>
+              <li>Eenmalige betaling &middot; geen automatische verlenging</li>
+              <li>Prioriteitssupport &amp; directe onboardinghulp</li>
+            </ul>
+            <button class="btn btn-primary btn-full" type="button" data-open-fp>Reserveer Founding Partner &rarr;</button>
+          </article>
+
+          <!-- Right: Flexible tiers -->
+          <article class="price-card">
+            <span class="price-badge">Flexibel opschalen</span>
+            <h3>Flexibele pakketten</h3>
+            <p class="price-desc">Duidelijke tarieven na je gratis diensten, alle excl. 21% btw.</p>
+            <div class="price-main">Vanaf &euro;24,99</div>
+            <div class="price-sub">excl. 21% btw &middot; maandelijks opzegbaar</div>
+            <div class="tier-list">
+              <div class="tier-row">
+                <strong>Per dienst</strong>
+                <span>&euro;24,99</span>
+              </div>
+              <div class="tier-row">
+                <strong>Starter</strong>
+                <span>&euro;79 / mnd</span>
+              </div>
+              <div class="tier-row">
+                <strong>Pro</strong>
+                <span>&euro;149 / mnd</span>
+              </div>
+            </div>
+            <a class="btn btn-dark btn-full" href="/portal/">Open Werkgeversportaal</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="faq">
+    <!-- FAQ Accordion -->
+    <section class="section section-white" id="faq">
       <div class="container">
-        <span class="section-kicker">FAQ</span>
-        <h2>Duidelijke antwoorden</h2>
-        <p class="section-lead">Alles wat werkers en Nederlandse werkgevers vaak vragen voor hun eerste dienst.</p>
-
-        <div class="faq-tabs" role="tablist" aria-label="FAQ categorieen">
-          <button class="faq-tab is-active" type="button" role="tab" aria-selected="true" data-faq-tab="workers">Voor Werkers</button>
-          <button class="faq-tab" type="button" role="tab" aria-selected="false" data-faq-tab="companies">Voor Bedrijven</button>
+        <div class="section-head">
+          <div class="eyebrow">Veelgestelde Vragen</div>
+          <h2 class="section-title">Duidelijke antwoorden voor werkers en bedrijven.</h2>
+          <p class="section-sub">Alles over directe contracten, uitbetalingen, loonlijst en onze Founding Partner pas.</p>
         </div>
 
-        <div class="faq-groups">
-          <div class="faq-group" data-faq-group="workers">
-            <h3>Voor Werkers</h3>
+        <div class="faq-tabs" role="tablist" aria-label="Filter FAQ op doelgroep">
+          <button class="faq-tab is-active" type="button" role="tab" aria-selected="true" data-faq-tab="all">Alle vragen</button>
+          <button class="faq-tab" type="button" role="tab" aria-selected="false" data-faq-tab="workers">Voor werkers</button>
+          <button class="faq-tab" type="button" role="tab" aria-selected="false" data-faq-tab="companies">Voor bedrijven</button>
+        </div>
 
-            <details class="faq-item">
+        <div class="faq-grid">
+          <div class="faq-group" data-faq-group="workers">
+            <h3 class="faq-group-title">Voor werkers</h3>
+            <details class="faq-item" open>
               <summary>Hoe krijg ik mijn salaris?</summary>
               <div class="faq-answer">De werkgever betaalt je loon rechtstreeks op je bankrekening, wekelijks of via Instant Pay als dat bij de dienst staat.</div>
             </details>
-
             <details class="faq-item">
               <summary>Wat voor contract teken ik?</summary>
               <div class="faq-answer">Je tekent een direct arbeidscontract bij het bedrijf, meestal een flexibel oproepcontract. Extra Shift is alleen het platform dat jullie koppelt.</div>
             </details>
-
             <details class="faq-item">
               <summary>Heb ik een KVK-nummer nodig of moet ik zelf belasting regelen?</summary>
               <div class="faq-answer">Nee. De werkgever zet je op de eigen loonlijst, houdt automatisch loonheffing in en stuurt je gewoon een loonstrook.</div>
             </details>
           </div>
 
-          <div class="faq-group is-hidden" data-faq-group="companies">
-            <h3>Voor Bedrijven</h3>
-
-            <details class="faq-item">
+          <div class="faq-group" data-faq-group="companies">
+            <h3 class="faq-group-title">Voor bedrijven</h3>
+            <details class="faq-item" open>
               <summary>Hoe zet ik iemand voor een dag op de loonlijst zonder uren papierwerk?</summary>
               <div class="faq-answer">Je gebruikt je eigen flexibele oproepcontract of geeft de gegevens door aan je bestaande payroll- of salarisadministratie. De meeste magazijnen boeken dezelfde betrouwbare mensen elke week opnieuw, zodat de invoer eenmalig is en je op elke dienst daarna 35% tot 40% uitzendmarge bespaart.</div>
             </details>
-
             <details class="faq-item">
               <summary>Zijn er kosten per gewerkt uur of een overnamefee?</summary>
-              <div class="faq-answer">Nee. Je betaalt alleen het vaste platformtarief. Je mag werkers zo vaak opnieuw inplannen of vast in dienst nemen als je wilt voor €0,00 extra.</div>
+              <div class="faq-answer">Nee. Je betaalt alleen het vaste platformtarief. Je mag werkers zo vaak opnieuw inplannen of vast in dienst nemen als je wilt voor &euro;0,00 extra.</div>
             </details>
-
             <details class="faq-item">
               <summary>Wordt Founding Partner automatisch verlengd?</summary>
               <div class="faq-answer">Nee. Het is een eenmalige betaling voor 12 maanden. Dertig dagen voor het einde sturen we een herinnering en beslis je zelf wat je wilt.</div>
@@ -384,48 +697,84 @@
     </section>
   </main>
 
+  <!-- Dark Obsidian Footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <strong>Extra Shift</strong>
-        <div class="footer-meta">
-          <span>KVK 42249586</span>
-          <span>BTW-id NL005617198B42</span>
-          <span>Aphroditestraat 35, 5047 TW Tilburg, Nederland</span>
-          <a href="mailto:info@extrashift.nl">info@extrashift.nl</a>
-          <a href="tel:+31685638137">+31 6 8563 8137</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/nl/">
+            <img class="brand-logo" src="/logo.png" alt="Extra Shift logo" width="38" height="24" loading="lazy" />
+            <span class="brand-wordmark">Extra<span>Shift</span></span>
+          </a>
+          <p class="footer-desc">
+            Flexibele magazijn-, EPT-, logistiek- en horecadiensten in Nederland. Direct contract bij de werkgever, &euro;0,00 voor werkers, vaste prijs voor bedrijven.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="/app/">Open de webapp</a></li>
+            <li><a href="/portal/">Werkgeversportaal</a></li>
+            <li><a href="#sectors">Sectoren</a></li>
+            <li><a href="#pricing">Tarieven</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Juridisch</h4>
+          <ul class="footer-links">
+            <li><a href="/terms/">Algemene voorwaarden</a></li>
+            <li><a href="/privacy/">Privacybeleid</a></li>
+            <li><a href="/cookies/">Cookiebeleid</a></li>
+            <li><a href="https://www.trustpilot.com/review/extrashift.nl" rel="noopener noreferrer" target="_blank">Trustpilot Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bedrijf &amp; Contact</h4>
+          <div class="footer-meta">
+            Extra Shift<br />
+            Aphroditestraat 35, 5047 TW Tilburg<br />
+            KVK 42249586<br />
+            BTW-id NL005617198B42<br />
+            <a href="mailto:info@extrashift.nl">info@extrashift.nl</a><br />
+            <a href="tel:+31685638137">+31 6 8563 8137</a>
+          </div>
         </div>
       </div>
-      <div class="footer-links">
-        <a href="/terms/">Algemene voorwaarden</a>
-        <a href="/privacy/">Privacybeleid</a>
-        <a href="/cookies/">Cookiebeleid</a>
-        <a href="/" hreflang="en">English</a>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Extra Shift. Alle rechten voorbehouden.</span>
+        <span>Gebouwd in Tilburg, Nederland &middot; <a href="/" lang="en">English</a></span>
       </div>
     </div>
   </footer>
+
+  <!-- Founding Partner Reservation Modal -->
   <div class="modal-backdrop" id="fp-modal" role="dialog" aria-modal="true" aria-labelledby="fp-title" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h2 id="fp-title">Reserveer je Founding Partner-plek</h2>
+        <h2 id="fp-title">Reserveer je Founding Partner plek</h2>
         <button class="modal-close" type="button" data-close-modal aria-label="Sluiten">&times;</button>
       </div>
-      <p class="modal-sub">€247,11 excl. btw per jaar, €299,00 incl. 21% btw. We bevestigen je plek per e-mail en sturen de factuur naar je bedrijf.</p>
+      <p class="modal-sub">&euro;299 incl. 21% btw (&euro;247,11 excl. btw) voor 12 maanden. Geen automatische verlenging. We bevestigen je plek per e-mail en sturen de factuur naar je bedrijf.</p>
       <form id="fp-form" novalidate>
-        <div class="field"><label for="fp-company">Bedrijfsnaam</label><input id="fp-company" name="company" type="text" autocomplete="organization" required></div>
-        <div class="field"><label for="fp-kvk">KVK-nummer, 8 cijfers</label><input id="fp-kvk" name="kvk" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required></div>
-        <div class="field"><label for="fp-email">Zakelijk e-mailadres</label><input id="fp-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="fp-billing">Factuur e-mailadres, optioneel</label><input id="fp-billing" name="billing" type="email" autocomplete="email"></div>
+        <div class="field"><label for="fp-company">Bedrijfsnaam</label><input id="fp-company" name="company" type="text" autocomplete="organization" required /></div>
+        <div class="field"><label for="fp-kvk">KVK-nummer, 8 cijfers</label><input id="fp-kvk" name="kvk" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required /></div>
+        <div class="field"><label for="fp-email">Zakelijk e-mailadres</label><input id="fp-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="fp-billing">Factuur e-mailadres, optioneel</label><input id="fp-billing" name="billing" type="email" autocomplete="email" /></div>
         <p class="form-error" id="fp-error" role="alert"></p>
-        <button class="btn btn-primary btn-full" type="submit">Reserveringsmail klaarzetten</button>
+        <button class="btn btn-primary btn-full" type="submit">Reserveringsmail voorbereiden</button>
       </form>
       <div class="form-success" id="fp-success">
-        <p>Bijna klaar. Verstuur de klaargezette e-mail om je plek te bevestigen.</p>
+        <p>Bijna klaar. Verstuur de voorbereide e-mail om je plek te bevestigen.</p>
         <p><a class="btn btn-primary btn-full" id="fp-mailto-link" href="mailto:info@extrashift.nl">Open e-mail</a></p>
       </div>
     </div>
   </div>
 
-  <script src="/assets/v3.js" defer></script>
+  <script src="/assets/v5.js" defer></script>
 </body>
 </html>

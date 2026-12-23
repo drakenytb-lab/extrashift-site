@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/v3.css" />
+  <link rel="stylesheet" href="/assets/v5.css" />
 
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -131,249 +131,562 @@
 }</script>
 </head>
 <body>
+  <!-- Sticky Integrated Dark Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <img src="/logo.png" alt="Extra Shift" width="32" height="20" />
-        <span>Extra Shift</span>
+        <img class="brand-logo" src="/logo.png" alt="Extra Shift logo" width="38" height="24" />
+        <span class="brand-wordmark">Extra<span>Shift</span></span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Primary">
-        <a class="nav-link" href="#workers">For Workers</a>
-        <a class="nav-link" href="#companies">For Companies</a>
-        <a class="nav-link" href="#pricing">Pricing</a>
-        <a class="nav-link" href="#faq">FAQ</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#workers">For Workers</a>
+        <a href="#companies">For Companies</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
-        <a class="lang-switch" href="/nl/" hreflang="nl" aria-label="Switch to Dutch">NL</a>
-        <a class="btn btn-primary btn-sm header-cta" href="/portal/">Post a Shift</a>
-        <button class="menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
+        <div class="lang-switch" aria-label="Language">
+          <a href="/nl/" lang="nl">NL</a>
+          <a class="is-active" href="/" lang="en" aria-current="page">EN</a>
+        </div>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="/portal/">Post a Shift</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile menu">
-    <a href="#workers">For Workers</a>
-    <a href="#companies">For Companies</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#faq">FAQ</a>
-    <div class="drawer-divider"></div>
-    <a class="btn btn-primary btn-full" href="/app/">Open Web App</a>
-    <a class="btn btn-secondary btn-full" href="/portal/">Post a Shift</a>
-    <div class="drawer-divider"></div>
-    <div class="drawer-legal">
-      <a href="/terms/">Terms of Service</a>
-      <a href="/privacy/">Privacy Policy</a>
-      <a href="/cookies/">Cookie Policy</a>
-    </div>
-  </nav>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+      <a href="#sectors">Sectors</a>
+      <a href="#workers">For Workers</a>
+      <a href="#companies">For Companies</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-full" href="/portal/">Post a Shift</a>
+  </div>
 
   <main>
+    <!-- Monumental Full-Bleed Dark-Violet Hero -->
     <section class="hero">
-      <div class="container hero-inner">
-        <div class="audience-switch" role="navigation" aria-label="Choose your path">
-          <a class="audience-pill audience-pill--active" href="#workers">Find Shifts</a>
-          <a class="audience-pill" href="#companies">Hire Workers</a>
-        </div>
-
-        <h1>Pick up extra shifts. Get paid directly.</h1>
-        <p class="hero-lead">Flexible warehouse, EPT, logistics and hospitality shifts across the Netherlands. Free for workers. Direct contracts without agency markups.</p>
-
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="/app/">Open Web App</a>
-          <a class="btn btn-secondary" href="/portal/">Post a Shift</a>
-        </div>
-        <p class="app-note">Native iOS and Android apps are launching soon. Start right away in the web app.</p>
-
-        <ul class="facts-grid">
-          <li class="fact-card">
-            <span class="fact-title">€0.00 for workers</span>
-            <span class="fact-desc">Always free. You keep 100% of your wage.</span>
-          </li>
-          <li class="fact-card">
-            <span class="fact-title">Direct contract</span>
-            <span class="fact-desc">The company hires and pays you directly.</span>
-          </li>
-          <li class="fact-card">
-            <span class="fact-title">No KVK needed</span>
-            <span class="fact-desc">Apply in minutes without freelance registration.</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="workers">
-      <div class="container workers-layout">
-        <div>
-          <span class="section-kicker">For Workers</span>
-          <h2>Work when it fits your week</h2>
-          <p class="section-lead">Filter nearby shifts by hourly rate, travel mode and job type. See what you earn before you join.</p>
-
-          <ol class="steps-list">
-            <li class="step-item">
-              <span class="step-num">1</span>
-              <div>
-                <h3>Pick shifts near you</h3>
-                <p>Browse warehouse, EPT, order picking and hospitality shifts with clear hourly pay.</p>
-              </div>
-            </li>
-            <li class="step-item">
-              <span class="step-num">2</span>
-              <div>
-                <h3>Work directly for the company</h3>
-                <p>Sign a standard employment contract with the employer. No agency in the middle.</p>
-              </div>
-            </li>
-            <li class="step-item">
-              <span class="step-num">3</span>
-              <div>
-                <h3>Get paid on time</h3>
-                <p>Track estimated earnings and payslips in the app, paid weekly or via Instant Pay.</p>
-              </div>
-            </li>
-          </ol>
-
-          <a class="btn btn-primary" href="/app/">Open Web App</a>
-        </div>
-
-        <div class="screens-grid" aria-label="Extra Shift app screenshots">
-          <figure class="screen-card">
-            <div class="screen-frame">
-              <img src="/assets/app-screen-filters.webp" alt="Extra Shift shift filters screen showing hourly rate, travel mode and categories" width="520" height="1127" loading="lazy" />
-            </div>
-            <figcaption class="screen-caption">Filter by rate and travel</figcaption>
-          </figure>
-          <figure class="screen-card">
-            <div class="screen-frame">
-              <img src="/assets/app-screen-money.webp" alt="Extra Shift money screen showing estimated earnings and employer payslips" width="520" height="1127" loading="lazy" />
-            </div>
-            <figcaption class="screen-caption">Track pay and payslips</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="companies">
       <div class="container">
-        <span class="section-kicker">For Companies</span>
-        <h2>Fill shifts without paying 35% agency markup</h2>
-        <p class="section-lead">Post a warehouse, EPT or hospitality shift in 2 minutes. Workers apply directly and you pay €0.00 commission per hour.</p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="mode-switch" role="group" aria-label="Choose your role">
+              <button class="mode-btn is-active" type="button" data-hero-mode="worker" aria-pressed="true">Find Shifts</button>
+              <button class="mode-btn" type="button" data-hero-mode="company" aria-pressed="false">Hire Workers</button>
+            </div>
 
-        <div class="benefits-grid">
-          <article class="benefit-card">
-            <h3>Post in 2 minutes</h3>
-            <p>Set your hourly rate, shift times and required certificates. Nearby workers respond straight away.</p>
-          </article>
-          <article class="benefit-card">
-            <h3>Zero hourly commission</h3>
-            <p>Pay a flat platform fee only. No percentage on top of wages and no buyout fee if you hire full-time.</p>
-          </article>
-          <article class="benefit-card">
-            <h3>Build your own flex pool</h3>
-            <p>Rebook reliable workers every week with one tap so onboarding happens only once.</p>
-          </article>
+            <h1 class="hero-title" id="hero-title">
+              Forget rigid schedules.
+              <span class="accent">Work when you want.</span>
+            </h1>
+
+            <p class="hero-sub" id="hero-sub">
+              Pick up extra warehouse, EPT, logistics and hospitality shifts across the Netherlands. Direct employer contract and €0.00 cost for workers.
+            </p>
+
+            <!-- Floating Interactive Worker Search Bar -->
+            <form class="hero-bar" id="hero-bar-worker" action="/app/" method="get">
+              <div class="bar-field">
+                <label class="bar-label" for="search-sector">Sector</label>
+                <select class="bar-select" id="search-sector" name="sector">
+                  <option value="">All sectors</option>
+                  <option value="warehouse">Warehouse</option>
+                  <option value="ept">EPT &amp; Forklift</option>
+                  <option value="hospitality">Hospitality</option>
+                  <option value="delivery">Delivery</option>
+                  <option value="kitchen">Kitchen</option>
+                  <option value="retail">Retail</option>
+                  <option value="cleaning">Cleaning</option>
+                  <option value="events">Events</option>
+                </select>
+              </div>
+              <div class="bar-field">
+                <label class="bar-label" for="search-city">City</label>
+                <select class="bar-select" id="search-city" name="city">
+                  <option value="">All Netherlands</option>
+                  <option value="Tilburg">Tilburg</option>
+                  <option value="Eindhoven">Eindhoven</option>
+                  <option value="Rotterdam">Rotterdam</option>
+                  <option value="Amsterdam">Amsterdam</option>
+                  <option value="Utrecht">Utrecht</option>
+                  <option value="Breda">Breda</option>
+                </select>
+              </div>
+              <button class="bar-cta" type="submit">Find your shift &rarr;</button>
+            </form>
+
+            <!-- Floating Interactive Employer Action Bar -->
+            <form class="hero-bar is-hidden" id="hero-bar-company" action="/portal/" method="get">
+              <div class="bar-field">
+                <label class="bar-label" for="hire-sector">Sector</label>
+                <select class="bar-select" id="hire-sector" name="sector">
+                  <option value="">All sectors</option>
+                  <option value="warehouse">Warehouse</option>
+                  <option value="ept">EPT &amp; Forklift</option>
+                  <option value="hospitality">Hospitality</option>
+                  <option value="delivery">Delivery</option>
+                  <option value="kitchen">Kitchen</option>
+                  <option value="retail">Retail</option>
+                  <option value="cleaning">Cleaning</option>
+                  <option value="events">Events</option>
+                </select>
+              </div>
+              <div class="bar-field">
+                <label class="bar-label" for="hire-spots">Spots needed</label>
+                <select class="bar-select" id="hire-spots" name="spots">
+                  <option value="1">1 worker</option>
+                  <option value="2-5" selected>2–5 workers</option>
+                  <option value="6-10">6–10 workers</option>
+                  <option value="10+">10+ workers</option>
+                </select>
+              </div>
+              <button class="bar-cta" type="submit">Post a free shift &rarr;</button>
+            </form>
+
+            <div class="hero-micro-links">
+              <span>No KVK needed for workers</span>
+              <span>&bull;</span>
+              <a href="/portal/">5 free shifts for companies</a>
+            </div>
+          </div>
+
+          <!-- Ultra-Dynamic Tilted 3D Photo Shift Card Collage -->
+          <div class="hero-collage" aria-label="Example shifts on Extra Shift">
+            <article class="shift-card shift-card-featured shift-card-1">
+              <div class="shift-card-media">
+                <img src="/assets/sectors/warehouse-orderpicker.webp" alt="Warehouse order picker shift in Tilburg" width="960" height="540" fetchpriority="high" />
+                <div class="card-pills-top">
+                  <span class="status-pill pill-emerald">&check; Direct contract</span>
+                  <span class="status-pill pill-amber"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg> Instant pay</span>
+                </div>
+                <div class="card-overlay-bottom">
+                  <div>
+                    <div class="card-role">Order picker</div>
+                    <div class="card-city">Tilburg &middot; Logistics</div>
+                  </div>
+                  <div class="card-rate">&euro;18,50 / h</div>
+                </div>
+              </div>
+            </article>
+
+            <div class="collage-row">
+              <article class="shift-card shift-card-compact shift-card-2">
+                <div class="shift-card-media">
+                  <img src="/assets/sectors/ept-forklift.webp" alt="EPT driver shift in Eindhoven" width="960" height="540" loading="lazy" />
+                  <div class="card-pills-top">
+                    <span class="status-pill pill-violet">Work when you want</span>
+                    <span class="status-pill pill-pink">2 spots left</span>
+                  </div>
+                  <div class="card-overlay-bottom">
+                    <div>
+                      <div class="card-role">EPT driver</div>
+                      <div class="card-city">Eindhoven</div>
+                    </div>
+                    <div class="card-rate">&euro;19,50 / h</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="shift-card shift-card-compact shift-card-3">
+                <div class="shift-card-media">
+                  <img src="/assets/sectors/horeca-hospitality.webp" alt="Hospitality crew shift in Rotterdam" width="960" height="540" loading="lazy" />
+                  <div class="card-pills-top">
+                    <span class="status-pill pill-emerald">&check; Shift paid</span>
+                  </div>
+                  <div class="card-overlay-bottom">
+                    <div>
+                      <div class="card-role">Hospitality crew</div>
+                      <div class="card-city">Rotterdam</div>
+                    </div>
+                    <div class="card-rate">&euro;17,50 / h</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
 
-        <a class="btn btn-primary" href="/portal/">Post your first 5 shifts free</a>
+        <!-- 3 Glassmorphism Proof Tiles -->
+        <div class="hero-proof-grid">
+          <div class="proof-tile">
+            <div class="proof-icon" aria-hidden="true">&euro;0</div>
+            <div>
+              <h2>&euro;0.00 for workers</h2>
+              <p>Free forever, no KVK needed and standard Dutch payslips.</p>
+            </div>
+          </div>
+          <div class="proof-tile">
+            <div class="proof-icon" aria-hidden="true">&check;</div>
+            <div>
+              <h2>Direct contract</h2>
+              <p>Straight with the employer, zero agency markup or buyout fee.</p>
+            </div>
+          </div>
+          <div class="proof-tile">
+            <div class="proof-icon" aria-hidden="true">&#9889;</div>
+            <div>
+              <h2>Weekly or &#9889; Instant pay</h2>
+              <p>Transparent hourly rates upfront and fast bank payouts.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="pricing">
+    <!-- Live CSS Marquee Strip -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-chip"><span class="marquee-dot"></span>Tilburg &middot; Warehouse</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Eindhoven &middot; EPT Driver</span>
+        <span class="marquee-chip is-highlight">&euro;0/h agency commission</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Rotterdam &middot; Logistics</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Amsterdam &middot; Hospitality</span>
+        <span class="marquee-chip is-highlight">&#9889; Instant pay</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Utrecht &middot; Delivery</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Breda &middot; Events</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-chip"><span class="marquee-dot"></span>Tilburg &middot; Warehouse</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Eindhoven &middot; EPT Driver</span>
+        <span class="marquee-chip is-highlight">&euro;0/h agency commission</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Rotterdam &middot; Logistics</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Amsterdam &middot; Hospitality</span>
+        <span class="marquee-chip is-highlight">&#9889; Instant pay</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Utrecht &middot; Delivery</span>
+        <span class="marquee-chip"><span class="marquee-dot"></span>Breda &middot; Events</span>
+      </div>
+    </div>
+
+    <!-- Bento Grid of all 8 Sectors -->
+    <section class="section section-lavender" id="sectors">
       <div class="container">
-        <span class="section-kicker">Pricing</span>
-        <h2>Simple flat pricing for companies</h2>
-        <p class="section-lead">Always €0.00 for workers. Companies pay a clear flat rate with zero hourly markup.</p>
+        <div class="section-head">
+          <div class="eyebrow">8 High-Demand Sectors</div>
+          <h2 class="section-title">Pick shifts that match your skills across the Netherlands.</h2>
+          <p class="section-sub">From logistics hubs in Brabant and Rotterdam to hospitality and events nationwide — every shift shows exact hours, location and hourly pay upfront.</p>
+        </div>
+
+        <div class="bento-grid">
+          <a class="bento-card is-wide" href="/app/?sector=warehouse">
+            <img src="/assets/sectors/warehouse-orderpicker.webp" alt="Warehouse and order picking shifts" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Most popular</span>
+            <div class="bento-content">
+              <h3>Warehouse &amp; Order Picking</h3>
+              <p>Day, evening &amp; weekend logistics shifts</p>
+            </div>
+          </a>
+
+          <a class="bento-card is-wide" href="/app/?sector=ept">
+            <img src="/assets/sectors/ept-forklift.webp" alt="EPT and forklift operator shifts" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">High hourly rates</span>
+            <div class="bento-content">
+              <h3>EPT &amp; Forklift</h3>
+              <p>Certified EPT, reach truck &amp; loading dock crews</p>
+            </div>
+          </a>
+
+          <a class="bento-card" href="/app/?sector=hospitality">
+            <img src="/assets/sectors/horeca-hospitality.webp" alt="Hospitality and bar shifts" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Horeca</span>
+            <div class="bento-content">
+              <h3>Hospitality</h3>
+              <p>Service, bar &amp; hotel shifts</p>
+            </div>
+          </a>
+
+          <a class="bento-card" href="/app/?sector=delivery">
+            <img src="/assets/sectors/delivery-courier.webp" alt="Delivery and courier shifts" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">On the road</span>
+            <div class="bento-content">
+              <h3>Delivery &amp; Courier</h3>
+              <p>Parcel, grocery &amp; hub runs</p>
+            </div>
+          </a>
+
+          <a class="bento-card" href="/app/?sector=kitchen">
+            <img src="/assets/sectors/kitchen-fastfood.webp" alt="Kitchen and catering shifts" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Catering</span>
+            <div class="bento-content">
+              <h3>Kitchen &amp; Prep</h3>
+              <p>Prep cooks, dishwash &amp; catering</p>
+            </div>
+          </a>
+
+          <a class="bento-card" href="/app/?sector=retail">
+            <img src="/assets/sectors/retail-store.webp" alt="Retail and store support shifts" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">In-store</span>
+            <div class="bento-content">
+              <h3>Retail &amp; Store</h3>
+              <p>Restocking, inventory &amp; floor help</p>
+            </div>
+          </a>
+
+          <a class="bento-card is-wide" href="/app/?sector=cleaning">
+            <img src="/assets/sectors/cleaning-facility.webp" alt="Cleaning and facility shifts" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Flexible hours</span>
+            <div class="bento-content">
+              <h3>Cleaning &amp; Facility</h3>
+              <p>Office, hotel &amp; industrial facility support</p>
+            </div>
+          </a>
+
+          <a class="bento-card is-wide" href="/app/?sector=events">
+            <img src="/assets/sectors/events-crew.webp" alt="Events and festival crew shifts" width="960" height="540" loading="lazy" />
+            <span class="bento-badge">Weekends</span>
+            <div class="bento-content">
+              <h3>Events &amp; Crew</h3>
+              <p>Stage build-up, runners &amp; hospitality teams</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Workers — App Showcase -->
+    <section class="section section-white" id="workers">
+      <div class="container">
+        <div class="workers-grid">
+          <div>
+            <div class="eyebrow">For Workers</div>
+            <h2 class="section-title">Open the app, claim a shift, get paid directly.</h2>
+            <p class="section-sub">Built for speed on mobile. Filter by city, hourly rate or Instant Pay, apply in one tap and track every euro you earn.</p>
+
+            <div class="steps-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div>
+                  <h3>Filter shifts in seconds</h3>
+                  <p>Browse verified warehouse, EPT and hospitality shifts near you with clear hourly wages.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div>
+                  <h3>Work on a direct contract</h3>
+                  <p>No KVK registration or freelance invoices — the employer puts you on payroll automatically.</p>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div>
+                  <h3>Weekly or Instant Pay</h3>
+                  <p>Track hours and payouts in one place, with zero platform fees for workers.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="workers-cta-row">
+              <a class="btn btn-primary" href="/app/">Open Web App &rarr;</a>
+              <a class="btn btn-outline-dark" href="#faq">Worker FAQ</a>
+            </div>
+          </div>
+
+          <div class="phones-showcase">
+            <figure class="phone-figure">
+              <div class="phone-frame">
+                <img src="/assets/app-screen-filters.webp" alt="Extra Shift app live shift feed and city filters" width="520" height="1127" loading="lazy" />
+              </div>
+              <figcaption class="phone-caption">
+                Smart shift filters
+                <span>Filter by city, sector &amp; Instant Pay</span>
+              </figcaption>
+            </figure>
+
+            <figure class="phone-figure">
+              <div class="phone-frame">
+                <img src="/assets/app-screen-money.webp" alt="Extra Shift app earnings and payout overview" width="520" height="1127" loading="lazy" />
+              </div>
+              <figcaption class="phone-caption">
+                Clear earnings overview
+                <span>Every shift &amp; payout tracked live</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Companies + Interactive Savings Calculator -->
+    <section class="section section-dark" id="companies">
+      <div class="container">
+        <div class="companies-grid">
+          <div>
+            <div class="eyebrow">For Companies</div>
+            <h2 class="section-title">Stop paying 35–40% uitzendbureau margins on every hour.</h2>
+            <p class="section-sub">Extra Shift connects you directly with reliable local workers in the Netherlands. You pay one flat platform fee — never an hourly markup or buyout fee.</p>
+
+            <ul class="benefit-list">
+              <li><span class="benefit-check">&check;</span><span><strong>5 free shifts</strong> to test the platform, or <strong>unlimited free</strong> until Feb 27, 2027 with verified Instant Pay.</span></li>
+              <li><span class="benefit-check">&check;</span><span><strong>&euro;0/h commission</strong> — rebook your favorite workers every week or hire them full-time for &euro;0 extra.</span></li>
+              <li><span class="benefit-check">&check;</span><span><strong>Fast employer portal</strong> — publish a shift in under 60 seconds and review applicants directly.</span></li>
+            </ul>
+
+            <div class="workers-cta-row">
+              <a class="btn btn-primary" href="/portal/">Post a free shift &rarr;</a>
+              <button class="btn btn-glass" type="button" data-open-fp>Reserve Founding Partner</button>
+            </div>
+          </div>
+
+          <!-- Interactive Employer Savings Calculator -->
+          <div class="calc-card" aria-label="Employer savings calculator">
+            <div class="calc-header">
+              <h3>Employer Savings Calculator</h3>
+              <span class="calc-badge">Live estimate</span>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-top">
+                <label for="shifts-slider">Shifts posted per month</label>
+                <span class="slider-val" id="shifts-value">20 shifts / mo</span>
+              </div>
+              <input class="calc-range" id="shifts-slider" type="range" min="5" max="80" step="1" value="20" />
+            </div>
+
+            <div class="calc-compare">
+              <div class="calc-box">
+                <div class="calc-box-label">Traditional uitzendbureau markup</div>
+                <div class="calc-box-num" id="calc-agency-cost">&euro;21,120 / yr</div>
+                <div class="calc-box-note">Est. ~&euro;32/h agency rate vs direct payroll</div>
+              </div>
+              <div class="calc-box is-es">
+                <div class="calc-box-label">Extra Shift Founding Partner</div>
+                <div class="calc-box-num" id="calc-es-cost">&euro;299 / yr</div>
+                <div class="calc-box-note">incl. 21% BTW &middot; &euro;0/h commission</div>
+              </div>
+            </div>
+
+            <div class="calc-savings-banner">
+              <div class="calc-savings-label">Estimated annual margin saved</div>
+              <div class="calc-savings-num" id="calc-savings">&euro;20,821 / year</div>
+            </div>
+
+            <p class="calc-footnote">
+              Illustrative comparison assuming 8-hour shifts and ~&euro;11/h typical staffing agency margin (~&euro;32/h agency invoice vs ~&euro;21/h direct payroll cost). Direct wage &amp; employer payroll taxes remain separate.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing — 3 Balanced Columns -->
+    <section class="section section-lavender" id="pricing">
+      <div class="container">
+        <div class="section-head is-centered">
+          <div class="eyebrow">Transparent Pricing</div>
+          <h2 class="section-title">Flat platform pricing. &euro;0.00 for workers.</h2>
+          <p class="section-sub">No hourly commission, no hidden fees, and no buyout penalties. Start free or lock in our Founding Partner launch pass.</p>
+        </div>
 
         <div class="pricing-grid">
+          <!-- Left: Try it free -->
           <article class="price-card">
-            <span class="price-tag">Free trial until Feb 27, 2027</span>
+            <span class="price-badge">Start today</span>
             <h3>Try it free</h3>
-            <p class="price-main">€0.00</p>
-            <p class="price-copy">5 free shifts per company. Unlimited free shifts until Feb 27 if you offer verified Instant Pay.</p>
-            <div class="price-actions">
-              <a class="btn btn-secondary btn-full" href="/portal/">Post your first 5 shifts free</a>
-            </div>
-          </article>
-
-          <article class="price-card price-card--featured">
-            <span class="price-tag price-tag--accent">Founding Partner until Feb 27, 2027</span>
-            <h3>Annual Unlimited</h3>
-            <p class="price-main">€247.11 excl. BTW per year</p>
-            <p class="price-sub">€299.00 total incl. 21% BTW</p>
-            <p class="price-copy">Standard Pro is €1,788 excl. BTW per year. You save €1,540.89 in your first year. Limited to the first 30 companies.</p>
-            <div class="price-actions">
-              <button class="btn btn-primary btn-full" type="button" data-open-fp-modal>Claim Founding Partner spot</button>
-            </div>
-          </article>
-
-          <article class="price-card">
-            <span class="price-tag">Standard plans from Feb 27, 2027</span>
-            <h3>Flexible tiers</h3>
-            <p class="price-copy">All standard prices are excl. 21% BTW.</p>
-            <ul class="price-list">
-              <li><strong>Pay per shift</strong> €24.99</li>
-              <li><strong>Starter</strong> €79/mo up to 10 shifts</li>
-              <li><strong>Pro</strong> €149/mo unlimited shifts</li>
+            <p class="price-desc">Test Extra Shift risk-free with your first shifts.</p>
+            <div class="price-main">&euro;0.00</div>
+            <div class="price-sub">No credit card required</div>
+            <ul class="price-features">
+              <li>5 free shifts for every new company</li>
+              <li>Unlimited free shifts until Feb 27, 2027 with verified Instant Pay</li>
+              <li>Direct worker chat &amp; applicant review</li>
+              <li>&euro;0/h commission &amp; &euro;0 buyout fee</li>
             </ul>
-            <div class="price-actions">
-              <a class="btn btn-secondary btn-full" href="/portal/">Start in Employer Portal</a>
+            <a class="btn btn-outline-dark btn-full" href="/portal/">Start free in Portal</a>
+          </article>
+
+          <!-- Center: Founding Partner Highlight -->
+          <article class="price-card is-featured">
+            <span class="price-badge">Limited &middot; 30 spots</span>
+            <h3>Founding Partner Annual Unlimited</h3>
+            <p class="price-desc">One flat annual pass for unlimited shifts all year.</p>
+            <div class="price-main">&euro;299 / year</div>
+            <div class="price-sub">incl. 21% BTW (&euro;247.11 excl. BTW)</div>
+            <div class="price-savings">
+              Standard Pro &euro;1,788 excl. BTW/year &mdash; save &euro;1,540.89 excl. BTW
             </div>
+            <ul class="price-features">
+              <li>Unlimited shifts &amp; spots for 12 months</li>
+              <li>Valid until Feb 27, 2027 &middot; max 30 companies</li>
+              <li>One-time payment &middot; no auto-renewal</li>
+              <li>Priority support &amp; direct onboarding help</li>
+            </ul>
+            <button class="btn btn-primary btn-full" type="button" data-open-fp>Reserve Founding Partner &rarr;</button>
+          </article>
+
+          <!-- Right: Flexible tiers -->
+          <article class="price-card">
+            <span class="price-badge">Scale anytime</span>
+            <h3>Flexible tiers</h3>
+            <p class="price-desc">Simple plans after your free shifts, all excl. 21% BTW.</p>
+            <div class="price-main">From &euro;24.99</div>
+            <div class="price-sub">excl. 21% BTW &middot; cancel anytime</div>
+            <div class="tier-list">
+              <div class="tier-row">
+                <strong>Pay per shift</strong>
+                <span>&euro;24.99</span>
+              </div>
+              <div class="tier-row">
+                <strong>Starter</strong>
+                <span>&euro;79 / mo</span>
+              </div>
+              <div class="tier-row">
+                <strong>Pro</strong>
+                <span>&euro;149 / mo</span>
+              </div>
+            </div>
+            <a class="btn btn-dark btn-full" href="/portal/">Open Employer Portal</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="faq">
+    <!-- FAQ Accordion -->
+    <section class="section section-white" id="faq">
       <div class="container">
-        <span class="section-kicker">FAQ</span>
-        <h2>Straight answers</h2>
-        <p class="section-lead">Everything workers and Dutch employers usually ask before their first shift.</p>
+        <div class="section-head">
+          <div class="eyebrow">Frequently Asked Questions</div>
+          <h2 class="section-title">Clear answers for workers and companies.</h2>
+          <p class="section-sub">Everything about direct contracts, payouts, payroll and our Founding Partner pass.</p>
+        </div>
 
-        <div class="faq-tabs" role="tablist" aria-label="FAQ categories">
-          <button class="faq-tab is-active" type="button" role="tab" aria-selected="true" data-faq-tab="workers">For Workers</button>
+        <div class="faq-tabs" role="tablist" aria-label="Filter FAQ by audience">
+          <button class="faq-tab is-active" type="button" role="tab" aria-selected="true" data-faq-tab="all">All questions</button>
+          <button class="faq-tab" type="button" role="tab" aria-selected="false" data-faq-tab="workers">For Workers</button>
           <button class="faq-tab" type="button" role="tab" aria-selected="false" data-faq-tab="companies">For Companies</button>
         </div>
 
-        <div class="faq-groups">
+        <div class="faq-grid">
           <div class="faq-group" data-faq-group="workers">
-            <h3>For Workers</h3>
-
-            <details class="faq-item">
+            <h3 class="faq-group-title">For Workers</h3>
+            <details class="faq-item" open>
               <summary>How do I get paid?</summary>
               <div class="faq-answer">The employer pays your wages directly to your bank account, either weekly or via Instant Pay when offered on the shift.</div>
             </details>
-
             <details class="faq-item">
               <summary>What contract do I sign?</summary>
               <div class="faq-answer">You sign a direct employment contract with the company, usually a flexible on-call contract. Extra Shift is only the platform that connects you.</div>
             </details>
-
             <details class="faq-item">
               <summary>Do I need a KVK number or handle my own taxes?</summary>
               <div class="faq-answer">No. The employer puts you on their payroll, deducts Dutch wage tax automatically, and sends you a standard payslip.</div>
             </details>
           </div>
 
-          <div class="faq-group is-hidden" data-faq-group="companies">
-            <h3>For Companies</h3>
-
-            <details class="faq-item">
+          <div class="faq-group" data-faq-group="companies">
+            <h3 class="faq-group-title">For Companies</h3>
+            <details class="faq-item" open>
               <summary>If you are not an uitzendbureau, how do I put someone on payroll for one day without hours of paperwork?</summary>
               <div class="faq-answer">You use your standard flexible on-call contract or send the details to your existing payroll provider. Most warehouses rebook the same reliable workers every week, so onboarding happens once and you skip the 35% to 40% agency margin on every shift after.</div>
             </details>
-
             <details class="faq-item">
               <summary>Is there any hourly commission or buyout fee?</summary>
-              <div class="faq-answer">Never. You only pay the flat platform fee. You can rebook the same worker as often as you want or hire them full-time at €0 extra cost.</div>
+              <div class="faq-answer">Never. You only pay the flat platform fee. You can rebook the same worker as often as you want or hire them full-time at &euro;0 extra cost.</div>
             </details>
-
             <details class="faq-item">
               <summary>Does Founding Partner renew automatically?</summary>
               <div class="faq-answer">No. It is a one-time 12-month payment. We remind you 30 days before it ends and you decide what to do next.</div>
@@ -384,38 +697,74 @@
     </section>
   </main>
 
+  <!-- Dark Obsidian Footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <strong>Extra Shift</strong>
-        <div class="footer-meta">
-          <span>KVK 42249586</span>
-          <span>BTW-id NL005617198B42</span>
-          <span>Aphroditestraat 35, 5047 TW Tilburg, Netherlands</span>
-          <a href="mailto:info@extrashift.nl">info@extrashift.nl</a>
-          <a href="tel:+31685638137">+31 6 8563 8137</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img class="brand-logo" src="/logo.png" alt="Extra Shift logo" width="38" height="24" loading="lazy" />
+            <span class="brand-wordmark">Extra<span>Shift</span></span>
+          </a>
+          <p class="footer-desc">
+            Flexible warehouse, EPT, logistics and hospitality shifts in the Netherlands. Direct employer contracts, &euro;0.00 for workers, flat pricing for companies.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="/app/">Worker Web App</a></li>
+            <li><a href="/portal/">Employer Portal</a></li>
+            <li><a href="#sectors">Sectors</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="https://www.trustpilot.com/review/extrashift.nl" rel="noopener noreferrer" target="_blank">Trustpilot Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Contact</h4>
+          <div class="footer-meta">
+            Extra Shift<br />
+            Aphroditestraat 35, 5047 TW Tilburg<br />
+            KVK 42249586<br />
+            BTW-id NL005617198B42<br />
+            <a href="mailto:info@extrashift.nl">info@extrashift.nl</a><br />
+            <a href="tel:+31685638137">+31 6 8563 8137</a>
+          </div>
         </div>
       </div>
-      <div class="footer-links">
-        <a href="/terms/">Terms of Service</a>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/cookies/">Cookie Policy</a>
-        <a href="/nl/" hreflang="nl">Nederlands</a>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Extra Shift. All rights reserved.</span>
+        <span>Built in Tilburg, Netherlands &middot; <a href="/nl/" lang="nl">Nederlands</a></span>
       </div>
     </div>
   </footer>
+
+  <!-- Founding Partner Reservation Modal -->
   <div class="modal-backdrop" id="fp-modal" role="dialog" aria-modal="true" aria-labelledby="fp-title" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-header">
         <h2 id="fp-title">Reserve your Founding Partner spot</h2>
         <button class="modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
       </div>
-      <p class="modal-sub">€247.11 excl. BTW per year, €299.00 incl. 21% BTW. We confirm your spot by email and send the invoice to your company.</p>
+      <p class="modal-sub">&euro;299 incl. 21% BTW (&euro;247.11 excl. BTW) for 12 months. No auto-renewal. We confirm your spot by email and send the invoice to your company.</p>
       <form id="fp-form" novalidate>
-        <div class="field"><label for="fp-company">Company name</label><input id="fp-company" name="company" type="text" autocomplete="organization" required></div>
-        <div class="field"><label for="fp-kvk">KVK number, 8 digits</label><input id="fp-kvk" name="kvk" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required></div>
-        <div class="field"><label for="fp-email">Work email</label><input id="fp-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="fp-billing">Billing email, optional</label><input id="fp-billing" name="billing" type="email" autocomplete="email"></div>
+        <div class="field"><label for="fp-company">Company name</label><input id="fp-company" name="company" type="text" autocomplete="organization" required /></div>
+        <div class="field"><label for="fp-kvk">KVK number, 8 digits</label><input id="fp-kvk" name="kvk" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required /></div>
+        <div class="field"><label for="fp-email">Work email</label><input id="fp-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="fp-billing">Billing email, optional</label><input id="fp-billing" name="billing" type="email" autocomplete="email" /></div>
         <p class="form-error" id="fp-error" role="alert"></p>
         <button class="btn btn-primary btn-full" type="submit">Prepare reservation email</button>
       </form>
@@ -426,6 +775,6 @@
     </div>
   </div>
 
-  <script src="/assets/v3.js" defer></script>
+  <script src="/assets/v5.js" defer></script>
 </body>
 </html>
