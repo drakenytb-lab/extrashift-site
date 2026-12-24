@@ -1,4 +1,4 @@
-/* Extra Shift v3 — lightweight drawer + Founding Partner modal */
+/* Extra Shift v3 - lightweight drawer + Founding Partner modal */
 (function () {
   var lang = (document.documentElement.lang || "en").toLowerCase().indexOf("nl") === 0 ? "nl" : "en";
 
