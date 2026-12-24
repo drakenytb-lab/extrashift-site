@@ -30,7 +30,7 @@
     ? {
         worker: {
           line1: "Extra Shift",
-          accent: "Werk wanneer jij wilt.",
+          accent: "Jouw tijd is meer waard.",
           sub: "Vind flexibele diensten in elke sector in Nederland. Direct contract bij de werkgever en €0,00 kosten voor werknemers."
         },
         company: {
@@ -42,7 +42,7 @@
     : {
         worker: {
           line1: "Extra Shift",
-          accent: "Work when you want.",
+          accent: "Your time is worth more.",
           sub: "Find flexible shifts across every sector in the Netherlands. Direct employer contract and €0.00 cost for workers."
         },
         company: {

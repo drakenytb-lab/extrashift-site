@@ -1,4 +1,4 @@
-/* Extra Shift — Quiet Luxury / Architectural White Glass + Swiss Editorial
+/* Extra Shift: Quiet Luxury / Architectural White Glass + Swiss Editorial
    Staging build for https://extrashift.nl */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1313,7 +1313,7 @@ footer.site-footer a:hover { color: var(--purple); border-bottom-color: var(--pu
 }
 .legal-doc th { background: #F8F8FB; font-weight: 700; color: var(--ink); }
 
-/* Responsive — Tablet & Mobile (390px verified) */
+/* Responsive: Tablet & Mobile (390px verified) */
 @media (max-width: 1120px) {
   .edition-bar { padding: 12px 24px; }
   .wrap { padding: 18px 24px 44px; }

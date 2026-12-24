@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Extra Shift v5 — Dark-Violet Monumental 2026 Design System
+   Extra Shift v5: Dark-Violet Monumental 2026 Design System
    ========================================================================== */
 
 :root {
@@ -531,7 +531,7 @@ button, input, select {
 }
 
 /* ==========================================================================
-   Right Column — Ultra-Dynamic Tilted 3D Photo Shift Card Collage
+   Right Column: Ultra-Dynamic Tilted 3D Photo Shift Card Collage
    ========================================================================== */
 .hero-collage {
   position: relative;
@@ -925,7 +925,7 @@ button, input, select {
 }
 
 /* ==========================================================================
-   Bento Grid — All 8 Sectors
+   Bento Grid: All 8 Sectors
    ========================================================================== */
 .bento-grid {
   display: grid;
@@ -1017,7 +1017,7 @@ button, input, select {
 }
 
 /* ==========================================================================
-   For Workers — App Showcase (Unboxed iPhone Frames)
+   For Workers: App Showcase (Unboxed iPhone Frames)
    ========================================================================== */
 .workers-grid {
   display: grid;
@@ -1330,7 +1330,7 @@ button, input, select {
 }
 
 /* ==========================================================================
-   Pricing — 3 Balanced Columns
+   Pricing: 3 Balanced Columns
    ========================================================================== */
 .pricing-grid {
   display: grid;
