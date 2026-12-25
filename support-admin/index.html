@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://jzmykfzmsispzndrqxhr.supabase.co wss://jzmykfzmsispzndrqxhr.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'" />
+  <title>Live Assistant · Extra Shift</title>
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="./supabase.js"></script>
+  <style>
+    :root {
+      --purple: #7C3AED;
+      --purple-dark: #6D28D9;
+      --purple-soft: #F3EEFF;
+      --purple-softer: #F8F6FF;
+      --ink: #1F1B2E;
+      --muted: #6B6780;
+      --line: #E8E4F3;
+      --bg: #F6F5FB;
+      --green: #16A34A;
+      --gray: #9CA3AF;
+      --danger: #DC2626;
+      --ai: #0EA5E9;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font-family: inherit; font-size: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    /* Login */
+    .login-wrap { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: radial-gradient(1200px 500px at 50% -10%, #EDE5FF 0%, var(--bg) 60%); }
+    .login-card { width: 100%; max-width: 400px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 32px 28px; box-shadow: 0 20px 50px -30px rgba(76, 29, 149, .35); }
+    .login-card img { height: 52px; display: block; margin: 0 auto 18px; }
+    .login-card h1 { font-size: 20px; margin: 0 0 4px; text-align: center; font-weight: 700; }
+    .login-card p.sub { margin: 0 0 22px; text-align: center; color: var(--muted); font-size: 13px; }
+    label { display: block; font-weight: 500; font-size: 13px; margin: 14px 0 6px; }
+    input[type=email], input[type=password], .search input, textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; background: #fff; color: var(--ink); outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124, 58, 237, .15); }
+    .btn { border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 600; }
+    .btn-primary { background: var(--purple); color: #fff; width: 100%; margin-top: 18px; }
+    .btn-primary:hover { background: var(--purple-dark); }
+    .btn-primary:disabled, .btn:disabled { opacity: .55; cursor: default; }
+    .btn-link { background: none; border: 0; color: var(--purple); font-weight: 500; width: 100%; margin-top: 14px; padding: 6px; }
+    .notice { border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 6px; }
+    .notice.error { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .notice.ok { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+    .login-foot { margin-top: 20px; text-align: center; color: var(--muted); font-size: 12px; }
+
+    /* App shell */
+    .app { height: 100%; display: flex; flex-direction: column; }
+    .topbar { display: flex; align-items: center; gap: 14px; padding: 10px 18px; background: #fff; border-bottom: 1px solid var(--line); flex: 0 0 auto; }
+    .topbar .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar .brand img { height: 38px; }
+    .topbar .brand span { font-weight: 600; font-size: 15px; white-space: nowrap; }
+    .spacer { flex: 1; }
+    .live-toggle { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 8px 6px 12px; background: #fff; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gray); flex: 0 0 auto; }
+    .dot.on { background: var(--green); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .55); } 70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); } 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); } }
+    .live-label { font-weight: 600; font-size: 13px; white-space: nowrap; }
+    .switch { position: relative; width: 44px; height: 24px; border-radius: 999px; background: #D1D5DB; border: 0; padding: 0; transition: background .2s; flex: 0 0 auto; }
+    .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+    .switch[aria-checked=true] { background: var(--green); }
+    .switch[aria-checked=true]::after { transform: translateX(20px); }
+    .admin-email { color: var(--muted); font-size: 13px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-ghost { background: #fff; border: 1px solid var(--line); color: var(--ink); border-radius: 10px; padding: 7px 12px; font-weight: 500; }
+    .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+    .conn { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .conn i { width: 7px; height: 7px; border-radius: 50%; background: var(--gray); display: inline-block; }
+    .conn.live i { background: var(--green); }
+
+    .main { flex: 1; display: flex; min-height: 0; }
+    .sidebar { width: 360px; flex: 0 0 360px; background: #fff; border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+    .side-head { padding: 14px 14px 8px; }
+    .tabs { display: flex; gap: 6px; background: var(--bg); padding: 4px; border-radius: 12px; }
+    .tab { flex: 1; border: 0; background: none; border-radius: 9px; padding: 7px 6px; font-weight: 500; color: var(--muted); }
+    .tab[aria-selected=true] { background: #fff; color: var(--purple); box-shadow: 0 1px 3px rgba(31, 27, 46, .08); font-weight: 600; }
+    .tab .count { font-size: 11px; background: var(--purple-soft); color: var(--purple); border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
+    .search { margin-top: 10px; }
+    .search input { padding: 9px 12px; background: var(--bg); }
+    .conv-list { list-style: none; margin: 0; padding: 4px 8px 12px; overflow-y: auto; flex: 1; }
+    .conv { width: 100%; text-align: left; border: 0; background: none; border-radius: 14px; padding: 11px 12px; display: block; }
+    .conv:hover { background: var(--purple-softer); }
+    .conv.active { background: var(--purple-soft); }
+    .conv-row { display: flex; align-items: baseline; gap: 8px; }
+    .conv-name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .conv-time { color: var(--muted); font-size: 12px; flex: 0 0 auto; }
+    .conv-email { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .conv-preview { color: #4B4760; font-size: 13px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .conv-meta { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
+    .pill { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 1px 8px; }
+    .pill.live { background: #EDE9FE; color: #6D28D9; }
+    .pill.ai { background: #E0F2FE; color: #0369A1; }
+    .pill.lang { background: #F3F4F6; color: #4B5563; }
+    .pill.wait { background: #FEF3C7; color: #92400E; }
+    .empty { color: var(--muted); text-align: center; padding: 30px 16px; font-size: 13px; }
+
+    .chat { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .chat-empty { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--muted); padding: 20px; text-align: center; }
+    .chat-head { display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: #fff; border-bottom: 1px solid var(--line); }
+    .back { display: none; border: 0; background: var(--purple-soft); color: var(--purple); border-radius: 10px; width: 36px; height: 36px; font-size: 18px; }
+    .chat-who { flex: 1; min-width: 0; }
+    .chat-who .n { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-who .e { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .messages { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: min(72%, 620px); display: flex; flex-direction: column; }
+    .msg .who { font-size: 11px; color: var(--muted); margin: 0 6px 3px; }
+    .msg .bubble { padding: 9px 13px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+    .msg .time { font-size: 11px; color: var(--muted); margin: 3px 6px 0; }
+    .msg.user { align-self: flex-start; }
+    .msg.user .bubble { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+    .msg.ai, .msg.agent { align-self: flex-end; align-items: flex-end; }
+    .msg.ai .bubble { background: #E0F2FE; color: #0C4A6E; border-bottom-right-radius: 5px; }
+    .msg.agent .bubble { background: var(--purple); color: #fff; border-bottom-right-radius: 5px; }
+    .day { align-self: center; font-size: 11px; color: var(--muted); background: #ECEAF5; border-radius: 999px; padding: 2px 10px; }
+    .composer { background: #fff; border-top: 1px solid var(--line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+    .composer-row { display: flex; gap: 10px; align-items: flex-end; }
+    .composer textarea { resize: none; min-height: 44px; max-height: 160px; line-height: 1.4; }
+    .send { background: var(--purple); color: #fff; border: 0; border-radius: 12px; padding: 11px 18px; font-weight: 600; }
+    .send:disabled { opacity: .5; }
+    .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .readonly { background: #F0F9FF; color: #075985; border-top: 1px solid #BAE6FD; padding: 12px 16px; font-size: 13px; text-align: center; }
+    .btn-resolve { border: 1px solid var(--purple); color: var(--purple); background: #fff; border-radius: 10px; padding: 7px 12px; font-weight: 600; white-space: nowrap; }
+    .btn-resolve.reopen { border-color: var(--line); color: var(--ink); }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #1F1B2E; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 13px; z-index: 20; max-width: 90vw; }
+    .preview-banner { background: #FEF3C7; color: #92400E; text-align: center; font-size: 12px; padding: 4px 10px; font-weight: 500; }
+
+    @media (max-width: 820px) {
+      .topbar { padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
+      .topbar .brand span { display: none; }
+      .topbar .brand img { height: 32px; }
+      .admin-email { max-width: 140px; font-size: 12px; }
+      .conn { display: none; }
+      .topbar { flex-wrap: nowrap; }
+      .admin-email { display: none; }
+      .live-toggle { padding: 5px 6px 5px 10px; gap: 7px; }
+      .btn-ghost { padding: 6px 10px; font-size: 12px; }
+      .sidebar { width: 100%; flex: 1 1 auto; border-right: 0; }
+      .main.chat-open .sidebar { display: none; }
+      .main:not(.chat-open) .chat { display: none; }
+      .back { display: inline-flex; align-items: center; justify-content: center; }
+      .msg { max-width: 86%; }
+      .chat-head { padding: 10px 12px; }
+      .messages { padding: 14px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="loginView" class="login-wrap" hidden>
+    <form id="loginForm" class="login-card" autocomplete="on" novalidate>
+      <img src="./logo.png" alt="Extra Shift" />
+      <h1>Live Assistant</h1>
+      <p class="sub">Admin sign in for Extra Shift support</p>
+      <div id="loginNotice" class="notice" hidden></div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required />
+      <div id="passwordBlock">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" />
+      </div>
+      <button id="loginBtn" class="btn btn-primary" type="submit">Sign in</button>
+      <button id="magicBtn" class="btn-link" type="button">Email me a sign-in link instead</button>
+      <div class="login-foot">Only authorized Extra Shift support admins can open this panel.</div>
+    </form>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="appView" class="app" hidden>
+    <div id="previewBanner" class="preview-banner" hidden>Preview with sample data. Nothing here is real.</div>
+    <header class="topbar">
+      <div class="brand"><img src="./logo.png" alt="Extra Shift" /><span>Live Assistant</span></div>
+      <div class="spacer"></div>
+      <div class="conn" id="connState"><i></i><span>Connecting</span></div>
+      <div class="live-toggle" title="Workers see Live Support as online or offline">
+        <span id="liveDot" class="dot"></span>
+        <span id="liveLabel" class="live-label">Offline</span>
+        <button id="liveSwitch" class="switch" role="switch" aria-checked="false" aria-label="Live Support online"></button>
+      </div>
+      <span id="adminEmail" class="admin-email"></span>
+      <button id="signOutBtn" class="btn-ghost" type="button">Sign out</button>
+    </header>
+    <div id="main" class="main">
+      <aside class="sidebar">
+        <div class="side-head">
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" data-filter="live" aria-selected="true">Live<span class="count" id="countLive">0</span></button>
+            <button class="tab" role="tab" data-filter="ai" aria-selected="false">AI<span class="count" id="countAi">0</span></button>
+            <button class="tab" role="tab" data-filter="resolved" aria-selected="false">Resolved<span class="count" id="countResolved">0</span></button>
+          </div>
+          <div class="search"><label class="sr" for="searchInput">Search conversations</label><input id="searchInput" type="search" placeholder="Search name, email or message" /></div>
+        </div>
+        <ul id="convList" class="conv-list"></ul>
+      </aside>
+      <section class="chat" id="chatPane">
+        <div id="chatEmpty" class="chat-empty">Select a conversation to read and reply.</div>
+        <div id="chatActive" style="display: contents" hidden>
+          <div class="chat-head">
+            <button id="backBtn" class="back" type="button" aria-label="Back to conversations">&#8249;</button>
+            <div class="chat-who"><div class="n" id="chatName"></div><div class="e" id="chatEmail"></div></div>
+            <span id="chatKind" class="pill"></span>
+            <button id="resolveBtn" class="btn-resolve" type="button">Resolve</button>
+          </div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <div id="composer" class="composer">
+            <div class="composer-row">
+              <label class="sr" for="replyInput">Reply</label>
+              <textarea id="replyInput" rows="1" maxlength="4000" placeholder="Write a reply"></textarea>
+              <button id="sendBtn" class="send" type="button">Send</button>
+            </div>
+            <div class="hint">Enter to send, Shift+Enter for a new line.</div>
+          </div>
+          <div id="readonlyNote" class="readonly" hidden>This is an AI assistant conversation. It is read only.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var SUPABASE_URL = 'https://jzmykfzmsispzndrqxhr.supabase.co';
+    // Public anon key (same one the website portal ships). Row level security and the admin RPCs protect the data.
+    var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6bXlrZnptc2lzcHpuZHJxeGhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTM4MzEsImV4cCI6MjExMjQ4OTgzMX0.PJZbLAdlCNsW9vGcvrTqAWReNmImwq1syNrSA39vMG4';
+    var POLL_MS = 5000;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var preview = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') && new URLSearchParams(location.search).get('preview') === '1';
+
+    var sb = null;
+    if (!preview && window.supabase && window.supabase.createClient) {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'extrashift-support-admin-auth' }
+      });
+    }
+
+    var state = {
+      email: '',
+      filter: 'live',
+      search: '',
+      conversations: [],
+      activeId: null,
+      messages: [],
+      online: false,
+      sending: false,
+      pollTimer: null,
+      realtimeChannel: null,
+      typing: null,
+      refreshTimer: null
+    };
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined && text !== null) n.textContent = String(text);
+      return n;
+    }
+    function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+    var toastTimer = null;
+    function toast(text) {
+      var t = $('toast');
+      t.textContent = text;
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.hidden = true; }, 3500);
+    }
+
+    function relTime(iso) {
+      if (!iso) return '';
+      var d = new Date(iso), diff = (Date.now() - d.getTime()) / 1000;
+      if (diff < 60) return 'now';
+      if (diff < 3600) return Math.floor(diff / 60) + ' min';
+      if (diff < 86400) return Math.floor(diff / 3600) + ' h';
+      if (diff < 7 * 86400) return Math.floor(diff / 86400) + ' d';
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    }
+    function clock(iso) { return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
+    function dayLabel(iso) { return new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+
+    /* ---------------- Auth ---------------- */
+    function showLogin(notice, kind) {
+      $('appView').hidden = true;
+      $('loginView').hidden = false;
+      var n = $('loginNotice');
+      if (notice) { n.textContent = notice; n.className = 'notice ' + (kind || 'error'); n.hidden = false; }
+      else n.hidden = true;
+    }
+
+    function showApp() {
+      $('loginView').hidden = true;
+      $('appView').hidden = false;
+      $('adminEmail').textContent = state.email;
+    }
+
+    async function verifyAdminAndEnter(session) {
+      if (!session || !session.user) { showLogin(); return; }
+      var res = await sb.rpc('is_support_admin');
+      if (res.error || res.data !== true) {
+        await sb.auth.signOut();
+        showLogin('Unauthorized. Admin access required.');
+        return;
+      }
+      state.email = session.user.email || '';
+      showApp();
+      startDashboard();
+    }
+
+    var magicMode = false;
+    $('magicBtn').addEventListener('click', function () {
+      magicMode = !magicMode;
+      $('passwordBlock').hidden = magicMode;
+      $('loginBtn').textContent = magicMode ? 'Send sign-in link' : 'Sign in';
+      $('magicBtn').textContent = magicMode ? 'Use password instead' : 'Email me a sign-in link instead';
+    });
+
+    $('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!sb) { showLogin('Could not load the sign-in service. Check your connection and reload.'); return; }
+      var email = $('email').value.trim();
+      var password = $('password').value;
+      if (!email) { showLogin('Enter your email.'); return; }
+      $('loginBtn').disabled = true;
+      try {
+        if (magicMode) {
+          var r = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+          if (r.error) showLogin('Could not send the link. Check the email address and try again.');
+          else showLogin('Check your inbox. We sent you a sign-in link.', 'ok');
+        } else {
+          if (!password) { showLogin('Enter your password.'); return; }
+          var p = await sb.auth.signInWithPassword({ email: email, password: password });
+          if (p.error) { showLogin('Sign in failed. Check your email and password.'); return; }
+          $('password').value = '';
+          await verifyAdminAndEnter(p.data.session);
+        }
+      } catch (err) {
+        showLogin('Sign in failed. Please try again.');
+      } finally {
+        $('loginBtn').disabled = false;
+      }
+    });
+
+    $('signOutBtn').addEventListener('click', async function () {
+      stopDashboard();
+      if (sb) await sb.auth.signOut();
+      state.activeId = null;
+      showLogin();
+    });
+
+    /* ---------------- Data access (real or preview) ---------------- */
+    var mock = null;
+    function mockData() {
+      var now = Date.now();
+      var iso = function (minAgo) { return new Date(now - minAgo * 60000).toISOString(); };
+      return {
+        online: true,
+        conversations: [
+          { id: 'c1', kind: 'agent', language: 'en', status: 'open', worker_name: 'Andrei Popescu', worker_email: 'andrei.p@example.com', last_message: 'Hi, my payment for Friday shift is still not in my account.', last_sender: 'user', last_activity_at: iso(2), awaiting_reply: true },
+          { id: 'c2', kind: 'agent', language: 'nl', status: 'open', worker_name: 'Sanne de Vries', worker_email: 'sanne@example.com', last_message: 'Graag gedaan, fijne dag!', last_sender: 'agent', last_activity_at: iso(25), awaiting_reply: false },
+          { id: 'c3', kind: 'ai', language: 'en', status: 'open', worker_name: 'Mihai Ionescu', worker_email: 'mihai.i@example.com', last_message: 'You can cancel up to 24 hours before the shift starts.', last_sender: 'ai', last_activity_at: iso(70), awaiting_reply: false },
+          { id: 'c4', kind: 'ai', language: 'nl', status: 'open', worker_name: 'Daan Bakker', worker_email: 'daan@example.com', last_message: 'Hoe upload ik mijn certificaat?', last_sender: 'user', last_activity_at: iso(180), awaiting_reply: false },
+          { id: 'c5', kind: 'agent', language: 'en', status: 'closed', worker_name: 'Elena Marin', worker_email: 'elena.m@example.com', last_message: 'Thank you, that solved it.', last_sender: 'user', last_activity_at: iso(1500), awaiting_reply: false },
+          { id: 'c6', kind: 'agent', language: 'en', status: 'open', worker_name: 'Test <b>XSS</b>', worker_email: 'xss@example.com', last_message: '<img src=x onerror=alert(1)> is shown as plain text', last_sender: 'user', last_activity_at: iso(300), awaiting_reply: true }
+        ],
+        messages: {
+          c1: [
+            { id: 'm1', sender: 'agent', body: 'Hello. Tell us what you need and we will keep the message. An agent replies when someone is free.', created_at: iso(9) },
+            { id: 'm2', sender: 'user', body: 'Hi, my payment for Friday shift is still not in my account.', created_at: iso(4) },
+            { id: 'm3', sender: 'user', body: 'The company confirmed my hours on Saturday.', created_at: iso(2) }
+          ],
+          c2: [
+            { id: 'm4', sender: 'user', body: 'Hoi, hoe kan ik mijn IBAN aanpassen?', created_at: iso(40) },
+            { id: 'm5', sender: 'agent', body: 'Hoi Sanne, dat kan in de app bij Profiel, onder Bankrekening.', created_at: iso(30) },
+            { id: 'm6', sender: 'user', body: 'Graag gedaan, fijne dag!', created_at: iso(25) }
+          ],
+          c3: [
+            { id: 'm7', sender: 'ai', body: 'Hello. I can help with shifts, contracts, pay, verification and cancellations.', created_at: iso(75) },
+            { id: 'm8', sender: 'user', body: 'Can I cancel a shift tomorrow?', created_at: iso(72) },
+            { id: 'm9', sender: 'ai', body: 'You can cancel up to 24 hours before the shift starts.', created_at: iso(70) }
+          ],
+          c4: [
+            { id: 'm10', sender: 'user', body: 'Hoe upload ik mijn certificaat?', created_at: iso(180) }
+          ],
+          c5: [
+            { id: 'm11', sender: 'user', body: 'My check in did not work.', created_at: iso(1520) },
+            { id: 'm12', sender: 'agent', body: 'Sorry about that. We asked the company to confirm your hours manually.', created_at: iso(1510) },
+            { id: 'm13', sender: 'user', body: 'Thank you, that solved it.', created_at: iso(1500) }
+          ],
+          c6: [
+            { id: 'm14', sender: 'user', body: '<img src=x onerror=alert(1)> is shown as plain text', created_at: iso(300) },
+            { id: 'm15', sender: 'user', body: String.fromCharCode(60) + "script>alert(\"xss\")" + String.fromCharCode(60) + "/script>", created_at: iso(299) }
+          ]
+        }
+      };
+    }
+
+    async function api(name, args) {
+      if (preview) return mockApi(name, args || {});
+      var res = await sb.rpc(name, args || {});
+      if (res.error) {
+        if (res.error.code === '42501' || /admin access required/i.test(res.error.message || '')) {
+          stopDashboard();
+          await sb.auth.signOut();
+          showLogin('Unauthorized. Admin access required.');
+        }
+        throw res.error;
+      }
+      return res.data;
+    }
+
+    function mockApi(name, args) {
+      if (!mock) mock = mockData();
+      var find = function (id) { return mock.conversations.filter(function (c) { return c.id === id; })[0]; };
+      if (name === 'support_admin_get_live_status') return Promise.resolve([{ online: mock.online }]);
+      if (name === 'support_admin_set_live_status') { mock.online = !!args.p_online; return Promise.resolve([{ online: mock.online }]); }
+      if (name === 'support_admin_list_conversations') return Promise.resolve(mock.conversations.slice());
+      if (name === 'support_admin_get_messages') return Promise.resolve((mock.messages[args.p_conversation_id] || []).slice());
+      if (name === 'support_admin_reply') {
+        var c = find(args.p_conversation_id);
+        var m = { id: 'm' + Date.now(), sender: 'agent', body: args.p_body, created_at: new Date().toISOString() };
+        (mock.messages[c.id] = mock.messages[c.id] || []).push(m);
+        c.last_message = m.body; c.last_sender = 'agent'; c.last_activity_at = m.created_at; c.awaiting_reply = false; c.status = 'open';
+        return Promise.resolve([m]);
+      }
+      if (name === 'support_admin_set_conversation_status') { find(args.p_conversation_id).status = args.p_status; return Promise.resolve(args.p_status); }
+      return Promise.reject(new Error('unknown'));
+    }
+
+    /* ---------------- Dashboard ---------------- */
+    function startDashboard() {
+      refreshAll();
+      clearInterval(state.pollTimer);
+      state.pollTimer = setInterval(refreshAll, POLL_MS);
+      if (!preview) subscribeRealtime();
+      setConn(preview ? false : false);
+    }
+    function stopDashboard() {
+      clearInterval(state.pollTimer);
+      state.pollTimer = null;
+      if (state.realtimeChannel && sb) { sb.removeChannel(state.realtimeChannel); state.realtimeChannel = null; }
+      closeTyping();
+    }
+
+    function setConn(live) {
+      var c = $('connState');
+      c.className = 'conn' + (live ? ' live' : '');
+      c.lastChild.textContent = live ? 'Live updates' : 'Refreshing every 5 s';
+    }
+
+    function subscribeRealtime() {
+      if (!sb || state.realtimeChannel) return;
+      var schedule = function () {
+        clearTimeout(state.refreshTimer);
+        state.refreshTimer = setTimeout(refreshAll, 250);
+      };
+      // Admins cannot read other workers' rows directly (RLS), so the database bumps an admin-only
+      // signal row on every change to support messages, conversations and the live status.
+      state.realtimeChannel = sb.channel('support-admin-panel')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'support_admin_signals' }, schedule)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'support_messages' }, schedule)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'support_conversations' }, schedule)
+        .subscribe(function (status) { setConn(status === 'SUBSCRIBED'); });
+    }
+
+    var refreshing = false;
+    async function refreshAll() {
+      if (refreshing) return;
+      refreshing = true;
+      try {
+        var results = await Promise.all([api('support_admin_get_live_status'), api('support_admin_list_conversations')]);
+        var st = Array.isArray(results[0]) ? results[0][0] : results[0];
+        setOnline(!!(st && st.online));
+        state.conversations = results[1] || [];
+        renderList();
+        if (state.activeId) await loadMessages(state.activeId, false);
+      } catch (e) {
+        // Keep the last good view; the next poll retries.
+      } finally {
+        refreshing = false;
+      }
+    }
+
+    function setOnline(on) {
+      state.online = on;
+      $('liveDot').className = 'dot' + (on ? ' on' : '');
+      $('liveLabel').textContent = on ? 'Online' : 'Offline';
+      $('liveSwitch').setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+
+    $('liveSwitch').addEventListener('click', async function () {
+      var next = !state.online;
+      $('liveSwitch').disabled = true;
+      try {
+        var r = await api('support_admin_set_live_status', { p_online: next });
+        var row = Array.isArray(r) ? r[0] : r;
+        setOnline(!!(row && row.online));
+        toast(next ? 'Live Support is now online for workers.' : 'Live Support is now offline for workers.');
+      } catch (e) {
+        toast('Could not change the Live Support status.');
+      } finally {
+        $('liveSwitch').disabled = false;
+      }
+    });
+
+    function inFilter(c, f) {
+      if (f === 'resolved') return c.status === 'closed';
+      if (f === 'ai') return c.kind === 'ai' && c.status !== 'closed';
+      return c.kind === 'agent' && c.status !== 'closed';
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      t.addEventListener('click', function () {
+        state.filter = t.getAttribute('data-filter');
+        Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderList();
+      });
+    });
+    $('searchInput').addEventListener('input', function () { state.search = this.value.trim().toLowerCase(); renderList(); });
+
+    function renderList() {
+      $('countLive').textContent = state.conversations.filter(function (c) { return inFilter(c, 'live'); }).length;
+      $('countAi').textContent = state.conversations.filter(function (c) { return inFilter(c, 'ai'); }).length;
+      $('countResolved').textContent = state.conversations.filter(function (c) { return inFilter(c, 'resolved'); }).length;
+
+      var q = state.search;
+      var items = state.conversations.filter(function (c) {
+        if (!inFilter(c, state.filter)) return false;
+        if (!q) return true;
+        return [c.worker_name, c.worker_email, c.last_message].some(function (v) { return String(v || '').toLowerCase().indexOf(q) !== -1; });
+      }).sort(function (a, b) { return new Date(b.last_activity_at) - new Date(a.last_activity_at); });
+
+      var list = $('convList');
+      clear(list);
+      if (!items.length) {
+        var li0 = el('li', 'empty', q ? 'No conversations match your search.' : 'No conversations here yet.');
+        list.appendChild(li0);
+        return;
+      }
+      items.forEach(function (c) {
+        var li = el('li');
+        var b = el('button', 'conv' + (c.id === state.activeId ? ' active' : ''));
+        b.type = 'button';
+        var row = el('div', 'conv-row');
+        row.appendChild(el('span', 'conv-name', c.worker_name || 'Worker'));
+        row.appendChild(el('span', 'conv-time', relTime(c.last_activity_at)));
+        b.appendChild(row);
+        b.appendChild(el('div', 'conv-email', c.worker_email || 'No email'));
+        var prefix = c.last_sender === 'agent' ? 'You: ' : (c.last_sender === 'ai' ? 'AI: ' : '');
+        b.appendChild(el('div', 'conv-preview', c.last_message ? prefix + c.last_message : 'No messages yet'));
+        var meta = el('div', 'conv-meta');
+        meta.appendChild(el('span', 'pill ' + (c.kind === 'ai' ? 'ai' : 'live'), c.kind === 'ai' ? 'AI' : 'Live'));
+        meta.appendChild(el('span', 'pill lang', String(c.language || 'en').toUpperCase()));
+        if (c.awaiting_reply) meta.appendChild(el('span', 'pill wait', 'Waiting for reply'));
+        b.appendChild(meta);
+        b.addEventListener('click', function () { openConversation(c.id); });
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+    }
+
+    function activeConv() {
+      return state.conversations.filter(function (c) { return c.id === state.activeId; })[0] || null;
+    }
+
+    async function openConversation(id) {
+      if (state.activeId !== id) { closeTyping(); $('replyInput').value = ''; state.messages = []; }
+      state.activeId = id;
+      $('main').classList.add('chat-open');
+      renderList();
+      await loadMessages(id, true);
+      if (window.innerWidth > 820 && activeConv() && activeConv().kind === 'agent') $('replyInput').focus();
+    }
+
+    $('backBtn').addEventListener('click', function () {
+      $('main').classList.remove('chat-open');
+    });
+
+    async function loadMessages(id, forceScroll) {
+      var msgs;
+      try { msgs = await api('support_admin_get_messages', { p_conversation_id: id }); }
+      catch (e) { return; }
+      if (state.activeId !== id) return;
+      var changed = forceScroll || JSON.stringify(msgs) !== JSON.stringify(state.messages);
+      state.messages = msgs || [];
+      renderChat(changed);
+    }
+
+    function renderChat(scroll) {
+      var c = activeConv();
+      if (!c) { $('chatEmpty').hidden = false; $('chatActive').hidden = true; return; }
+      $('chatEmpty').hidden = true;
+      $('chatActive').hidden = false;
+      $('chatName').textContent = c.worker_name || 'Worker';
+      $('chatEmail').textContent = c.worker_email || 'No email';
+      var k = $('chatKind');
+      k.className = 'pill ' + (c.kind === 'ai' ? 'ai' : 'live');
+      k.textContent = (c.kind === 'ai' ? 'AI' : 'Live') + ' · ' + String(c.language || 'en').toUpperCase() + (c.status === 'closed' ? ' · Resolved' : '');
+      var rb = $('resolveBtn');
+      rb.textContent = c.status === 'closed' ? 'Reopen' : 'Resolve';
+      rb.className = 'btn-resolve' + (c.status === 'closed' ? ' reopen' : '');
+      var canReply = c.kind === 'agent';
+      $('composer').hidden = !canReply;
+      $('readonlyNote').hidden = canReply;
+
+      var box = $('messages');
+      var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+      clear(box);
+      var lastDay = '';
+      state.messages.forEach(function (m) {
+        var day = dayLabel(m.created_at);
+        if (day !== lastDay) { box.appendChild(el('div', 'day', day)); lastDay = day; }
+        var sender = m.sender === 'ai' || m.sender === 'agent' ? m.sender : 'user';
+        var wrap = el('div', 'msg ' + sender);
+        wrap.appendChild(el('div', 'who', sender === 'user' ? (c.worker_name || 'Worker') : (sender === 'ai' ? 'AI assistant' : 'Live assistant')));
+        wrap.appendChild(el('div', 'bubble', m.body));
+        wrap.appendChild(el('div', 'time', clock(m.created_at)));
+        box.appendChild(wrap);
+      });
+      if (!state.messages.length) box.appendChild(el('div', 'empty', 'No messages yet.'));
+      if (scroll || nearBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    $('resolveBtn').addEventListener('click', async function () {
+      var c = activeConv();
+      if (!c) return;
+      var next = c.status === 'closed' ? 'open' : 'closed';
+      try {
+        await api('support_admin_set_conversation_status', { p_conversation_id: c.id, p_status: next });
+        c.status = next;
+        renderChat(false);
+        renderList();
+        toast(next === 'closed' ? 'Conversation resolved.' : 'Conversation reopened.');
+        refreshAll();
+      } catch (e) {
+        toast('Could not update the conversation.');
+      }
+    });
+
+    /* Typing indicator: same channel and payload format as the mobile app (supportApi.ts). */
+    function typingFor(conversationId) {
+      if (preview || !sb) return { ping: function () {}, stop: function () {}, close: function () {} };
+      var ready = false, tracked = false, lastSent = 0, idleTimer = null;
+      var channel = sb.channel('support-typing-' + conversationId);
+      channel.subscribe(function (status) { if (status === 'SUBSCRIBED') ready = true; });
+      var send = function (typing) {
+        if (!ready) return;
+        channel.send({ type: 'broadcast', event: 'agent_typing', payload: { sender: 'agent', typing: typing } }).catch(function () {});
+      };
+      var stop = function () {
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = null;
+        lastSent = 0;
+        send(false);
+        if (tracked) { tracked = false; channel.untrack().catch(function () {}); }
+      };
+      return {
+        ping: function () {
+          var now = Date.now();
+          if (now - lastSent > 1500) {
+            lastSent = now;
+            send(true);
+            if (!tracked && ready) { tracked = true; channel.track({ sender: 'agent', typing: true }).catch(function () {}); }
+          }
+          if (idleTimer) clearTimeout(idleTimer);
+          idleTimer = setTimeout(stop, 3000);
+        },
+        stop: stop,
+        close: function () { stop(); sb.removeChannel(channel); }
+      };
+    }
+    function closeTyping() { if (state.typing) { state.typing.close(); state.typing = null; } }
+
+    var reply = $('replyInput');
+    reply.addEventListener('input', function () {
+      reply.style.height = 'auto';
+      reply.style.height = Math.min(reply.scrollHeight, 160) + 'px';
+      var c = activeConv();
+      if (!c) return;
+      if (!state.typing || state.typing.id !== c.id) { closeTyping(); state.typing = typingFor(c.id); state.typing.id = c.id; }
+      if (reply.value.trim()) state.typing.ping(); else state.typing.stop();
+    });
+    reply.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendReply(); }
+    });
+    $('sendBtn').addEventListener('click', sendReply);
+
+    async function sendReply() {
+      var c = activeConv();
+      var body = reply.value.trim();
+      if (!c || c.kind !== 'agent' || !body || state.sending) return;
+      state.sending = true;
+      $('sendBtn').disabled = true;
+      try {
+        await api('support_admin_reply', { p_conversation_id: c.id, p_body: body });
+        reply.value = '';
+        reply.style.height = 'auto';
+        if (state.typing) state.typing.stop();
+        await loadMessages(c.id, true);
+        refreshAll();
+      } catch (e) {
+        toast('Could not send the reply. Please try again.');
+      } finally {
+        state.sending = false;
+        $('sendBtn').disabled = false;
+      }
+    }
+
+    /* ---------------- Boot ---------------- */
+    async function boot() {
+      if (preview) {
+        state.email = 'preview@extrashift.nl';
+        $('previewBanner').hidden = false;
+        showApp();
+        startDashboard();
+        if (window.innerWidth > 820) setTimeout(function () { openConversation('c1'); }, 50);
+        return;
+      }
+      if (!sb) { showLogin('Could not load the sign-in service. Check your connection and reload.'); return; }
+      showLogin();
+      var s = await sb.auth.getSession();
+      if (s.data && s.data.session) await verifyAdminAndEnter(s.data.session);
+      sb.auth.onAuthStateChange(function (event) {
+        if (event === 'SIGNED_OUT') { stopDashboard(); if (!$('loginView').hidden) return; showLogin(); }
+      });
+    }
+    boot();
+  })();
+  </script>
+</body>
+</html>
