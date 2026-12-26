@@ -60,8 +60,8 @@
       ed_offer_h: "Unlimited shifts for 12 months.<br>Thirty founding companies.",
       ed_offer_p: "One digital checkout via Stripe (iDEAL, card or Apple Pay). Your company account activates immediately for a full year, and your Dutch BTW invoice is issued automatically.",
       ed_price_sub: "/ year<br>incl. 21% BTW",
-      ed_price_old: "€1.788 / yr Pro (excl. BTW)",
-      ed_price_save: "Save €1.540 / yr vs. Pro (excl. BTW)",
+      ed_price_old: "€1.788 / yr Pro (incl. 21% BTW)",
+      ed_price_save: "Save €1.489 / yr vs. Pro (incl. 21% BTW)",
       ed_cta: "Claim 1 of 27 spots",
       ed_cta_meta: "Stripe · iDEAL · Card · Apple Pay<br>€247,11 net + €51,89 BTW",
       ed_reg_l: "LIVE REGISTRY · UPDATED PER PAYMENT",
@@ -168,8 +168,8 @@
       ed_offer_h: "12 maanden onbeperkt diensten.<br>Dertig founding bedrijven.",
       ed_offer_p: "Eén digitale checkout via Stripe (iDEAL, kaart of Apple Pay). Je bedrijfsaccount wordt direct voor een volledig jaar geactiveerd en je btw-factuur volgt automatisch.",
       ed_price_sub: "/ jaar<br>incl. 21% btw",
-      ed_price_old: "€1.788 / jaar Pro (excl. btw)",
-      ed_price_save: "Bespaar €1.540 / jaar t.o.v. Pro (excl. btw)",
+      ed_price_old: "€1.788 / jaar Pro (incl. 21% btw)",
+      ed_price_save: "Bespaar €1.489 / jaar t.o.v. Pro (incl. 21% btw)",
       ed_cta: "Claim 1 van 27 plekken",
       ed_cta_meta: "Stripe · iDEAL · Kaart · Apple Pay<br>€247,11 netto + €51,89 btw",
       ed_reg_l: "LIVE REGISTER · BIJGEWERKT PER BETALING",
@@ -254,7 +254,7 @@
     const badge = document.getElementById("lang-current-code");
     const flag = document.getElementById("lang-current-flag");
     if (badge) badge.textContent = lang.toUpperCase();
-    if (flag) flag.textContent = lang === "nl" ? "🇳🇱" : "🇬🇧";
+    if (flag) flag.textContent = lang === "nl" ? "🇳🇱" : "🇺🇸";
 
     document.querySelectorAll(".lang-option").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);

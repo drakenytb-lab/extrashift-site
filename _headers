@@ -1,0 +1,10 @@
+# Security headers for hosts that support a _headers file (Cloudflare Pages, Netlify).
+# extrashift.nl is served by GitHub Pages, which ignores this file, so index.html and nl/index.html
+# also carry a meta Content-Security-Policy and referrer fallback. GitHub Pages cannot send
+# X-Frame-Options, Permissions-Policy or X-Content-Type-Options; those need a host or proxy that supports custom headers.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://jzmykfzmsispzndrqxhr.supabase.co wss://jzmykfzmsispzndrqxhr.supabase.co https://api.pdok.nl; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://buy.stripe.com; object-src 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=()

@@ -159,6 +159,21 @@
       .chat-head { padding: 10px 12px; }
       .messages { padding: 14px 12px; }
     }
+    .pill.flag { display: inline-flex; align-items: center; gap: 4px; }
+    .pill.flag svg { border-radius: 2px; }
+    .btn-claim { border: 1px solid #6d28d8; background: #6d28d8; color: #fff; border-radius: 10px; padding: 7px 11px; font-weight: 600; cursor: pointer; }
+    #otpBlock { margin-top: 12px; display: grid; gap: 8px; }
+    #otpBlock[hidden] { display: none; }
+    #otpCode { letter-spacing: 6px; font-size: 20px; text-align: center; }
+    .reports { padding: 18px 22px; }
+    .reports-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    .reports-scroll { overflow-x: auto; background: #fff; border: 1px solid #e7e3f3; border-radius: 14px; }
+    .reports-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .reports-table th, .reports-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #f0edf8; vertical-align: top; }
+    .reports-table .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+    .reports-table button { border: 1px solid #d9d3ea; background: #fff; border-radius: 8px; padding: 4px 8px; cursor: pointer; font-size: 12px; }
+    .main.reports-open .sidebar, .main.reports-open .chat { display: none; }
+    .main.reports-open { display: block; }
   </style>
 </head>
 <body>
@@ -176,7 +191,12 @@
         <input id="password" name="password" type="password" autocomplete="current-password" />
       </div>
       <button id="loginBtn" class="btn btn-primary" type="submit">Sign in</button>
-      <button id="magicBtn" class="btn-link" type="button">Email me a sign-in link instead</button>
+      <button id="magicBtn" class="btn-link" type="button">Email me a sign-in link/code</button>
+      <div id="otpBlock" hidden>
+        <label for="otpCode">6-digit code from the email</label>
+        <input id="otpCode" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456" />
+        <button id="verifyOtpBtn" class="btn btn-primary" type="button">Verify code</button>
+      </div>
       <div class="login-foot">Only authorized Extra Shift support admins can open this panel.</div>
     </form>
   </div>
@@ -203,6 +223,7 @@
             <button class="tab" role="tab" data-filter="live" aria-selected="true">Live<span class="count" id="countLive">0</span></button>
             <button class="tab" role="tab" data-filter="ai" aria-selected="false">AI<span class="count" id="countAi">0</span></button>
             <button class="tab" role="tab" data-filter="resolved" aria-selected="false">Resolved<span class="count" id="countResolved">0</span></button>
+            <button class="tab" role="tab" data-filter="reports" aria-selected="false">Reports<span class="count" id="countReports">0</span></button>
           </div>
           <div class="search"><label class="sr" for="searchInput">Search conversations</label><input id="searchInput" type="search" placeholder="Search name, email or message" /></div>
         </div>
@@ -215,6 +236,8 @@
             <button id="backBtn" class="back" type="button" aria-label="Back to conversations">&#8249;</button>
             <div class="chat-who"><div class="n" id="chatName"></div><div class="e" id="chatEmail"></div></div>
             <span id="chatKind" class="pill"></span>
+            <button id="claimBtn" class="btn-claim" type="button" hidden>Claim / Take over</button>
+            <button id="closeBtn" class="btn-resolve" type="button">Close conversation</button>
             <button id="resolveBtn" class="btn-resolve" type="button">Resolve</button>
           </div>
           <div id="messages" class="messages" aria-live="polite"></div>
@@ -231,6 +254,19 @@
       </section>
     </div>
   </div>
+  <section id="reportsPane" class="reports" hidden>
+    <div class="reports-head">
+      <h2>Listing reports <span class="muted">/ Meldingen</span></h2>
+      <span id="reportsNote" class="muted"></span>
+    </div>
+    <div class="reports-scroll">
+      <table class="reports-table">
+        <thead><tr><th>Listing</th><th>Company</th><th>Type</th><th>Reason</th><th>Feedback</th><th>Language</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+        <tbody id="reportsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
   <div id="toast" class="toast" hidden></div>
 
   <script>
@@ -329,7 +365,8 @@
       magicMode = !magicMode;
       $('passwordBlock').hidden = magicMode;
       $('loginBtn').textContent = magicMode ? 'Send sign-in link' : 'Sign in';
-      $('magicBtn').textContent = magicMode ? 'Use password instead' : 'Email me a sign-in link instead';
+      $('magicBtn').textContent = magicMode ? 'Use password instead' : 'Email me a sign-in link/code';
+      if (!magicMode) $('otpBlock').hidden = true;
     });
 
     $('loginForm').addEventListener('submit', async function (e) {
@@ -343,7 +380,11 @@
         if (magicMode) {
           var r = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
           if (r.error) showLogin('Could not send the link. Check the email address and try again.');
-          else showLogin('Check your inbox. We sent you a sign-in link.', 'ok');
+          else {
+            showLogin('Check your inbox. Enter the 6-digit code from the email, or open the sign-in link.', 'ok');
+            $('otpBlock').hidden = false;
+            $('otpCode').focus();
+          }
         } else {
           if (!password) { showLogin('Enter your password.'); return; }
           var p = await sb.auth.signInWithPassword({ email: email, password: password });
@@ -356,6 +397,33 @@
       } finally {
         $('loginBtn').disabled = false;
       }
+    });
+
+    $('verifyOtpBtn').addEventListener('click', async function () {
+      if (!sb) { showLogin('Could not load the sign-in service. Check your connection and reload.'); return; }
+      var email = $('email').value.trim();
+      var token = $('otpCode').value.replace(/\D/g, '');
+      if (!email) { showLogin('Enter your email.'); return; }
+      if (token.length !== 6) { showLogin('Enter the 6-digit code from the email.'); $('otpBlock').hidden = false; return; }
+      $('verifyOtpBtn').disabled = true;
+      try {
+        var v = await sb.auth.verifyOtp({ email: email, token: token, type: 'email' });
+        if (v.error) {
+          showLogin('That code is not valid or has expired. Request a new code and try again.');
+          $('otpBlock').hidden = false;
+          return;
+        }
+        $('otpCode').value = '';
+        await verifyAdminAndEnter(v.data.session);
+      } catch (err) {
+        showLogin('Could not verify the code. Please try again.');
+        $('otpBlock').hidden = false;
+      } finally {
+        $('verifyOtpBtn').disabled = false;
+      }
+    });
+    $('otpCode').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); $('verifyOtpBtn').click(); }
     });
 
     $('signOutBtn').addEventListener('click', async function () {
@@ -441,6 +509,13 @@
         return Promise.resolve([m]);
       }
       if (name === 'support_admin_set_conversation_status') { find(args.p_conversation_id).status = args.p_status; return Promise.resolve(args.p_status); }
+      if (name === 'support_admin_claim_conversation') {
+        var cc = find(args.p_conversation_id);
+        cc.claimed_by = 'preview'; cc.claimed_at = new Date().toISOString();
+        (mock.messages[cc.id] = mock.messages[cc.id] || []).push({ id: 'm' + Date.now(), sender: 'agent', body: joinedMessage(cc.language), created_at: new Date().toISOString() });
+        return Promise.resolve(true);
+      }
+      if (name === 'support_admin_close_conversation') { var cl = find(args.p_conversation_id); cl.status = 'closed'; cl.closed_at = new Date().toISOString(); return Promise.resolve('closed'); }
       return Promise.reject(new Error('unknown'));
     }
 
@@ -530,6 +605,8 @@
       t.addEventListener('click', function () {
         state.filter = t.getAttribute('data-filter');
         Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        showReports(state.filter === 'reports');
+        if (state.filter !== 'reports') renderList();
         renderList();
       });
     });
@@ -567,13 +644,24 @@
         b.appendChild(el('div', 'conv-preview', c.last_message ? prefix + c.last_message : 'No messages yet'));
         var meta = el('div', 'conv-meta');
         meta.appendChild(el('span', 'pill ' + (c.kind === 'ai' ? 'ai' : 'live'), c.kind === 'ai' ? 'AI' : 'Live'));
-        meta.appendChild(el('span', 'pill lang', String(c.language || 'en').toUpperCase()));
+        meta.appendChild(langBadge(c.language));
+        if (c.claimed_by) meta.appendChild(el('span', 'pill', 'Claimed'));
         if (c.awaiting_reply) meta.appendChild(el('span', 'pill wait', 'Waiting for reply'));
         b.appendChild(meta);
         b.addEventListener('click', function () { openConversation(c.id); });
         li.appendChild(b);
         list.appendChild(li);
       });
+    }
+
+    var US_FLAG = '<svg width="16" height="11" viewBox="0 0 60 36" aria-hidden="true"><clipPath id="sa-us"><rect width="60" height="36" rx="3"/></clipPath><g clip-path="url(#sa-us)"><rect width="60" height="36" fill="#fff"/><g fill="#B22234"><rect width="60" height="2.77"/><rect y="5.54" width="60" height="2.77"/><rect y="11.08" width="60" height="2.77"/><rect y="16.62" width="60" height="2.77"/><rect y="22.15" width="60" height="2.77"/><rect y="27.69" width="60" height="2.77"/><rect y="33.23" width="60" height="2.77"/></g><rect width="26" height="19.4" fill="#3C3B6E"/><g fill="#fff"><circle cx="3" cy="3" r="1"/><circle cx="8" cy="3" r="1"/><circle cx="13" cy="3" r="1"/><circle cx="18" cy="3" r="1"/><circle cx="23" cy="3" r="1"/><circle cx="5.5" cy="7" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7" r="1"/><circle cx="20.5" cy="7" r="1"/><circle cx="3" cy="11" r="1"/><circle cx="8" cy="11" r="1"/><circle cx="13" cy="11" r="1"/><circle cx="18" cy="11" r="1"/><circle cx="23" cy="11" r="1"/><circle cx="5.5" cy="15" r="1"/><circle cx="10.5" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/><circle cx="20.5" cy="15" r="1"/></g></g></svg>';
+    var NL_FLAG = '<svg width="16" height="11" viewBox="0 0 60 36" aria-hidden="true"><clipPath id="sa-nl"><rect width="60" height="36" rx="3"/></clipPath><g clip-path="url(#sa-nl)"><rect width="60" height="12" fill="#AE1C28"/><rect y="12" width="60" height="12" fill="#FFFFFF"/><rect y="24" width="60" height="12" fill="#21468B"/></g></svg>';
+    function langBadge(language) {
+      var nl = String(language || 'en').toLowerCase() === 'nl';
+      var span = el('span', 'pill lang flag');
+      span.innerHTML = (nl ? NL_FLAG : US_FLAG) + '<span>' + (nl ? 'NL' : 'EN') + '</span>';
+      span.title = nl ? 'Nederlands' : 'English';
+      return span;
     }
 
     function activeConv() {
@@ -612,7 +700,15 @@
       $('chatEmail').textContent = c.worker_email || 'No email';
       var k = $('chatKind');
       k.className = 'pill ' + (c.kind === 'ai' ? 'ai' : 'live');
-      k.textContent = (c.kind === 'ai' ? 'AI' : 'Live') + ' · ' + String(c.language || 'en').toUpperCase() + (c.status === 'closed' ? ' · Resolved' : '');
+      k.textContent = (c.kind === 'ai' ? 'AI' : 'Live') + (c.status === 'closed' ? ' · Closed' : '');
+      var oldFlag = k.parentNode.querySelector('.pill.lang.flag');
+      if (oldFlag) oldFlag.parentNode.removeChild(oldFlag);
+      k.parentNode.insertBefore(langBadge(c.language), k.nextSibling);
+      var claim = $('claimBtn');
+      claim.hidden = !(c.kind === 'agent' && c.status !== 'closed');
+      claim.textContent = c.claimed_by ? 'Claimed' : 'Claim / Take over';
+      claim.disabled = Boolean(c.claimed_by);
+      $('closeBtn').hidden = c.status === 'closed';
       var rb = $('resolveBtn');
       rb.textContent = c.status === 'closed' ? 'Reopen' : 'Resolve';
       rb.className = 'btn-resolve' + (c.status === 'closed' ? ' reopen' : '');
@@ -655,6 +751,144 @@
     });
 
     /* Typing indicator: same channel and payload format as the mobile app (supportApi.ts). */
+    function joinedMessage(language) {
+      return String(language || 'en').toLowerCase() === 'nl'
+        ? 'Een live medewerker is nu in het gesprek en helpt je verder.'
+        : 'A live assistant has joined the conversation and will help you now.';
+    }
+
+    $('claimBtn').addEventListener('click', async function () {
+      var c = activeConv();
+      if (!c) return;
+      try {
+        var claimed = false;
+        try {
+          await api('support_admin_claim_conversation', { p_conversation_id: c.id });
+          claimed = true;
+        } catch (e) {
+          if (e && e.code === '42501') throw e;
+          await api('support_admin_reply', { p_conversation_id: c.id, p_body: joinedMessage(c.language) });
+        }
+        c.claimed_by = c.claimed_by || state.email || 'admin';
+        c.claimed_at = new Date().toISOString();
+        toast(claimed ? 'Conversation claimed.' : 'You joined the conversation.');
+        await loadMessages(c.id, true);
+        renderChat(false);
+        renderList();
+        refreshAll();
+      } catch (e) {
+        toast('Could not claim the conversation.');
+      }
+    });
+
+    $('closeBtn').addEventListener('click', async function () {
+      var c = activeConv();
+      if (!c) return;
+      try {
+        try {
+          await api('support_admin_close_conversation', { p_conversation_id: c.id });
+        } catch (e) {
+          if (e && e.code === '42501') throw e;
+          await api('support_admin_set_conversation_status', { p_conversation_id: c.id, p_status: 'closed' });
+        }
+        c.status = 'closed';
+        c.closed_at = new Date().toISOString();
+        renderChat(false);
+        renderList();
+        toast('Conversation closed.');
+        refreshAll();
+      } catch (e) {
+        toast('Could not close the conversation.');
+      }
+    });
+
+    state.reports = [];
+    function reportStatusLabel(status) {
+      var v = String(status || 'new');
+      return v.charAt(0).toUpperCase() + v.slice(1);
+    }
+    async function loadReports() {
+      var note = $('reportsNote');
+      if (preview) {
+        state.reports = [
+          { id: 'r1', listing_title: 'Orderpicker evening shift', company_name: 'Brabant Warehouse', listing_type: 'shift', reason: 'incorrect', details: 'The address on the listing is wrong.', language: 'en', status: 'new', created_at: new Date(Date.now() - 50 * 60000).toISOString() },
+          { id: 'r2', listing_title: 'Vakkenvuller', company_name: 'Retail Voorbeeld', listing_type: 'shift', reason: 'misleading', details: 'Het uurloon klopt niet.', language: 'nl', status: 'reviewed', created_at: new Date(Date.now() - 600 * 60000).toISOString() }
+        ];
+        note.textContent = '';
+        renderReports();
+        return;
+      }
+      var res = await sb.rpc('support_admin_list_listing_reports');
+      if (res.error) {
+        var direct = await sb.from('listing_reports').select('*').order('created_at', { ascending: false }).limit(500);
+        if (direct.error) {
+          state.reports = [];
+          note.textContent = 'Listing reports are not available yet. The listing_reports table or admin access is not set up in the database.';
+          renderReports();
+          return;
+        }
+        state.reports = direct.data || [];
+      } else {
+        state.reports = res.data || [];
+      }
+      note.textContent = '';
+      renderReports();
+    }
+    function renderReports() {
+      $('countReports').textContent = state.reports.filter(function (r) { return !r.status || r.status === 'new' || r.status === 'open' || r.status === 'pending'; }).length;
+      var body = $('reportsBody');
+      clear(body);
+      if (!state.reports.length) {
+        var tr0 = el('tr');
+        var td0 = el('td', 'empty', 'No listing reports.');
+        td0.colSpan = 9;
+        tr0.appendChild(td0);
+        body.appendChild(tr0);
+        return;
+      }
+      state.reports.forEach(function (r) {
+        var tr = el('tr');
+        tr.appendChild(el('td', '', r.listing_title || r.listing_id || ''));
+        tr.appendChild(el('td', '', r.company_name || r.company || ''));
+        tr.appendChild(el('td', '', r.listing_type || r.listing_kind || r.type || ''));
+        tr.appendChild(el('td', '', r.reason || ''));
+        tr.appendChild(el('td', '', r.feedback || r.details || ''));
+        var langTd = el('td');
+        langTd.appendChild(langBadge(r.language));
+        tr.appendChild(langTd);
+        tr.appendChild(el('td', '', reportStatusLabel(r.status)));
+        tr.appendChild(el('td', '', r.created_at ? new Date(r.created_at).toLocaleString('en-GB') : ''));
+        var acts = el('td');
+        var wrap = el('div', 'acts');
+        [['reviewed', 'Reviewed'], ['resolved', 'Resolved'], ['dismissed', 'Dismissed']].forEach(function (pair) {
+          var b = el('button', '', pair[1]);
+          b.type = 'button';
+          b.disabled = String(r.status || '') === pair[0];
+          b.addEventListener('click', function () { setReportStatus(r, pair[0]); });
+          wrap.appendChild(b);
+        });
+        acts.appendChild(wrap);
+        tr.appendChild(acts);
+        body.appendChild(tr);
+      });
+    }
+    async function setReportStatus(report, status) {
+      if (preview) { report.status = status; renderReports(); return; }
+      var res = await sb.rpc('support_admin_set_listing_report_status', { p_report_id: report.id, p_status: status });
+      if (res.error) {
+        var direct = await sb.from('listing_reports').update({ status: status }).eq('id', report.id);
+        if (direct.error) { toast('Could not update the report.'); return; }
+      }
+      report.status = status;
+      renderReports();
+      toast('Report marked ' + status + '.');
+    }
+    function showReports(on) {
+      $('reportsPane').hidden = !on;
+      $('main').classList.toggle('reports-open', on);
+      if (on) loadReports();
+    }
+
     function typingFor(conversationId) {
       if (preview || !sb) return { ping: function () {}, stop: function () {}, close: function () {} };
       var ready = false, tracked = false, lastSent = 0, idleTimer = null;
