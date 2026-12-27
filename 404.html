@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Extra Shift</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <script>
+      // GitHub Pages has no rewrite rules, so /s/<id> lands here. Show the app-only share page instead.
+      (function () {
+        if (/^\/s(\/|$)/.test(window.location.pathname)) {
+          var id = window.location.pathname.replace(/^\/s\/?/, '').split('/')[0] || '';
+          var q = window.location.search || (id ? '?id=' + encodeURIComponent(id) : '');
+          window.location.replace('/s/' + q + window.location.hash);
+        }
+      })();
+    </script>
+    <style>body{margin:0;font-family:Poppins,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;background:#f7f5fc;color:#1f1b2e;text-align:center}a{color:#6d28d8}</style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>Deze pagina bestaat niet. <a href="/">Go to extrashift.nl</a></p>
+    </main>
+  </body>
+</html>

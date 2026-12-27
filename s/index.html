@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" />
+    <title>Open this shift in the Extra Shift app</title>
+    <meta name="description" content="This shift is available in the Extra Shift mobile app. Download the app for iOS or Android to see it and apply." />
+    <link rel="canonical" href="https://extrashift.nl/s/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Extra Shift" />
+    <meta property="og:url" content="https://extrashift.nl/s/" />
+    <meta property="og:title" content="Extra Shift: open this shift in the app" />
+    <meta property="og:description" content="Download the Extra Shift app for iOS or Android to view this shift and apply. Free for workers." />
+    <meta property="og:image" content="https://extrashift.nl/og-image-1200x630.png?v=3" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Extra Shift: open this shift in the app" />
+    <meta name="twitter:image" content="https://extrashift.nl/og-image-1200x630.png?v=3" />
+    <meta name="apple-itunes-app" content="app-id=6850791177" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root { --purple: #6d28d8; --ink: #1f1b2e; --muted: #5b5670; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Poppins, system-ui, -apple-system, sans-serif; color: var(--ink); background: #f7f5fc; min-height: 100vh; display: flex; flex-direction: column; }
+      header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; max-width: 760px; width: 100%; margin: 0 auto; }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--ink); }
+      .brand img { width: 36px; height: 36px; border-radius: 9px; }
+      .lang { display: flex; gap: 6px; }
+      .lang button { border: 1px solid #ddd6f3; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+      .lang button[aria-pressed="true"] { background: var(--purple); color: #fff; border-color: var(--purple); }
+      main { flex: 1; display: grid; place-items: center; padding: 12px 20px 40px; }
+      .card { background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(60, 30, 120, .08); padding: 32px 26px; max-width: 520px; width: 100%; text-align: center; }
+      .card img.logo { width: 72px; height: 72px; border-radius: 18px; }
+      h1 { font-size: 1.5rem; margin: 18px 0 8px; }
+      p { color: var(--muted); line-height: 1.55; margin: 0 0 22px; }
+      .stores { display: grid; gap: 12px; }
+      .store { display: block; padding: 14px 18px; border-radius: 14px; font-weight: 600; text-decoration: none; }
+      .store.ios { background: var(--ink); color: #fff; }
+      .store.android { background: var(--purple); color: #fff; }
+      .store small { display: block; font-weight: 400; font-size: .78rem; opacity: .85; }
+      .open { display: none; margin-bottom: 12px; border: 2px solid var(--purple); color: var(--purple); background: #fff; }
+      .open.show { display: block; }
+      footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 18px; }
+      footer a { color: var(--purple); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><img src="/logo.png" alt="" /><span>Extra Shift</span></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">&#127482;&#127480; EN</button>
+        <button type="button" data-lang="nl" aria-pressed="false">&#127475;&#127473; NL</button>
+      </div>
+    </header>
+    <main>
+      <section class="card">
+        <img class="logo" src="/logo.png" alt="Extra Shift" />
+        <h1 id="t-title">Open this shift in the Extra Shift app</h1>
+        <p id="t-text">This shift link works in the Extra Shift mobile app. Download the app for iPhone or Android to see the shift and apply. Extra Shift is free for workers.</p>
+        <div class="stores">
+          <a class="store open" id="open-app" href="#">Open in the Extra Shift app</a>
+          <a class="store ios" id="t-ios" href="https://apps.apple.com/app/id6850791177" rel="noopener"><small>Download on the</small>App Store</a>
+          <a class="store android" id="t-android" href="https://play.google.com/store/apps/details?id=nl.extrashift.app" rel="noopener"><small>Get it on</small>Google Play</a>
+        </div>
+      </section>
+    </main>
+    <footer><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/">extrashift.nl</a></footer>
+    <script>
+      (function () {
+        var copy = {
+          en: {
+            docTitle: 'Open this shift in the Extra Shift app',
+            title: 'Open this shift in the Extra Shift app',
+            text: 'This shift link works in the Extra Shift mobile app. Download the app for iPhone or Android to see the shift and apply. Extra Shift is free for workers.',
+            open: 'Open in the Extra Shift app',
+            iosSmall: 'Download on the',
+            androidSmall: 'Get it on'
+          },
+          nl: {
+            docTitle: 'Open deze dienst in de Extra Shift app',
+            title: 'Open deze dienst in de Extra Shift app',
+            text: 'Deze dienstlink werkt in de mobiele Extra Shift app. Download de app voor iPhone of Android om de dienst te bekijken en te solliciteren. Extra Shift is gratis voor werkenden.',
+            open: 'Open in de Extra Shift app',
+            iosSmall: 'Download in de',
+            androidSmall: 'Ontdek het op'
+          }
+        };
+        var parts = window.location.pathname.split('/').filter(Boolean);
+        var id = parts[0] === 's' && parts[1] ? parts[1] : (new URLSearchParams(window.location.search).get('id') || '');
+        id = /^[A-Za-z0-9_-]{1,80}$/.test(id) ? id : '';
+        function setLang(lang) {
+          var c = copy[lang] || copy.en;
+          document.documentElement.lang = lang;
+          document.title = c.docTitle;
+          document.getElementById('t-title').textContent = c.title;
+          document.getElementById('t-text').textContent = c.text;
+          var open = document.getElementById('open-app');
+          open.textContent = c.open;
+          document.querySelector('#t-ios small').textContent = c.iosSmall;
+          document.querySelector('#t-android small').textContent = c.androidSmall;
+          document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+          try { localStorage.setItem('es_lang', lang); } catch (e) {}
+        }
+        if (id) {
+          var open = document.getElementById('open-app');
+          open.href = 'extrashift://s/' + encodeURIComponent(id);
+          open.classList.add('show');
+        }
+        var saved = null;
+        try { saved = localStorage.getItem('es_lang'); } catch (e) {}
+        var initial = saved === 'nl' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en');
+        setLang(initial);
+        document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+      })();
+    </script>
+  </body>
+</html>

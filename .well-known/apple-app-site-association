@@ -3,21 +3,13 @@
     "apps": [],
     "details": [
       {
-        "appID": "TEAMID.nl.extrashift.app",
-        "paths": [
-          "/",
-          "/workers/",
-          "/nl/",
-          "/nl/werknemers/",
-          "/portal/",
-          "/portal/*",
-          "/app/",
-          "/app/*"
+        "appID": "4S29J32YWV.nl.extrashift.app",
+        "appIDs": ["4S29J32YWV.nl.extrashift.app"],
+        "paths": ["/s/*"],
+        "components": [
+          { "/": "/s/*", "comment": "Shared shift links open the Extra Shift app" }
         ]
       }
     ]
-  },
-  "webcredentials": {
-    "apps": ["TEAMID.nl.extrashift.app"]
   }
 }
