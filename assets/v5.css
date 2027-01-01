@@ -2702,3 +2702,43 @@ button.lang-option.active{background:#F2ECFF;color:#793CE4;font-weight:700;}
 .legal-page .legal-doc a.legal-jump-pill:focus-visible,
 .legal-page .legal-doc a.legal-jump-pill:visited { text-decoration: none; }
 
+/* Mobile pricing: keep cards within the viewport and allow button labels to wrap */
+@media (max-width: 1040px) {
+  .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+  .price-card { min-width: 0; }
+  .price-card .btn {
+    white-space: normal;
+    text-wrap: balance;
+    text-align: center;
+    max-width: 100%;
+  }
+}
+
+/* Mobile companies section and FAQ filters: fit narrow screens */
+@media (max-width: 1040px) {
+  .companies-grid { grid-template-columns: minmax(0, 1fr); }
+  .companies-grid > * { min-width: 0; }
+  .btn-fp {
+    white-space: normal;
+    text-wrap: balance;
+    text-align: center;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .faq-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    border-radius: 22px;
+  }
+  .calc-header { flex-wrap: wrap; gap: 8px; }
+  .slider-top { flex-wrap: wrap; gap: 4px 12px; }
+  .calc-header > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .faq-tab {
+    white-space: normal;
+    text-wrap: balance;
+    max-width: 100%;
+  }
+}
