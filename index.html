@@ -155,10 +155,9 @@
 }</script>
   <link rel="stylesheet" href="/assets/about-trust.css?v=1" />
   <style id="es-ios-pending-style">
-.es-ios-pending{display:inline-flex;flex-direction:column;align-self:flex-start;gap:4px;box-sizing:border-box;}
-.es-ios-pending > .es-ios-soon{display:block;text-align:center;font-size:12px;font-weight:500;line-height:1.3;opacity:.85;margin:0;}
-.es-ios-pending [aria-disabled="true"]{box-sizing:border-box;cursor:default;}
-.es-ios-pending [aria-disabled="true"]:hover{background:#0E0A1F;transform:none;}
+.es-ios-pending{display:inline-flex;flex-direction:column;align-self:flex-start;gap:4px;box-sizing:border-box;cursor:default;}
+.es-ios-pending > .es-ios-soon{display:block;text-align:center;font-size:12px;font-weight:500;line-height:1.3;opacity:1;margin:0;}
+div.es-ios-pending > div[aria-disabled="true"],div.es-ios-pending > div[aria-disabled="true"]:hover,div.es-ios-pending > div[aria-disabled="true"]:focus,div.es-ios-pending > div[aria-disabled="true"]:focus-visible,div.es-ios-pending > div[aria-disabled="true"]:focus-within,div.es-ios-pending > div[aria-disabled="true"]:active{box-sizing:border-box;opacity:0.45 !important;cursor:default !important;pointer-events:none !important;transform:none !important;transition:none !important;animation:none !important;outline:none !important;box-shadow:none !important;}
 @media (max-width:639px){.home-store-badges > .es-ios-pending{flex:1 1 150px;}.home-store-badges > .es-ios-pending > .home-store-btn{flex:none;width:100%;}}
 .es-ios-pending > .home-store-btn{display:flex;}
   </style>

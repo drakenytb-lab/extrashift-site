@@ -456,7 +456,7 @@
       wrap.appendChild(badge);
       wrap.appendChild(note);
       ios.parentNode.replaceChild(wrap, ios);
-      st.textContent = css + "\n" + ".es-ios-pending{display:inline-flex;flex-direction:column;align-self:flex-start;gap:4px;box-sizing:border-box;}.es-ios-pending > .es-ios-soon{display:block;text-align:center;font-size:12px;font-weight:500;line-height:1.3;opacity:.85;margin:0;}.es-ios-pending [aria-disabled=\"true\"]{box-sizing:border-box;cursor:default;}.es-ios-pending [aria-disabled=\"true\"]:hover{background:#0E0A1F;transform:none;}.esdl-stores > .es-ios-pending,.stores > .es-ios-pending{display:flex;align-self:stretch;}";
+      st.textContent = css + "\n" + ".es-ios-pending{display:inline-flex;flex-direction:column;align-self:flex-start;gap:4px;box-sizing:border-box;cursor:default;}.es-ios-pending > .es-ios-soon{display:block;text-align:center;font-size:12px;font-weight:500;line-height:1.3;opacity:1;margin:0;}div.es-ios-pending > div[aria-disabled=\"true\"],div.es-ios-pending > div[aria-disabled=\"true\"]:hover,div.es-ios-pending > div[aria-disabled=\"true\"]:focus,div.es-ios-pending > div[aria-disabled=\"true\"]:focus-visible,div.es-ios-pending > div[aria-disabled=\"true\"]:focus-within,div.es-ios-pending > div[aria-disabled=\"true\"]:active{box-sizing:border-box;opacity:0.45 !important;cursor:default !important;pointer-events:none !important;transform:none !important;transition:none !important;animation:none !important;outline:none !important;box-shadow:none !important;}.esdl-stores > .es-ios-pending,.stores > .es-ios-pending{display:flex;align-self:stretch;}";
     })();
     document.body.appendChild(bd);
     var pill = bd.querySelector("#esdl-pill"), lastFocus = null;
