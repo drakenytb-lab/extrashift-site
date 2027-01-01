@@ -3,7 +3,7 @@
   const DICT = {
     en: {
       edition_label: "FOUNDING PARTNER",
-      edition_text: "<strong>27 spots at €299/yr</strong> · Next price €399/yr",
+      edition_text: "<strong>27 spots at €299/yr</strong> · Then the standard annual price",
       edition_cta: "Claim 1 of 27 spots →",
       nav_workers: "For Workers",
       nav_companies: "For Companies",
@@ -111,7 +111,7 @@
     },
     nl: {
       edition_label: "FOUNDING PARTNER",
-      edition_text: "<strong>27 plekken voor €299/jaar</strong> · Volgende prijs €399/jaar",
+      edition_text: "<strong>27 plekken voor €299/jaar</strong> · Daarna het standaard jaartarief",
       edition_cta: "Claim 1 van 27 plekken →",
       nav_workers: "Voor Werknemers",
       nav_companies: "Voor Bedrijven",
