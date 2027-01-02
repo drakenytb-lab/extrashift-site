@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /portal/
 Disallow: /app/
+Disallow: /m/
 
 Sitemap: https://extrashift.nl/sitemap.xml
